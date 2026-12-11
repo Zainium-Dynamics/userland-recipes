@@ -1,9 +1,9 @@
 [package]
 name             = "cargo"
-version          = "0.100.0"
+version          = "0.101.0"
 description      = "Rust package manager and build tool"
 license          = "MIT OR Apache-2.0"
-maintainer       = "Zainium Dynamics <alizain@zainiumdynamics.tech>"
+maintainer       = "Zainium Dynamics"
 homepage         = "https://doc.rust-lang.org/cargo/"
 build_type       = "dynamic"
 libc_target      = "musl"

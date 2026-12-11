@@ -1,0 +1,30 @@
+
+[package]
+name             = "rustup"
+version          = "1.29.3"
+description      = "The Rust toolchain installer and manager"
+license          = "MIT OR Apache-2.0"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://rust-lang.github.io/rustup/"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["musl", "zlib"]
+provides         = ["rustup", "rustup-init"]
+tags             = ["development", "rust"]
+
+[install]
+bin     = "/overlayer/zexlib/union/bin"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]

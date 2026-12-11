@@ -1,11 +1,11 @@
-maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
+maintainer="Zainium Dynamics"
 pkgname=cargo
-pkgver=0.100.0
-pkgrel=1
+pkgver=0.101.0
+pkgrel=0
 source="https://github.com/rust-lang/cargo/archive/refs/tags/$pkgver.tar.gz"
-sha256sums=""
-makedepends="build-base rustup perl make"
-needs_toolchain="musl gcc-musl binutils rustc cmake curl curl-dev nghttp2 nghttp2-dev pkgconf linux-headers llvm llvm-dev openssl openssl-dev xz xz-dev zlib zlib-dev libffi libffi-dev zstd zstd-dev libxml2 libxml2-dev ncurses ncurses-dev"
+sha256sums="484f5a3f8ef7b3641704df44409d0dce79c35fda39f1758e2413116ec5173393  $pkgver.tar.gz"
+makedepends="build-base perl"
+needs_toolchain="musl gcc-musl binutils rustc cargo make cmake curl curl-dev nghttp2 nghttp2-dev pkgconf linux-headers llvm llvm-dev openssl openssl-dev xz xz-dev zlib zlib-dev libffi libffi-dev zstd zstd-dev libxml2 libxml2-dev ncurses ncurses-dev"
 
 build() {
     local sysroot=/overlayer/syshub
@@ -24,9 +24,8 @@ build() {
 
     cd "$SRCDIR/cargo-$pkgver"
 
-    export LD_LIBRARY_PATH=/usr/lib:/lib
-    rustup-init -y -q --default-toolchain "1.99.1" --profile minimal
-    export PATH="$HOME/.cargo/bin:$PATH:$sysroot/bin"
+    # Build with Zainium's own rustc + cargo (from needs_toolchain) -- no rustup, no upstream toolchain.
+    export PATH="$sysroot/bin:$PATH"
     export RUSTC="$sysroot/bin/rustc"
 
     export PKG_CONFIG_ALLOW_CROSS=1
