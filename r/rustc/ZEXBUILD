@@ -93,7 +93,7 @@ ranlib = "/usr/bin/ranlib"
 linker = "/usr/bin/gcc"
 llvm-config = "$sysroot/bin/llvm-config"
 crt-static = false
-rustflags = ["-Clink-arg=-L$sysroot/lib", "-Clink-arg=-Wl,-rpath=$sysroot/lib", "-Clink-arg=-lxml2", "-Clink-arg=-lzstd", "-Clink-arg=-lz"]
+rustflags = ["-Clink-arg=-L$sysroot/lib", "-Clink-arg=-Wl,-rpath=$sysroot/lib", "-Clink-arg=-Wl,--no-as-needed", "-Clink-arg=-lxml2", "-Clink-arg=-lzstd", "-Clink-arg=-lz", "-Clink-arg=-Wl,--as-needed"]
 
 [target.$triple]
 cc = "$sysroot/bin/$triple-gcc"
@@ -108,7 +108,7 @@ llvm-libunwind = "no"
 sanitizers = false
 profiler = false
 llvm-config = "$sysroot/bin/llvm-config"
-rustflags = ["-Ctarget-feature=-crt-static", "-Clink-arg=-B$gcc_prefix", "-Clink-arg=-L$sysroot/lib", "-Clink-arg=-lzstd", "-Clink-arg=-lz", "-Clink-arg=-lxml2"]
+rustflags = ["-Ctarget-feature=-crt-static", "-Clink-arg=-B$gcc_prefix", "-Clink-arg=-L$sysroot/lib", "-Clink-arg=-Wl,--no-as-needed", "-Clink-arg=-lzstd", "-Clink-arg=-lz", "-Clink-arg=-lxml2", "-Clink-arg=-Wl,--as-needed"]
 EOF
 
     export PATH="$PATH:$sysroot/bin"
