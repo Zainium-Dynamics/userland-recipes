@@ -1,0 +1,31 @@
+
+[package]
+name             = "libxshmfence-dynamic"
+version          = "1.3.3"
+description      = "X Shared Memory Fence library -- shared object (libxshmfence.so)"
+license          = "MIT"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://gitlab.freedesktop.org/xorg/lib/libxshmfence"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["musl"]
+provides         = ["libxshmfence-dynamic"]
+tags             = ["x11", "dynamic"]
+
+[install]
+lib     = "/overlayer/zexlib/union/lib"
+
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]

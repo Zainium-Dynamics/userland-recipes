@@ -1,0 +1,28 @@
+maintainer="Zainium Dynamics"
+pkgname=libxshmfence-dynamic
+pkgver=1.3.3
+pkgrel=0
+source="https://www.x.org/releases/individual/lib/libxshmfence-$pkgver.tar.xz"
+sha256sums="d4a4df096aba96fea02c029ee3a44e11a47eb7f7213c1a729be83e85ec3fde10  libxshmfence-$pkgver.tar.xz"
+needs_toolchain="gcc-musl xorgproto"
+makedepends="pkgconf"
+
+# X Shared Memory Fence: the shared library (libxshmfence.so). The header and
+# pkg-config file ship with libxshmfence-static, which is what build-time consumers
+# depend on; this package is the standalone runtime .so.
+build() {
+    cd "libxshmfence-$pkgver"
+    export PKG_CONFIG_PATH="/overlayer/syshub/lib/pkgconfig:/overlayer/syshub/share/pkgconfig:/overlayer/zexlib/union/lib/pkgconfig:/overlayer/zexlib/union/share/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+    ./configure --prefix=/overlayer/syshub --libdir=/overlayer/syshub/lib \
+        --includedir=/overlayer/syshub/include --datadir=/overlayer/syshub/share \
+        --enable-shared --disable-static
+    make
+    make DESTDIR="$(pwd)/_zexbuild-install" install
+}
+
+package() {
+    local inst="_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR/lib"
+    cp -a "$inst"/lib/libxshmfence.so* "$PAYLOAD_DIR/lib/"
+    :
+}

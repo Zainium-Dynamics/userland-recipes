@@ -1,0 +1,37 @@
+maintainer="Zainium Dynamics"
+pkgname=libxshmfence-static
+pkgver=1.3.3
+pkgrel=0
+source="https://www.x.org/releases/individual/lib/libxshmfence-$pkgver.tar.xz"
+sha256sums="d4a4df096aba96fea02c029ee3a44e11a47eb7f7213c1a729be83e85ec3fde10  libxshmfence-$pkgver.tar.xz"
+needs_toolchain="gcc-musl xorgproto"
+makedepends="pkgconf"
+
+# X Shared Memory Fence: the static archive plus its header and pkg-config file.
+# Build-time only -- consumers (Xwayland) link libxshmfence.a so the sealed base
+# ships no runtime .so. The dynamic .so is the separate libxshmfence-dynamic package.
+build() {
+    cd "libxshmfence-$pkgver"
+    export PKG_CONFIG_PATH="/overlayer/syshub/lib/pkgconfig:/overlayer/syshub/share/pkgconfig:/overlayer/zexlib/union/lib/pkgconfig:/overlayer/zexlib/union/share/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+    ./configure --prefix=/overlayer/syshub --libdir=/overlayer/syshub/lib \
+        --includedir=/overlayer/syshub/include --datadir=/overlayer/syshub/share \
+        --enable-static --disable-shared
+    make
+    make DESTDIR="$(pwd)/_zexbuild-install" install
+}
+
+package() {
+    local inst="_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR/include" "$PAYLOAD_DIR/lib/pkgconfig"
+    cp -a "$inst"/include/. "$PAYLOAD_DIR/include/"
+    cp -a "$inst"/lib/libxshmfence.a "$PAYLOAD_DIR/lib/"
+    if [ -d "$inst/lib/pkgconfig" ]; then
+        cp -a "$inst"/lib/pkgconfig/. "$PAYLOAD_DIR/lib/pkgconfig/"
+    fi
+    find "$PAYLOAD_DIR" -type f | while read -r f; do
+        grep -q '/usr' "$f" || continue
+        tr -d '\000' < "$f" | cmp -s - "$f" || continue
+        sed -i -e 's#/usr/local#/overlayer/syshub#g' -e 's#/usr/#/overlayer/syshub/#g' "$f"
+    done
+    :
+}
