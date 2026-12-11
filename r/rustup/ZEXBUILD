@@ -1,0 +1,67 @@
+maintainer="Zainium Dynamics"
+pkgname=rustup
+pkgver=1.29.3
+pkgrel=0
+source="https://github.com/rust-lang/rustup/archive/refs/tags/$pkgver.tar.gz"
+sha256sums="e830fb32300e2bb69068321e701a328a5ebbfe86ec468dbda82f4fc3f6d3f276  $pkgver.tar.gz"
+makedepends="build-base"
+needs_toolchain="musl gcc-musl binutils rustc cargo pkgconf zlib zlib-dev"
+
+# rustup, built with Zainium's own rustc + cargo (from needs_toolchain). Only the rustls TLS
+# backend is enabled, so there is no curl or openssl dependency. The single binary dispatches
+# on argv[0]: as "rustup-init" it is the installer, as "rustup" the toolchain manager; both
+# read RUSTUP_HOME / CARGO_HOME at run time, so no host path is baked in.
+build() {
+    local sysroot=/overlayer/syshub
+    local triple=x86_64-zainium-linux-musl
+    local gccver
+    gccver="$(ls "$sysroot/lib/gcc/$triple" | head -1)"
+    local gcc_prefix="$sysroot/lib/gcc/$triple/$gccver/"
+    local gcc="$sysroot/bin/$triple-gcc"
+
+    for pair in "libstdc++.so.6:libstdc++.so.6.0.*" "libstdc++.so:libstdc++.so.6.0.*" "libatomic.so.1:libatomic.so.1.*"; do
+        link="${pair%%:*}"
+        [ -e "$sysroot/lib/$link" ] && continue
+        real="$(ls "$sysroot"/lib/${pair#*:} 2>/dev/null | grep -v -e '-gdb.py' | head -1)"
+        [ -n "$real" ] && ln -s "$(basename "$real")" "$sysroot/lib/$link"
+    done
+
+    cd "$SRCDIR/rustup-$pkgver"
+
+    export PATH="$sysroot/bin:$PATH"
+    export RUSTC="$sysroot/bin/rustc"
+    export PKG_CONFIG_ALLOW_CROSS=1
+    export PKG_CONFIG_PATH="$sysroot/lib/pkgconfig:$sysroot/share/pkgconfig"
+    export CC_x86_64_zainium_linux_musl="$gcc"
+    export CXX_x86_64_zainium_linux_musl="$sysroot/bin/$triple-g++"
+    export AR_x86_64_zainium_linux_musl="$sysroot/bin/$triple-ar"
+    export CFLAGS_x86_64_zainium_linux_musl="-O2 -pipe -fPIC -B$gcc_prefix -I$sysroot/include"
+    export CARGO_TARGET_X86_64_ZAINIUM_LINUX_MUSL_LINKER="$gcc"
+    export CARGO_TARGET_X86_64_ZAINIUM_LINUX_MUSL_AR="$sysroot/bin/$triple-ar"
+    export RUSTFLAGS="-C target-feature=-crt-static -C link-arg=-B$gcc_prefix -C link-arg=-L$sysroot/lib -C link-arg=-Wl,-rpath,\$ORIGIN/../lib"
+    # rustup's build.rs parses TARGET through the `platforms` crate, which does not
+    # know the custom x86_64-zainium-linux-musl tuple and aborts. Point its build-triple
+    # constant at the stock musl tuple (a known platform); the binary still cross-compiles
+    # to the zainium target below and reads RUSTUP_HOME/CARGO_HOME at run time regardless.
+    export RUSTUP_OVERRIDE_BUILD_TRIPLE=x86_64-unknown-linux-musl
+
+    cargo build --release --target "$triple" \
+        --no-default-features --features reqwest-rustls-tls
+}
+
+package() {
+    cd "$SRCDIR/rustup-$pkgver"
+    mkdir -p "$PAYLOAD_DIR/bin"
+    cp target/x86_64-zainium-linux-musl/release/rustup-init "$PAYLOAD_DIR/bin/rustup-init"
+    strip "$PAYLOAD_DIR/bin/rustup-init" 2>/dev/null || true
+    # one binary, two names (dispatch on argv[0])
+    cp "$PAYLOAD_DIR/bin/rustup-init" "$PAYLOAD_DIR/bin/rustup"
+    chmod 755 "$PAYLOAD_DIR/bin/rustup-init" "$PAYLOAD_DIR/bin/rustup"
+
+    find "$PAYLOAD_DIR" -type f | while read -r f; do
+        grep -q '/usr' "$f" || continue
+        tr -d '\000' < "$f" | cmp -s - "$f" || continue
+        sed -i -e 's#/usr/local#/overlayer/zexlib/union#g' -e 's#/usr/#/overlayer/zexlib/union/#g' "$f"
+    done
+    :
+}
