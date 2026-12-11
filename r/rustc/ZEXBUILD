@@ -1,12 +1,12 @@
-maintainer="Zainium Dynamics <alizain@zainiumdynamics.tech>"
+maintainer="Zainium Dynamics"
 pkgname=rustc
-pkgver=1.99.1
+pkgver=1.100.1
 pkgrel=0
 source="https://static.rust-lang.org/dist/rustc-$pkgver-src.tar.gz
 0001-zainium-targets.patch"
-sha256sums="db56bbc64db491ceda6b78a2811a6d121c639338906fd944f720289cbd02245c  rustc-$pkgver-src.tar.gz"
-makedepends="build-base python3 ninja git perl make pkgconf"
-needs_toolchain="musl gcc-musl binutils cmake curl curl-dev pkgconf linux-headers llvm llvm-dev xz xz-dev zlib zlib-dev libffi libffi-dev zstd zstd-dev libxml2 libxml2-dev ncurses ncurses-dev"
+sha256sums="67a6e519b177b5f62cb3685a200527fc0fc685df40a33ca2017f14bafd6bf710  rustc-$pkgver-src.tar.gz"
+makedepends="build-base python3 ninja perl"
+needs_toolchain="musl gcc-musl binutils cmake curl curl-dev pkgconf linux-headers llvm llvm-dev xz xz-dev zlib zlib-dev libffi libffi-dev zstd zstd-dev libxml2 libxml2-dev ncurses ncurses-dev make git"
 
 build() {
     cd "$SRCDIR/rustc-$pkgver-src"
@@ -93,7 +93,7 @@ ranlib = "/usr/bin/ranlib"
 linker = "/usr/bin/gcc"
 llvm-config = "$sysroot/bin/llvm-config"
 crt-static = false
-rustflags = ["-Clink-arg=-L$sysroot/lib", "-Clink-arg=-Wl,-rpath=$sysroot/lib"]
+rustflags = ["-Clink-arg=-L$sysroot/lib", "-Clink-arg=-Wl,-rpath=$sysroot/lib", "-Clink-arg=-Wl,--no-as-needed", "-Clink-arg=-lxml2", "-Clink-arg=-lzstd", "-Clink-arg=-lz", "-Clink-arg=-Wl,--as-needed"]
 
 [target.$triple]
 cc = "$sysroot/bin/$triple-gcc"
@@ -108,7 +108,7 @@ llvm-libunwind = "no"
 sanitizers = false
 profiler = false
 llvm-config = "$sysroot/bin/llvm-config"
-rustflags = ["-Ctarget-feature=-crt-static", "-Clink-arg=-B$gcc_prefix", "-Clink-arg=-lzstd", "-Clink-arg=-lz"]
+rustflags = ["-Ctarget-feature=-crt-static", "-Clink-arg=-B$gcc_prefix", "-Clink-arg=-L$sysroot/lib", "-Clink-arg=-Wl,--no-as-needed", "-Clink-arg=-lzstd", "-Clink-arg=-lz", "-Clink-arg=-lxml2", "-Clink-arg=-Wl,--as-needed"]
 EOF
 
     export PATH="$PATH:$sysroot/bin"
