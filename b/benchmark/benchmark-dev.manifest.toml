@@ -1,0 +1,31 @@
+[package]
+name             = "benchmark-dev"
+version          = "1.10.0"
+description      = "benchmark headers, cmake, pkgconfig"
+license          = "Apache-2.0"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://github.com/google/benchmark"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["benchmark"]
+provides         = ["benchmark-dev"]
+tags             = ["library", "dev"]
+
+[install]
+include = "/overlayer/zexlib/union/include"
+lib     = "/overlayer/zexlib/union/lib"
+share   = "/overlayer/zexlib/union/share"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]

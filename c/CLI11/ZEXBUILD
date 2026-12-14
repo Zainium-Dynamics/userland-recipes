@@ -1,0 +1,24 @@
+maintainer="Zainium Dynamics"
+pkgname=CLI11
+pkgver=2.7.2
+pkgrel=0
+source="https://github.com/CLIUtils/CLI11/archive/refs/tags/v2.7.2.tar.gz"
+sha256sums="46eef3101da70852ec7af026e09d485ccee81813331c8c6052d39344443b83da  v2.7.2.tar.gz"
+makedepends="cmake samurai"
+
+# header-only; replant: FHS paths only in non-installed scripts/*.py,*.sh
+build() {
+    cmake -B build -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/overlayer/syshub \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DCLI11_BUILD_TESTS=OFF -DCLI11_BUILD_EXAMPLES=OFF -DCLI11_BUILD_DOCS=OFF
+    DESTDIR="$(pwd)/_zexbuild-install" cmake --install build
+}
+
+package() {
+    local inst="_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR"
+    cp -a "$inst"/. "$PAYLOAD_DIR/"
+    :
+}

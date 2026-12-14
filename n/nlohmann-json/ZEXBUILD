@@ -1,0 +1,26 @@
+maintainer="Zainium Dynamics"
+pkgname=nlohmann-json
+pkgver=3.12.0
+pkgrel=0
+source="https://github.com/nlohmann/json/archive/refs/tags/v3.12.0.tar.gz"
+sha256sums="4b92eb0c06d10683f7447ce9406cb97cd4b453be18d7279320f7b2f025c10187  v3.12.0.tar.gz"
+makedepends="cmake samurai"
+
+# header-only; tarball top dir is json-$pkgver (not the pkgname). replant: FHS
+# paths only in non-installed tools/*.py helpers.
+build() {
+    cd "$SRCDIR/json-$pkgver"
+    cmake -B build -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/overlayer/syshub \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DJSON_BuildTests=OFF
+    DESTDIR="$(pwd)/_zexbuild-install" cmake --install build
+}
+
+package() {
+    local inst="_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR"
+    cp -a "$inst"/. "$PAYLOAD_DIR/"
+    :
+}
