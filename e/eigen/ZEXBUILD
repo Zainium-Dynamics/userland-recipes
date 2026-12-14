@@ -11,7 +11,8 @@ build() {
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/overlayer/syshub \
         -DCMAKE_INSTALL_LIBDIR=lib \
-        -DEIGEN_BUILD_DOC=OFF -DBUILD_TESTING=OFF
+        -DEIGEN_BUILD_DOC=OFF -DEIGEN_BUILD_TESTING=OFF \
+        -DEIGEN_BUILD_BLAS=OFF -DEIGEN_BUILD_LAPACK=OFF -DEIGEN_BUILD_DEMOS=OFF
     DESTDIR="$(pwd)/_zexbuild-install" cmake --install build
 }
 
