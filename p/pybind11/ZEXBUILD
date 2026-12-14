@@ -4,14 +4,17 @@ pkgver=3.1.0
 pkgrel=0
 source="https://github.com/pybind/pybind11/archive/refs/tags/v3.1.0.tar.gz"
 sha256sums="ef712655692a2e9bf7bb7874c022564a45f91d847ddee987e720cd9e28849665  v3.1.0.tar.gz"
-makedepends="cmake samurai python3-dev"
+makedepends="cmake samurai"
+needs_toolchain="python python-dev"
 
 build() {
     cmake -B build -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/overlayer/syshub \
         -DCMAKE_INSTALL_LIBDIR=lib \
-        -DPYBIND11_TEST=OFF
+        -DPYBIND11_TEST=OFF \
+        -DPython_ROOT_DIR=/overlayer/syshub \
+        -DPython_FIND_STRATEGY=LOCATION
     DESTDIR="$(pwd)/_zexbuild-install" cmake --install build
 }
 
