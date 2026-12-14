@@ -1,0 +1,30 @@
+[package]
+name             = "spdlog"
+version          = "1.17.0"
+description      = "spdlog -- fast C++ logging library"
+license          = "MIT"
+maintainer       = "Zainium Dynamics"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["musl"]
+provides         = ["spdlog"]
+tags             = ["library", "dynamic"]
+
+[install]
+lib     = "/overlayer/zexlib/union/lib"
+include = "/overlayer/zexlib/union/include"
+
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]

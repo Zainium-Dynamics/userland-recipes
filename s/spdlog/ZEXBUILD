@@ -1,0 +1,25 @@
+maintainer="Zainium Dynamics"
+pkgname=spdlog
+pkgver=1.17.0
+pkgrel=0
+source="https://github.com/gabime/spdlog/archive/refs/tags/v1.17.0.tar.gz"
+sha256sums="d8862955c6d74e5846b3f580b1605d2428b11d97a410d86e2fb13e857cd3a744  v1.17.0.tar.gz"
+needs_toolchain="gcc-musl cmake ninja"
+
+build() {
+    cd "spdlog-1.17.0"
+    cmake -B builddir -G Ninja \
+        -DCMAKE_INSTALL_PREFIX=/overlayer/zexlib/union \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DSPDLOG_BUILD_SHARED=ON -DSPDLOG_BUILD_EXAMPLE=OFF -DSPDLOG_BUILD_TESTS=OFF
+    ninja -C builddir
+    DESTDIR="$(pwd)/_zexbuild-install" ninja -C builddir install
+}
+
+package() {
+    local inst="_zexbuild-install/overlayer/zexlib/union"
+    mkdir -p "$PAYLOAD_DIR"
+    cp -a "$inst"/. "$PAYLOAD_DIR/"
+    :
+}
