@@ -2,28 +2,32 @@ maintainer="Zainium Dynamics"
 pkgname=tinyxml2
 pkgver=11.0.0
 pkgrel=0
-source="https://github.com/leethomason/tinyxml2/archive/refs/tags/$pkgver.tar.gz"
-sha256sums="5556deb5081fb246ee92afae73efd943c889cef0cafea92b0b82422d6a18f289  $pkgver.tar.gz"
-needs_toolchain="gcc-musl cmake ninja"
+subpackages="tinyxml2-dev"
+source="https://github.com/leethomason/tinyxml2/archive/refs/tags/11.0.0.tar.gz"
+sha256sums="5556deb5081fb246ee92afae73efd943c889cef0cafea92b0b82422d6a18f289  11.0.0.tar.gz"
+makedepends="cmake samurai"
 
 build() {
-    cd "tinyxml2-$pkgver"
-    cmake -B builddir -G Ninja \
-        -DCMAKE_INSTALL_PREFIX=/overlayer/zexlib/union \
-        -DCMAKE_INSTALL_LIBDIR=lib \
+    cmake -B build -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
-        -DBUILD_SHARED_LIBS=ON \
-        -Dtinyxml2_BUILD_TESTING=OFF
-    ninja -C builddir
-    DESTDIR="$(pwd)/_zexbuild-install" ninja -C builddir install
+        -DCMAKE_INSTALL_PREFIX=/overlayer/syshub \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DBUILD_SHARED_LIBS=ON -Dtinyxml2_BUILD_TESTING=OFF
+    ninja -C build
+    DESTDIR="$(pwd)/_zexbuild-install" ninja -C build install
 }
 
 package() {
-    local inst="_zexbuild-install/overlayer/zexlib/union"
-    mkdir -p "$PAYLOAD_DIR/lib" "$PAYLOAD_DIR/include"
-    cp -aP "$inst"/lib/libtinyxml2.so* "$PAYLOAD_DIR/lib/"
-    cp -a "$inst"/lib/cmake "$PAYLOAD_DIR/lib/cmake"
-    cp -a "$inst"/lib/pkgconfig "$PAYLOAD_DIR/lib/pkgconfig"
-    cp -a "$inst"/include/. "$PAYLOAD_DIR/include/"
+    local inst="_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR/lib"
+    cp -P "$inst"/lib/*.so* "$PAYLOAD_DIR/lib/"
+}
+
+dev() {
+    local inst="_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR"
+    cp -a "$inst"/include "$PAYLOAD_DIR/include"
+    cp -a "$inst"/lib "$PAYLOAD_DIR/lib"
+    rm -f "$PAYLOAD_DIR"/lib/*.so*
     :
 }
