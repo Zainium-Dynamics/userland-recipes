@@ -2,27 +2,31 @@ maintainer="Zainium Dynamics"
 pkgname=asio
 pkgver=1.38.2
 pkgrel=0
+subpackages="asio-dev"
 source="https://github.com/chriskohlhoff/asio/archive/refs/tags/asio-1-38-2.tar.gz"
 sha256sums="9f2648fa483e58a6bf848d970ee0ea650ca19ed7769dfa520ed4f7b8d27af1db  asio-1-38-2.tar.gz"
 makedepends=""
 
-# header-only (standalone Asio); tarball top dir is asio-asio-1-38-2. replant: clean.
+# header-only (standalone Asio); headers ship in asio-dev. tarball top dir
+# is asio-asio-1-38-2. replant: clean.
 build() {
     :
 }
 
 package() {
+    # header-only: main package carries just the pkg-config file
+    mkdir -p "$PAYLOAD_DIR/lib/pkgconfig"
+    { printf '%s\n' 'prefix=/overlayer/syshub' 'includedir=${prefix}/include' '' \
+        'Name: asio' 'Description: ASIO C++ library (standalone, header-only)' \
+        'Version: 1.38.2' 'Cflags: -I${includedir}'
+    } > "$PAYLOAD_DIR/lib/pkgconfig/asio.pc"
+    :
+}
+
+dev() {
     local src="$SRCDIR/asio-asio-1-38-2/asio/include"
-    mkdir -p "$PAYLOAD_DIR/include/asio" "$PAYLOAD_DIR/lib/pkgconfig"
+    mkdir -p "$PAYLOAD_DIR/include/asio"
     cp -a "$src"/asio/. "$PAYLOAD_DIR/include/asio/"
     cp -a "$src"/asio.hpp "$PAYLOAD_DIR/include/asio.hpp"
-    { printf '%s\n' 'prefix=/overlayer/syshub' \
-        'includedir=${prefix}/include' \
-        '' \
-        'Name: asio' \
-        'Description: ASIO C++ library (standalone, header-only)' \
-        'Version: 1.38.2' \
-        'Cflags: -I${includedir}'
-    } > "$PAYLOAD_DIR/lib/pkgconfig/asio.pc"
     :
 }

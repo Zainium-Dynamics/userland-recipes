@@ -18,7 +18,6 @@ provides         = ["asio"]
 tags             = ["library", "header"]
 
 [install]
-include = "/overlayer/zexlib/union/include"
 lib     = "/overlayer/zexlib/union/lib"
 _syshub = false
 
