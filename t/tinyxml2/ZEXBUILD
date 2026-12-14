@@ -1,0 +1,29 @@
+maintainer="Zainium Dynamics"
+pkgname=tinyxml2
+pkgver=11.0.0
+pkgrel=0
+source="https://github.com/leethomason/tinyxml2/archive/refs/tags/$pkgver.tar.gz"
+sha256sums="5556deb5081fb246ee92afae73efd943c889cef0cafea92b0b82422d6a18f289  $pkgver.tar.gz"
+needs_toolchain="gcc-musl cmake ninja"
+
+build() {
+    cd "tinyxml2-$pkgver"
+    cmake -B builddir -G Ninja \
+        -DCMAKE_INSTALL_PREFIX=/overlayer/zexlib/union \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DBUILD_SHARED_LIBS=ON \
+        -Dtinyxml2_BUILD_TESTING=OFF
+    ninja -C builddir
+    DESTDIR="$(pwd)/_zexbuild-install" ninja -C builddir install
+}
+
+package() {
+    local inst="_zexbuild-install/overlayer/zexlib/union"
+    mkdir -p "$PAYLOAD_DIR/lib" "$PAYLOAD_DIR/include"
+    cp -aP "$inst"/lib/libtinyxml2.so* "$PAYLOAD_DIR/lib/"
+    cp -a "$inst"/lib/cmake "$PAYLOAD_DIR/lib/cmake"
+    cp -a "$inst"/lib/pkgconfig "$PAYLOAD_DIR/lib/pkgconfig"
+    cp -a "$inst"/include/. "$PAYLOAD_DIR/include/"
+    :
+}
