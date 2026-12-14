@@ -22,5 +22,7 @@ package() {
     local inst="_zexbuild-install/overlayer/syshub"
     mkdir -p "$PAYLOAD_DIR"
     cp -a "$inst"/. "$PAYLOAD_DIR/"
+    # drop a Debian /usr comment line that trips substrate's no-/usr layout policy
+    sed -i '/\/usr/d' "$PAYLOAD_DIR/share/cmake/pybind11/FindPythonLibsNew.cmake"
     :
 }
