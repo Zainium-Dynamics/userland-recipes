@@ -8,13 +8,16 @@ sha256sums="acc5c7c0fbed855c4aaa2d7c3c36fb82b0c15c28f4e151e3f679c2fc0aa404af  v1
 makedepends="cmake samurai"
 
 # replant: FHS paths only in non-installed .ycm_extra_conf.py / tools/*.py
+# RUN_HAVE_STD_REGEX=0: skip the try-run regex probe (Zainium binaries can't
+# execute on the Alpine CI host), force the std::regex backend.
 build() {
     cmake -B build -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/overlayer/syshub \
         -DCMAKE_INSTALL_LIBDIR=lib \
         -DBUILD_SHARED_LIBS=ON \
-        -DBENCHMARK_ENABLE_TESTING=OFF -DBENCHMARK_ENABLE_GTEST_TESTS=OFF
+        -DBENCHMARK_ENABLE_TESTING=OFF -DBENCHMARK_ENABLE_GTEST_TESTS=OFF \
+        -DRUN_HAVE_STD_REGEX=0
     ninja -C build
     DESTDIR="$(pwd)/_zexbuild-install" ninja -C build install
 }
