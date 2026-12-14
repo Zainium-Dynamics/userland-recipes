@@ -1,0 +1,25 @@
+maintainer="Zainium Dynamics"
+pkgname=pybind11
+pkgver=3.1.0
+pkgrel=0
+source="https://github.com/pybind/pybind11/archive/refs/tags/v3.1.0.tar.gz"
+sha256sums="ef712655692a2e9bf7bb7874c022564a45f91d847ddee987e720cd9e28849665  v3.1.0.tar.gz"
+needs_toolchain="gcc-musl cmake ninja python3"
+
+build() {
+    cd "pybind11-3.1.0"
+    cmake -B builddir -G Ninja \
+        -DCMAKE_INSTALL_PREFIX=/overlayer/zexlib/union \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DPYBIND11_TEST=OFF
+    ninja -C builddir
+    DESTDIR="$(pwd)/_zexbuild-install" ninja -C builddir install
+}
+
+package() {
+    local inst="_zexbuild-install/overlayer/zexlib/union"
+    mkdir -p "$PAYLOAD_DIR"
+    cp -a "$inst"/. "$PAYLOAD_DIR/"
+    :
+}

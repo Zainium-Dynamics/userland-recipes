@@ -1,0 +1,30 @@
+[package]
+name             = "pybind11"
+version          = "3.1.0"
+description      = "pybind11 -- seamless C++/Python bindings (headers)"
+license          = "BSD-3-Clause"
+maintainer       = "Zainium Dynamics"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["musl"]
+provides         = ["pybind11"]
+tags             = ["library", "header"]
+
+[install]
+include = "/overlayer/zexlib/union/include"
+share   = "/overlayer/zexlib/union/share"
+
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]
