@@ -1,0 +1,29 @@
+[package]
+name             = "tinyxml2"
+version          = "11.0.0"
+description      = "Small, efficient C++ XML parser (tinyxml2)"
+license          = "Zlib"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://github.com/leethomason/tinyxml2"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["musl"]
+provides         = ["tinyxml2"]
+tags             = ["library", "dynamic"]
+
+[install]
+lib     = "/overlayer/zexlib/union/lib"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]
