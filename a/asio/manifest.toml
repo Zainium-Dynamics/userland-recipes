@@ -1,0 +1,30 @@
+[package]
+name             = "asio"
+version          = "1.38.2"
+description      = "ASIO -- cross-platform C++ networking library (standalone, header-only)"
+license          = "BSL-1.0"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://think-async.com/Asio/"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["musl"]
+provides         = ["asio"]
+tags             = ["library", "header"]
+
+[install]
+include = "/overlayer/zexlib/union/include"
+lib     = "/overlayer/zexlib/union/lib"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]
