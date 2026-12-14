@@ -1,0 +1,24 @@
+maintainer="Zainium Dynamics"
+pkgname=eigen
+pkgver=5.0.1
+pkgrel=0
+source="https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.tar.gz"
+sha256sums="e9c326dc8c05cd1e044c71f30f1b2e34a6161a3b6ecf445d56b53ff1669e3dec  eigen-5.0.1.tar.gz"
+makedepends="cmake samurai"
+
+build() {
+    cmake -B build -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/overlayer/syshub \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DEIGEN_BUILD_DOC=OFF -DEIGEN_BUILD_TESTING=OFF \
+        -DEIGEN_BUILD_BLAS=OFF -DEIGEN_BUILD_LAPACK=OFF -DEIGEN_BUILD_DEMOS=OFF
+    DESTDIR="$(pwd)/_zexbuild-install" cmake --install build
+}
+
+package() {
+    local inst="_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR"
+    cp -a "$inst"/. "$PAYLOAD_DIR/"
+    :
+}

@@ -1,0 +1,30 @@
+[package]
+name             = "yaml-cpp-dev"
+version          = "0.8.0"
+description      = "yaml-cpp headers, cmake, pkgconfig"
+license          = "MIT"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://github.com/jbeder/yaml-cpp"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["yaml-cpp"]
+provides         = ["yaml-cpp-dev"]
+tags             = ["library", "dev"]
+
+[install]
+include = "/overlayer/zexlib/union/include"
+lib     = "/overlayer/zexlib/union/lib"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]

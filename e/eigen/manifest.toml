@@ -1,0 +1,31 @@
+[package]
+name             = "eigen"
+version          = "5.0.1"
+description      = "Eigen -- C++ template library for linear algebra (headers)"
+license          = "MPL-2.0"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://eigen.tuxfamily.org"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["musl"]
+provides         = ["eigen"]
+tags             = ["library", "header"]
+
+[install]
+include = "/overlayer/zexlib/union/include"
+share   = "/overlayer/zexlib/union/share"
+lib     = "/overlayer/zexlib/union/lib"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]

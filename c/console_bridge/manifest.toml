@@ -1,0 +1,29 @@
+[package]
+name             = "console_bridge"
+version          = "1.0.2"
+description      = "console_bridge -- logging wrapper used by ROS"
+license          = "BSD-3-Clause"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://github.com/ros/console_bridge"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["musl"]
+provides         = ["console_bridge"]
+tags             = ["library", "dynamic"]
+
+[install]
+lib     = "/overlayer/zexlib/union/lib"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]

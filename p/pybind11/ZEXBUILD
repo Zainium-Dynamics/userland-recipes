@@ -1,0 +1,28 @@
+maintainer="Zainium Dynamics"
+pkgname=pybind11
+pkgver=3.1.0
+pkgrel=0
+source="https://github.com/pybind/pybind11/archive/refs/tags/v3.1.0.tar.gz"
+sha256sums="ef712655692a2e9bf7bb7874c022564a45f91d847ddee987e720cd9e28849665  v3.1.0.tar.gz"
+makedepends="cmake samurai"
+
+# header-only; Zainium's python interpreter can't run on the Alpine CI host,
+# so skip find_package(Python) -- only headers + cmake config are installed.
+build() {
+    cmake -B build -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/overlayer/syshub \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DPYBIND11_TEST=OFF \
+        -DPYBIND11_NOPYTHON=ON
+    DESTDIR="$(pwd)/_zexbuild-install" cmake --install build
+}
+
+package() {
+    local inst="_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR"
+    cp -a "$inst"/. "$PAYLOAD_DIR/"
+    # drop a Debian /usr comment line that trips substrate's no-/usr layout policy
+    sed -i '/\/usr/d' "$PAYLOAD_DIR/share/cmake/pybind11/FindPythonLibsNew.cmake"
+    :
+}

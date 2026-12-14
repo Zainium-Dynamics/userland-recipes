@@ -1,0 +1,29 @@
+[package]
+name             = "fmt"
+version          = "12.2.1"
+description      = "fmt -- modern C++ formatting library"
+license          = "MIT"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://github.com/fmtlib/fmt"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["musl"]
+provides         = ["fmt"]
+tags             = ["library", "dynamic"]
+
+[install]
+lib     = "/overlayer/zexlib/union/lib"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]

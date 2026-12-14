@@ -1,0 +1,33 @@
+maintainer="Zainium Dynamics"
+pkgname=fmt
+pkgver=12.2.1
+pkgrel=0
+subpackages="fmt-dev"
+source="https://github.com/fmtlib/fmt/archive/refs/tags/12.2.1.tar.gz"
+sha256sums="449374d74f31b67796dece454d59b93e6f1538efcce0e9ac78000c98142c139e  12.2.1.tar.gz"
+makedepends="cmake samurai"
+
+build() {
+    cmake -B build -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/overlayer/syshub \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DBUILD_SHARED_LIBS=ON -DFMT_TEST=OFF -DFMT_DOC=OFF
+    ninja -C build
+    DESTDIR="$(pwd)/_zexbuild-install" ninja -C build install
+}
+
+package() {
+    local inst="_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR/lib"
+    cp -P "$inst"/lib/*.so* "$PAYLOAD_DIR/lib/"
+}
+
+dev() {
+    local inst="_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR"
+    cp -a "$inst"/include "$PAYLOAD_DIR/include"
+    cp -a "$inst"/lib "$PAYLOAD_DIR/lib"
+    rm -f "$PAYLOAD_DIR"/lib/*.so*
+    :
+}
