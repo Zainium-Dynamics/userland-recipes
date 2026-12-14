@@ -1,0 +1,162 @@
+# Zainium rosdep — ROS dependency key -> how Zainium provides it.
+#
+# Our own rosdep: upstream rosdep has no Zainium rules, so this is the map.
+# A key that is itself a ROS package in src/ needs no entry (colcon builds it);
+# the vendored *_vendor packages are in src/ too, so they drop out on their own.
+#
+#   via    = "zex" (a Zainium package) | "pip" (into the build venv) | "skip"
+#   pkg    = the package / pip name            (not needed for skip)
+#   source = zex mirror ("" = confirm; zainium | alpine-community | void-musl-current)
+#   reason = why skipped (skip only)
+#
+# Scope = ros_core / ros_base (full desktop + simulation are marked skip; flip
+# those to zex when you go for rviz2/perception/gazebo).
+
+[map]
+
+# ============ pip (build venv) ============
+python3-numpy              = { via = "pip", pkg = "numpy" }
+python3-lark               = { via = "pip", pkg = "lark" }
+python3-lark-parser        = { via = "pip", pkg = "lark" }
+python3-empy               = { via = "pip", pkg = "empy==3.3.4" }
+python3-pytest             = { via = "pip", pkg = "pytest" }
+python3-pytest-asyncio     = { via = "pip", pkg = "pytest-asyncio" }
+python3-pytest-cov         = { via = "pip", pkg = "pytest-cov" }
+python3-pytest-mock        = { via = "pip", pkg = "pytest-mock" }
+python3-pytest-timeout     = { via = "pip", pkg = "pytest-timeout" }
+python3-setuptools         = { via = "pip", pkg = "setuptools" }
+python3-pyparsing          = { via = "pip", pkg = "pyparsing" }
+python3-packaging          = { via = "pip", pkg = "packaging" }
+python3-catkin-pkg-modules = { via = "pip", pkg = "catkin_pkg" }
+python3-importlib-metadata = { via = "pip", pkg = "importlib_metadata" }
+python3-yaml               = { via = "pip", pkg = "pyyaml" }
+python3-argcomplete        = { via = "pip", pkg = "argcomplete" }
+python3-colorama           = { via = "pip", pkg = "colorama" }
+python3-cryptography       = { via = "pip", pkg = "cryptography" }
+python3-fastjsonschema     = { via = "pip", pkg = "fastjsonschema" }
+python3-lxml               = { via = "pip", pkg = "lxml" }
+python3-osrf-pycommon      = { via = "pip", pkg = "osrf-pycommon" }
+python3-psutil             = { via = "pip", pkg = "psutil" }
+python3-pydantic           = { via = "pip", pkg = "pydantic" }
+python3-rosdistro-modules  = { via = "pip", pkg = "rosdistro" }
+python3-typing-extensions  = { via = "pip", pkg = "typing_extensions" }
+python3-types-pyyaml       = { via = "pip", pkg = "types-PyYAML" }
+python3-vcstool            = { via = "pip", pkg = "vcstool" }
+
+# ============ zex: system libraries (core/base) ============
+eigen                 = { via = "zex", pkg = "eigen",         source = "" }
+tinyxml2              = { via = "zex", pkg = "tinyxml2",       source = "" }
+console_bridge        = { via = "zex", pkg = "console_bridge", source = "" }
+libconsole-bridge-dev = { via = "zex", pkg = "console_bridge", source = "" }
+cli11                 = { via = "zex", pkg = "cli11",         source = "" }
+libssl-dev            = { via = "zex", pkg = "openssl",       source = "" }
+openssl               = { via = "zex", pkg = "openssl",       source = "" }
+libyaml               = { via = "zex", pkg = "libyaml",       source = "" }
+libyaml-dev           = { via = "zex", pkg = "libyaml",       source = "" }
+yaml                  = { via = "zex", pkg = "libyaml",       source = "" }
+yaml-cpp              = { via = "zex", pkg = "yaml-cpp",      source = "" }
+liblz4-dev            = { via = "zex", pkg = "lz4",           source = "" }
+libzstd-dev           = { via = "zex", pkg = "zstd",          source = "" }
+libsqlite3-dev        = { via = "zex", pkg = "sqlite",        source = "" }
+libncurses-dev        = { via = "zex", pkg = "ncurses",       source = "" }
+nlohmann-json-dev     = { via = "zex", pkg = "nlohmann-json", source = "" }
+libcurl               = { via = "zex", pkg = "curl",          source = "" }
+libcurl-dev           = { via = "zex", pkg = "curl",          source = "" }
+asio                  = { via = "zex", pkg = "asio",          source = "" }
+pybind11              = { via = "zex", pkg = "pybind11",      source = "" }
+pybind11-dev          = { via = "zex", pkg = "pybind11",      source = "" }
+spdlog                = { via = "zex", pkg = "spdlog",        source = "" }
+fmt                   = { via = "zex", pkg = "fmt",           source = "" }
+libxml2               = { via = "zex", pkg = "libxml2",       source = "" }
+libxml2-utils         = { via = "zex", pkg = "libxml2",       source = "" }
+libacl1-dev           = { via = "zex", pkg = "acl",           source = "" }
+acl                   = { via = "zex", pkg = "acl",           source = "" }
+gtest                 = { via = "zex", pkg = "googletest",    source = "" }
+googletest            = { via = "zex", pkg = "googletest",    source = "" }
+libgtest-dev          = { via = "zex", pkg = "googletest",    source = "" }
+libgmock-dev          = { via = "zex", pkg = "googletest",    source = "" }
+benchmark             = { via = "zex", pkg = "google-benchmark", source = "" }
+procps                = { via = "zex", pkg = "procps",        source = "" }
+libatomic             = { via = "zex", pkg = "gcc",           source = "" }
+python3               = { via = "zex", pkg = "python3",       source = "" }
+python3-dev           = { via = "zex", pkg = "python3",       source = "" }
+
+# ============ zex: build tools (usually already in the toolchain) ============
+cmake        = { via = "zex", pkg = "cmake",   source = "" }
+pkg-config   = { via = "zex", pkg = "pkgconf", source = "" }
+git          = { via = "zex", pkg = "git",     source = "" }
+cargo        = { via = "zex", pkg = "cargo",   source = "" }
+clang        = { via = "zex", pkg = "clang",   source = "" }
+
+# ============ DDS middleware (Cyclone recommended) ============
+cyclonedds   = { via = "zex", pkg = "cyclonedds", source = "" }
+
+# ============ skip: not needed for core/base ============
+# desktop / rviz2 / rqt (GUI). Map to zex when going full desktop.
+assimp         = { via = "skip", reason = "rviz mesh loading (desktop)" }
+assimp-dev     = { via = "skip", reason = "rviz mesh loading (desktop)" }
+bullet         = { via = "skip", reason = "collision/physics (desktop)" }
+libfreetype-dev = { via = "skip", reason = "rviz text (desktop)" }
+libfreetype6   = { via = "skip", reason = "rviz text (desktop)" }
+libglew-dev    = { via = "skip", reason = "OpenGL (rviz)" }
+opengl         = { via = "skip", reason = "OpenGL (rviz)" }
+libx11-dev     = { via = "skip", reason = "X11 (rviz/rqt)" }
+libxaw         = { via = "skip", reason = "X11 (rviz/rqt)" }
+libxrandr      = { via = "skip", reason = "X11 (rviz/rqt)" }
+libqt6-core    = { via = "skip", reason = "Qt (rviz/rqt)" }
+libqt6-gui     = { via = "skip", reason = "Qt (rviz/rqt)" }
+libqt6-opengl  = { via = "skip", reason = "Qt (rviz/rqt)" }
+libqt6-widgets = { via = "skip", reason = "Qt (rviz/rqt)" }
+libqt6svg6     = { via = "skip", reason = "Qt (rviz/rqt)" }
+qt6-base-dev   = { via = "skip", reason = "Qt (rviz/rqt)" }
+qt6-qmake      = { via = "skip", reason = "Qt (rviz/rqt)" }
+qt6-svg-dev    = { via = "skip", reason = "Qt (rviz/rqt)" }
+python3-pyqt6      = { via = "skip", reason = "Qt bindings (rqt)" }
+python3-qt-bindings = { via = "skip", reason = "Qt bindings (rqt)" }
+python3-cairo      = { via = "skip", reason = "GUI drawing" }
+python3-pil        = { via = "skip", reason = "imaging (desktop)" }
+python3-pydot      = { via = "skip", reason = "graph viz (rqt_graph)" }
+python3-pygraphviz = { via = "skip", reason = "graph viz (rqt_graph)" }
+python3-matplotlib = { via = "skip", reason = "plotting (optional)" }
+tango-icon-theme   = { via = "skip", reason = "icons (desktop)" }
+# kinematics / perception (not core)
+liborocos-kdl     = { via = "skip", reason = "KDL kinematics (not core)" }
+liborocos-kdl-dev = { via = "skip", reason = "KDL kinematics (not core)" }
+python3-pykdl     = { via = "skip", reason = "KDL python (not core)" }
+libopencv-core      = { via = "skip", reason = "OpenCV vision (perception)" }
+libopencv-dev       = { via = "skip", reason = "OpenCV vision (perception)" }
+libopencv-highgui   = { via = "skip", reason = "OpenCV vision (perception)" }
+libopencv-imgcodecs = { via = "skip", reason = "OpenCV vision (perception)" }
+libopencv-imgproc   = { via = "skip", reason = "OpenCV vision (perception)" }
+libopencv-videoio   = { via = "skip", reason = "OpenCV vision (perception)" }
+# Gazebo simulation
+gz-cmake = { via = "skip", reason = "Gazebo sim" }
+gz-math  = { via = "skip", reason = "Gazebo sim" }
+gz-utils = { via = "skip", reason = "Gazebo sim" }
+# proprietary DDS
+"rti-connext-dds-7.7.0" = { via = "skip", reason = "proprietary DDS; using Cyclone" }
+# LTTng tracing (disable at build)
+liblttng-ctl-dev  = { via = "skip", reason = "LTTng tracing (optional)" }
+liblttng-ust-dev  = { via = "skip", reason = "LTTng tracing (optional)" }
+lttng-tools       = { via = "skip", reason = "LTTng tracing (optional)" }
+python3-babeltrace = { via = "skip", reason = "LTTng trace reader (optional)" }
+# lint / style (ament tests only, not needed to build)
+clang-format = { via = "skip", reason = "lint/test only" }
+clang-tidy   = { via = "skip", reason = "lint/test only" }
+cppcheck     = { via = "skip", reason = "lint/test only" }
+uncrustify   = { via = "skip", reason = "lint/test only" }
+pydocstyle   = { via = "skip", reason = "lint/test only" }
+pyflakes3    = { via = "skip", reason = "lint/test only" }
+python3-pycodestyle = { via = "skip", reason = "lint/test only" }
+python3-mypy        = { via = "skip", reason = "lint/test only" }
+python3-flake8                 = { via = "skip", reason = "lint/test only" }
+python3-flake8-blind-except    = { via = "skip", reason = "lint/test only" }
+python3-flake8-builtins        = { via = "skip", reason = "lint/test only" }
+python3-flake8-class-newline   = { via = "skip", reason = "lint/test only" }
+python3-flake8-comprehensions  = { via = "skip", reason = "lint/test only" }
+python3-flake8-deprecated      = { via = "skip", reason = "lint/test only" }
+python3-flake8-import-order    = { via = "skip", reason = "lint/test only" }
+python3-flake8-quotes          = { via = "skip", reason = "lint/test only" }
+# misc tools, not build deps
+graphviz = { via = "skip", reason = "docs/graph (optional)" }
+fzf      = { via = "skip", reason = "shell tool, not a build dep" }
