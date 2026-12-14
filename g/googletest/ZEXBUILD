@@ -1,0 +1,25 @@
+maintainer="Zainium Dynamics"
+pkgname=googletest
+pkgver=1.18.0
+pkgrel=0
+source="https://github.com/google/googletest/archive/refs/tags/v1.18.0.tar.gz"
+sha256sums="6e3191c1455468b3fc35a417fb565c1c5071aee1b7e7f85e30cf48a98d37d8b5  v1.18.0.tar.gz"
+needs_toolchain="gcc-musl cmake ninja"
+
+build() {
+    cd "googletest-1.18.0"
+    cmake -B builddir -G Ninja \
+        -DCMAKE_INSTALL_PREFIX=/overlayer/zexlib/union \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DBUILD_SHARED_LIBS=ON -Dgtest_build_tests=OFF
+    ninja -C builddir
+    DESTDIR="$(pwd)/_zexbuild-install" ninja -C builddir install
+}
+
+package() {
+    local inst="_zexbuild-install/overlayer/zexlib/union"
+    mkdir -p "$PAYLOAD_DIR"
+    cp -a "$inst"/. "$PAYLOAD_DIR/"
+    :
+}
