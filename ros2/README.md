@@ -1,8 +1,9 @@
-# ros/ — Zainium ROS 2 tooling (build-time only)
+# ros2/ — Zainium ROS 2 tooling (build-time only)
 
 Not shipped to users. Helpers for putting ROS 2 into Zainium userland
-(/overlayer/zexlib/union). The actual packages are normal recipes elsewhere
-in this repo; these files only drive source fetch and dependency mapping.
+(/overlayer/zexlib/union). The actual packages are normal recipes in this repo's
+letter folders (f/fmt, t/tinyxml2, ...); these files only drive source fetch and
+dependency mapping.
 
 - ros2-zainium-plan.md  — plan: glibc build, Cyclone DDS, colcon bundle, union install
 - ros2-clone.sh         — shallow-clone full ROS 2 source (rolling) into ./ros2-lyrical
