@@ -4,6 +4,7 @@ version          = "1.18.0"
 description      = "GoogleTest -- C++ test framework (gtest/gmock)"
 license          = "BSD-3-Clause"
 maintainer       = "Zainium Dynamics"
+homepage         = "https://github.com/google/googletest"
 build_type       = "dynamic"
 libc_target      = "musl"
 
@@ -18,8 +19,6 @@ tags             = ["library", "dynamic"]
 
 [install]
 lib     = "/overlayer/zexlib/union/lib"
-include = "/overlayer/zexlib/union/include"
-
 _syshub = false
 
 [remove]

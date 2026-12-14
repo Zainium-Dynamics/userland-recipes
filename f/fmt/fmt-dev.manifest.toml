@@ -1,0 +1,30 @@
+[package]
+name             = "fmt-dev"
+version          = "12.2.1"
+description      = "fmt headers, cmake, pkgconfig"
+license          = "MIT"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://github.com/fmtlib/fmt"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["fmt"]
+provides         = ["fmt-dev"]
+tags             = ["library", "dev"]
+
+[install]
+include = "/overlayer/zexlib/union/include"
+lib     = "/overlayer/zexlib/union/lib"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]

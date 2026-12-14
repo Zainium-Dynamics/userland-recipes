@@ -4,21 +4,19 @@ pkgver=5.0.1
 pkgrel=0
 source="https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.tar.gz"
 sha256sums="e9c326dc8c05cd1e044c71f30f1b2e34a6161a3b6ecf445d56b53ff1669e3dec  eigen-5.0.1.tar.gz"
-needs_toolchain="gcc-musl cmake ninja"
+makedepends="cmake samurai"
 
 build() {
-    cd "eigen-5.0.1"
-    cmake -B builddir -G Ninja \
-        -DCMAKE_INSTALL_PREFIX=/overlayer/zexlib/union \
-        -DCMAKE_INSTALL_LIBDIR=lib \
+    cmake -B build -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/overlayer/syshub \
+        -DCMAKE_INSTALL_LIBDIR=lib \
         -DEIGEN_BUILD_DOC=OFF -DBUILD_TESTING=OFF
-    ninja -C builddir
-    DESTDIR="$(pwd)/_zexbuild-install" ninja -C builddir install
+    DESTDIR="$(pwd)/_zexbuild-install" cmake --install build
 }
 
 package() {
-    local inst="_zexbuild-install/overlayer/zexlib/union"
+    local inst="_zexbuild-install/overlayer/syshub"
     mkdir -p "$PAYLOAD_DIR"
     cp -a "$inst"/. "$PAYLOAD_DIR/"
     :

@@ -1,0 +1,33 @@
+maintainer="Zainium Dynamics"
+pkgname=console_bridge
+pkgver=1.0.2
+pkgrel=0
+subpackages="console_bridge-dev"
+source="https://github.com/ros/console_bridge/archive/refs/tags/1.0.2.tar.gz"
+sha256sums="303a619c01a9e14a3c82eb9762b8a428ef5311a6d46353872ab9a904358be4a4  1.0.2.tar.gz"
+makedepends="cmake samurai"
+
+build() {
+    cmake -B build -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/overlayer/syshub \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DBUILD_SHARED_LIBS=ON
+    ninja -C build
+    DESTDIR="$(pwd)/_zexbuild-install" ninja -C build install
+}
+
+package() {
+    local inst="_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR/lib"
+    cp -P "$inst"/lib/*.so* "$PAYLOAD_DIR/lib/"
+}
+
+dev() {
+    local inst="_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR"
+    cp -a "$inst"/include "$PAYLOAD_DIR/include"
+    cp -a "$inst"/lib "$PAYLOAD_DIR/lib"
+    rm -f "$PAYLOAD_DIR"/lib/*.so*
+    :
+}

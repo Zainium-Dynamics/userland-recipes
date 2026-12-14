@@ -2,24 +2,32 @@ maintainer="Zainium Dynamics"
 pkgname=yaml-cpp
 pkgver=0.8.0
 pkgrel=0
+subpackages="yaml-cpp-dev"
 source="https://github.com/jbeder/yaml-cpp/archive/refs/tags/0.8.0.tar.gz"
 sha256sums="fbe74bbdcee21d656715688706da3c8becfd946d92cd44705cc6098bb23b3a16  0.8.0.tar.gz"
-needs_toolchain="gcc-musl cmake ninja"
+makedepends="cmake samurai"
 
 build() {
-    cd "yaml-cpp-0.8.0"
-    cmake -B builddir -G Ninja \
-        -DCMAKE_INSTALL_PREFIX=/overlayer/zexlib/union \
-        -DCMAKE_INSTALL_LIBDIR=lib \
+    cmake -B build -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/overlayer/syshub \
+        -DCMAKE_INSTALL_LIBDIR=lib \
         -DYAML_BUILD_SHARED_LIBS=ON -DYAML_CPP_BUILD_TESTS=OFF
-    ninja -C builddir
-    DESTDIR="$(pwd)/_zexbuild-install" ninja -C builddir install
+    ninja -C build
+    DESTDIR="$(pwd)/_zexbuild-install" ninja -C build install
 }
 
 package() {
-    local inst="_zexbuild-install/overlayer/zexlib/union"
+    local inst="_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR/lib"
+    cp -P "$inst"/lib/*.so* "$PAYLOAD_DIR/lib/"
+}
+
+dev() {
+    local inst="_zexbuild-install/overlayer/syshub"
     mkdir -p "$PAYLOAD_DIR"
-    cp -a "$inst"/. "$PAYLOAD_DIR/"
+    cp -a "$inst"/include "$PAYLOAD_DIR/include"
+    cp -a "$inst"/lib "$PAYLOAD_DIR/lib"
+    rm -f "$PAYLOAD_DIR"/lib/*.so*
     :
 }

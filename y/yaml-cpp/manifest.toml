@@ -4,6 +4,7 @@ version          = "0.8.0"
 description      = "yaml-cpp -- YAML parser and emitter for C++"
 license          = "MIT"
 maintainer       = "Zainium Dynamics"
+homepage         = "https://github.com/jbeder/yaml-cpp"
 build_type       = "dynamic"
 libc_target      = "musl"
 
@@ -18,8 +19,6 @@ tags             = ["library", "dynamic"]
 
 [install]
 lib     = "/overlayer/zexlib/union/lib"
-include = "/overlayer/zexlib/union/include"
-
 _syshub = false
 
 [remove]

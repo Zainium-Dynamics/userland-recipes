@@ -4,6 +4,7 @@ version          = "1.17.0"
 description      = "spdlog -- fast C++ logging library"
 license          = "MIT"
 maintainer       = "Zainium Dynamics"
+homepage         = "https://github.com/gabime/spdlog"
 build_type       = "dynamic"
 libc_target      = "musl"
 
@@ -18,8 +19,6 @@ tags             = ["library", "dynamic"]
 
 [install]
 lib     = "/overlayer/zexlib/union/lib"
-include = "/overlayer/zexlib/union/include"
-
 _syshub = false
 
 [remove]
