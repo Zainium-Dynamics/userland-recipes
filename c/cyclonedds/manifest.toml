@@ -1,0 +1,30 @@
+[package]
+name             = "cyclonedds"
+version          = "11.1.0"
+description      = "Eclipse Cyclone DDS -- OMG DDS implementation (runtime + idlc)"
+license          = "EPL-2.0 OR BSD-3-Clause"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://github.com/eclipse-cyclonedds/cyclonedds"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["musl"]
+provides         = ["cyclonedds"]
+tags             = ["library", "dds"]
+
+[install]
+bin     = "/overlayer/zexlib/union/bin"
+lib     = "/overlayer/zexlib/union/lib"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]

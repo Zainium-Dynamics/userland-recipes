@@ -1,0 +1,37 @@
+maintainer="Zainium Dynamics"
+pkgname=cyclonedds
+pkgver=11.1.0
+pkgrel=0
+subpackages="cyclonedds-dev"
+source="https://github.com/eclipse-cyclonedds/cyclonedds/archive/refs/tags/11.1.0.tar.gz"
+sha256sums="ac1a07cfd58da678d9ba2dc215863c6e3bc2afdd30295b241f5ed99818188182  11.1.0.tar.gz"
+makedepends="cmake samurai"
+
+# replant patch: FHS paths baked into idlpp (system.c) and ddsi config help strings
+build() {
+    patch -p1 < "$RECIPE_DIR/0001-zainium-paths.patch"
+    cmake -B build -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/overlayer/syshub \
+        -DCMAKE_INSTALL_LIBDIR=lib \
+        -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF -DBUILD_EXAMPLES=OFF \
+        -DENABLE_SSL=OFF -DENABLE_SECURITY=OFF
+    ninja -C build
+    DESTDIR="$(pwd)/_zexbuild-install" ninja -C build install
+}
+
+package() {
+    local inst="_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR/bin" "$PAYLOAD_DIR/lib"
+    cp -P "$inst"/lib/*.so* "$PAYLOAD_DIR/lib/"
+    cp -a "$inst"/bin/. "$PAYLOAD_DIR/bin/"
+}
+
+dev() {
+    local inst="_zexbuild-install/overlayer/syshub"
+    mkdir -p "$PAYLOAD_DIR"
+    cp -a "$inst"/include "$PAYLOAD_DIR/include"
+    cp -a "$inst"/lib "$PAYLOAD_DIR/lib"
+    rm -f "$PAYLOAD_DIR"/lib/*.so*
+    :
+}

@@ -1,0 +1,234 @@
+--- a/cmake/Modules/llvm-cov-wrapper
++++ b/cmake/Modules/llvm-cov-wrapper
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/overlayer/syshub/bin/sh
+ 
+ # This file is part of CMake-codecov.
+ #
+--- a/fuzz/check.sh
++++ b/fuzz/check.sh
+@@ -1,4 +1,4 @@
+-#!/usr/bin/bash
++#!/overlayer/syshub/bin/bash
+ 
+ if [ ! -f "infra/helper.py" ] ; then
+   echo "this script must be executed in the oss-fuzz directory" 2>&1
+--- a/fuzz/fuzz_handshake/patch_lpm.py
++++ b/fuzz/fuzz_handshake/patch_lpm.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ 
+ from pathlib import Path
+ import shutil
+--- a/fuzz/fuzz_handshake/prepare.sh
++++ b/fuzz/fuzz_handshake/prepare.sh
+@@ -1,4 +1,4 @@
+-#!/bin/bash -eu
++#!/overlayer/syshub/bin/bash -eu
+ 
+ 
+ prepare_fuzz_handshake() {
+--- a/fuzz/fuzz_sample_deser/generate_idl.py
++++ b/fuzz/fuzz_sample_deser/generate_idl.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python
++#!/overlayer/syshub/bin/env python
+ 
+ import argparse
+ import os
+--- a/fuzz/fuzz_sample_deser/prepare.sh
++++ b/fuzz/fuzz_sample_deser/prepare.sh
+@@ -1,4 +1,4 @@
+-#!/bin/bash -eu
++#!/overlayer/syshub/bin/bash -eu
+ 
+ prepare_fuzz_deser() {
+     apt-get -y install python3 python3-pip libssl-dev
+--- a/fuzz/local.sh
++++ b/fuzz/local.sh
+@@ -1,4 +1,4 @@
+-#!/usr/bin/bash
++#!/overlayer/syshub/bin/bash
+ 
+ # Local build
+ #
+@@ -31,8 +31,8 @@
+ else
+     export CXX="${CXX:-clang++}"
+ fi
+-if [ -z "${LIB_FUZZING_ENGINE:-}" ] && [ -f /usr/lib/llvm-18/lib/libFuzzer.a ] ; then
++if [ -z "${LIB_FUZZING_ENGINE:-}" ] && [ -f /overlayer/syshub/lib/llvm-18/lib/libFuzzer.a ] ; then
+-    export LIB_FUZZING_ENGINE=/usr/lib/llvm-18/lib/libFuzzer.a
++    export LIB_FUZZING_ENGINE=/overlayer/syshub/lib/llvm-18/lib/libFuzzer.a
+ else
+     export LIB_FUZZING_ENGINE="${LIB_FUZZING_ENGINE:-}"
+ fi
+--- a/fuzz/oss-fuzz-build.sh
++++ b/fuzz/oss-fuzz-build.sh
+@@ -1,4 +1,4 @@
+-#!/bin/bash -eu
++#!/overlayer/syshub/bin/bash -eu
+ 
+ #
+ # Copyright(c) 2006 to 2021 ZettaScale Technology and others
+@@ -29,7 +29,7 @@
+     -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+     -DPython3_EXECUTABLE="$python" \
+     -DFUZZ_SAMPLE_DESER_SEED="$seed" \
+-    -DCMAKE_INSTALL_PREFIX=/usr/local ..
++    -DCMAKE_INSTALL_PREFIX=/overlayer/syshub ..
+ cmake --build .
+ cmake --build . --target install
+ cd ..
+--- a/ports/solaris2.6/guess-config
++++ b/ports/solaris2.6/guess-config
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/overlayer/syshub/bin/sh
+ 
+ s=`uname -s`
+ case "$s" in
+--- a/ports/zephyr/copy_examples.sh
++++ b/ports/zephyr/copy_examples.sh
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env bash
++#!/overlayer/syshub/bin/env bash
+ set -e
+ 
+ CYCLONEDDS_HOME="${CYCLONEDDS_HOME:-"$(pwd)/../../"}"
+--- a/scripts/docker/build_cyclonedds.sh
++++ b/scripts/docker/build_cyclonedds.sh
+@@ -1,4 +1,4 @@
+-#!/bin/bash
++#!/overlayer/syshub/bin/bash
+ 
+ # Copyright(c) 2020 Prasanna Bhat
+ 
+@@ -19,8 +19,8 @@
+ 
+ echo "WORKSPACE is $WORKSPACE"
+ 
+-docker run -it --rm -v $WORKSPACE/:/cyclonedds --workdir /cyclonedds $IMAGE_NAME /bin/bash -c "./scripts/build.sh clean"
++docker run -it --rm -v $WORKSPACE/:/cyclonedds --workdir /cyclonedds $IMAGE_NAME /overlayer/syshub/bin/bash -c "./scripts/build.sh clean"
+ # Launch the docker after build
+-docker run --name $CONTAINER_NAME -it --rm -v $WORKSPACE/:/cyclonedds --workdir /cyclonedds $IMAGE_NAME /bin/bash
++docker run --name $CONTAINER_NAME -it --rm -v $WORKSPACE/:/cyclonedds --workdir /cyclonedds $IMAGE_NAME /overlayer/syshub/bin/bash
+ # If you want to connect to the above docker to run cyclonedds examples (multiple apps in separate terminals) , use the below command
+-# docker exec -it cyclonedds /bin/bash
+\ No newline at end of file
++# docker exec -it cyclonedds /overlayer/syshub/bin/bash
+\ No newline at end of file
+--- a/scripts/docker/build_docker_image.sh
++++ b/scripts/docker/build_docker_image.sh
+@@ -1,4 +1,4 @@
+-#!/bin/bash
++#!/overlayer/syshub/bin/bash
+ 
+ # Copyright(c) 2020 Prasanna Bhat
+ 
+--- a/src/core/ddsi/src/ddsi__cfgelems.h
++++ b/src/core/ddsi/src/ddsi__cfgelems.h
+@@ -543,7 +543,7 @@
+     DESCRIPTION(
+       "<p>This element points to the path of the Authentication plugin library.</p>\n"
+       "<p>It can be either absolute path excluding file extension "
+-      "( /usr/lib/dds_security_auth ) or single file without extension "
++      "( /overlayer/syshub/lib/dds_security_auth ) or single file without extension "
+       "( dds_security_auth ).</p>\n"
+       "<p>If a single file is supplied, the library is located by the "
+       "current working directory, or LD_LIBRARY_PATH for Unix systems, and "
+@@ -576,7 +576,7 @@
+     DESCRIPTION(
+       "<p>This element points to the path of Access Control plugin library.</p>\n"
+       "<p>It can be either absolute path excluding file extension "
+-      "( /usr/lib/dds_security_ac ) or single file without extension "
++      "( /overlayer/syshub/lib/dds_security_ac ) or single file without extension "
+       "( dds_security_ac ).</p>\n"
+       "<p>If a single file is supplied, the library is located by the "
+       "current working directory, or LD_LIBRARY_PATH for Unix systems, and "
+@@ -609,7 +609,7 @@
+     DESCRIPTION(
+       "<p>This element points to the path of the Cryptographic plugin library.</p>\n"
+       "<p>It can be either absolute path excluding file extension "
+-      "( /usr/lib/dds_security_crypto ) or single file without extension "
++      "( /overlayer/syshub/lib/dds_security_crypto ) or single file without extension "
+       "( dds_security_crypto ).</p>\n"
+       "<p>If a single file is supplied, the is library located by the "
+       "current working directory, or LD_LIBRARY_PATH for Unix systems, and "
+--- a/src/core/xtests/initsampledeliv/runtest
++++ b/src/core/xtests/initsampledeliv/runtest
+@@ -1,4 +1,4 @@
+-#!/bin/bash
++#!/overlayer/syshub/bin/bash
+ #
+ # Copyright(c) 2019 ZettaScale Technology and others
+ #
+--- a/src/tools/decode-trace
++++ b/src/tools/decode-trace
+@@ -1,4 +1,4 @@
+-#!/usr/bin/perl -w
++#!/overlayer/syshub/bin/perl -w
+ #
+ # Copyright(c) 2019 to 2022 ZettaScale Technology and others
+ #
+--- a/src/tools/idlc/idlpp/src/system.c
++++ b/src/tools/idlc/idlpp/src/system.c
+@@ -2320,7 +2320,7 @@
+     }
+ 
+ #if SYS_FAMILY == SYS_UNIX
+-    set_a_dir( "/usr/local/include");
++    set_a_dir( "/overlayer/syshub/include");
+ #endif
+ 
+ #ifdef  C_INCLUDE_DIR1
+@@ -2333,11 +2333,11 @@
+ #if SYS_FAMILY == SYS_UNIX
+ #if SYSTEM == SYS_CYGWIN
+     if (no_cygwin)                          /* -mno-cygwin          */
+-        set_a_dir( "/usr/include/mingw");
++        set_a_dir( "/overlayer/syshub/include/mingw");
+     else
+-        set_a_dir( "/usr/include");
++        set_a_dir( "/overlayer/syshub/include");
+ #else
+-    set_a_dir( "/usr/include"); /* Should be placed after C_INCLUDE_DIR?    */
++    set_a_dir( "/overlayer/syshub/include"); /* Should be placed after C_INCLUDE_DIR?    */
+ #endif
+ #endif
+ }
+@@ -2465,7 +2465,7 @@
+         /* Logical system root specified and dirname is system header dir   */
+         char    delim[ 2] = { EOS, EOS};
+ #if SYSTEM == SYS_MAC
+-        if (! isframework && memcmp( dirname, "/usr/", 5) != 0)
++        if (! isframework && memcmp( dirname, "/overlayer/syshub/", 5) != 0)
+             return  NULL;           /* /Developer/usr/lib/gcc/      */
+ #endif
+         if (dirname[ 0] != PATH_DELIM)
+@@ -2649,9 +2649,9 @@
+ 
+ #if SYSTEM == SYS_CYGWIN
+     /* Convert to "/cygdirve/x/dir" style of absolute path-list     */
+-    if (len >= 8 && (memcmp( cp1, "/usr/bin", 8) == 0
++    if (len >= 8 && (memcmp( cp1, "/overlayer/syshub/bin", 8) == 0
+-                    || memcmp( cp1, "/usr/lib", 8) == 0)) {
++                    || memcmp( cp1, "/overlayer/syshub/lib", 8) == 0)) {
+-        memmove( cp1, cp1 + 4, len - 4 + 1);    /* Remove "/usr"    */
++        memmove( cp1, cp1 + 4, len - 4 + 1);    /* Remove "/overlayer/syshub"    */
+         len -= 4;
+     }
+     if (*cp1 == '/' && (len < 10 || memcmp( cp1, cygdrive, 10) != 0)) {
+@@ -2696,8 +2696,8 @@
+         free( norm_name);
+         norm_name = start = cp1;
+         len += mingw_dir_len;
+-    } else if (memcmp( cp1, "/usr", 4) == 0) {
++    } else if (memcmp( cp1, "/overlayer/syshub", 4) == 0) {
+-        memmove( cp1, cp1 + 4, len - 4 + 1);    /* Remove "/usr"    */
++        memmove( cp1, cp1 + 4, len - 4 + 1);    /* Remove "/overlayer/syshub"    */
+         len -= 4;
+     }
+     if (*cp1 == '/') {                  /* /dir or /                */

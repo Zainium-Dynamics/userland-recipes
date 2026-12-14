@@ -1,0 +1,31 @@
+[package]
+name             = "cyclonedds-dev"
+version          = "11.1.0"
+description      = "Cyclone DDS headers, cmake, pkgconfig"
+license          = "EPL-2.0 OR BSD-3-Clause"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://github.com/eclipse-cyclonedds/cyclonedds"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["cyclonedds"]
+provides         = ["cyclonedds-dev"]
+tags             = ["library", "dev"]
+
+[install]
+include = "/overlayer/zexlib/union/include"
+lib     = "/overlayer/zexlib/union/lib"
+share   = "/overlayer/zexlib/union/share"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]
