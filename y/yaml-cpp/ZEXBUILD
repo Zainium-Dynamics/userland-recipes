@@ -12,7 +12,9 @@ build() {
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/overlayer/syshub \
         -DCMAKE_INSTALL_LIBDIR=lib \
-        -DYAML_BUILD_SHARED_LIBS=ON -DYAML_CPP_BUILD_TESTS=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+        -DYAML_BUILD_SHARED_LIBS=ON -DYAML_CPP_BUILD_TESTS=OFF \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+        -DCMAKE_CXX_FLAGS="-include cstdint"
     ninja -C build
     DESTDIR="$(pwd)/_zexbuild-install" ninja -C build install
 }
