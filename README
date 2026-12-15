@@ -17,6 +17,17 @@ Adding a package
   2. Put any *.patch files next to ZEXBUILD and apply them in it.
   3. Open a pull request. CI builds it to check it.
 
+glibc packages
+--------------
+
+Recipes build against the musl base by default. A package that needs glibc
+instead goes under glibc_packages/, in the folder for its first letter, and
+its name ends with -glibc — glibc_packages/p/python-glibc, for example. CI
+reads the -glibc name and builds it with the glibc toolchain against
+Zainium's glibc under /overlayer/syshub/x86_64-zainium-linux-gnu, so glibc
+software stays apart from the musl packages and the two never mix. The rest
+of the recipe works the same way.
+
 ZEXBUILD
 --------
 
