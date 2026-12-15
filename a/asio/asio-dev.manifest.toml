@@ -1,0 +1,29 @@
+[package]
+name             = "asio-dev"
+version          = "1.38.2"
+description      = "ASIO headers (standalone, header-only)"
+license          = "BSL-1.0"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://think-async.com/Asio/"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["asio"]
+provides         = ["asio-dev"]
+tags             = ["library", "dev"]
+
+[install]
+include = "/overlayer/zexlib/union/include"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]
