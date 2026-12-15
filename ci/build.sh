@@ -61,19 +61,34 @@ version="$pkgver"
 # CI growing a global list.
 [ -n "${makedepends:-}" ] && apk add --no-cache $makedepends
 
-# Zainium's own musl loader has to actually exist on this Alpine host
-# before LDFLAGS points -Wl,-dynamic-linker at it — otherwise every
-# ./configure's own "can I run a compiled test program" self-check
-# fails ("cannot run C compiled programs"), since autoconf executes
-# what it just compiled right here on the build host. Force musl into
-# needs_toolchain unconditionally (install_toolchain_deps below) so
-# every recipe gets a real, working loader at that path, not just the
-# ones that already declared musl as a toolchain dep.
-ZAINIUM_LDSO="/overlayer/syshub/x86_64-zainium-linux-musl/lib/ld-musl-x86_64.so.1"
-case " ${needs_toolchain:-} " in
-    *" musl "*) ;;
-    *) needs_toolchain="musl ${needs_toolchain:-}" ;;
-esac
+# glibc packages (named *-glibc) target Zainium's glibc under the gnu
+# sysroot — a different triple, loader, toolchain and payload check than
+# the musl default. Detect by name and switch everything below.
+GLIBC_MODE=0
+case "$pkgname" in *-glibc) GLIBC_MODE=1 ;; esac
+
+# Zainium's own loader has to actually exist on this Alpine host before
+# LDFLAGS points -Wl,-dynamic-linker at it — otherwise every ./configure's
+# "can I run a compiled test program" self-check fails ("cannot run C
+# compiled programs"), since autoconf executes what it just compiled right
+# here on the build host. Force the libc toolchain into needs_toolchain
+# unconditionally (install_toolchain_deps below) so every recipe gets a
+# real, working loader at that path.
+if [ "$GLIBC_MODE" = 1 ]; then
+    CHOST=x86_64-zainium-linux-gnu
+    ZAINIUM_LDSO="/overlayer/syshub/x86_64-zainium-linux-gnu/lib/ld-linux-x86-64.so.2"
+    ZAINIUM_LIBDIR="/overlayer/syshub/x86_64-zainium-linux-gnu/lib"
+    for t in glibc glibc-toolchain; do
+        case " ${needs_toolchain:-} " in *" $t "*) ;; *) needs_toolchain="$t ${needs_toolchain:-}" ;; esac
+    done
+else
+    ZAINIUM_LDSO="/overlayer/syshub/x86_64-zainium-linux-musl/lib/ld-musl-x86_64.so.1"
+    ZAINIUM_LIBDIR="/overlayer/syshub/lib"
+    case " ${needs_toolchain:-} " in
+        *" musl "*) ;;
+        *) needs_toolchain="musl ${needs_toolchain:-}" ;;
+    esac
+fi
 
 # Self-hosting toolchain packages (gcc-16, binutils, ...) need an
 # already-published Zainium toolchain installed into /overlayer/syshub
@@ -153,7 +168,7 @@ done
 
 # musl is real now (just unpacked above) — safe to point every
 # recipe's LDFLAGS/RUSTFLAGS at Zainium's actual loader.
-export LDFLAGS="${LDFLAGS:-} -Wl,-dynamic-linker=$ZAINIUM_LDSO -Wl,-rpath=/overlayer/syshub/lib"
+export LDFLAGS="${LDFLAGS:-} -Wl,-dynamic-linker=$ZAINIUM_LDSO -Wl,-rpath=$ZAINIUM_LIBDIR"
 export CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS="${CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS:-} -C target-feature=-crt-static -C relocation-model=dynamic-no-pic -C link-arg=-Wl,-dynamic-linker=$ZAINIUM_LDSO -C link-arg=-Wl,-rpath=/overlayer/syshub/lib"
 
 # Some builds run their own just-compiled tool mid-build (wayland's
@@ -200,9 +215,65 @@ flatten_prefix() {
 #    packed/published. Opt out via `native = true` in manifest.toml
 #    (self-hosting toolchain packages — e.g. gcc-musl-cross itself —
 #    that already compiled with their own correct, final linking).
+verify_glibc() {
+    dir="$1"
+    manifest="$2"
+
+    if grep -Eq '^[[:space:]]*native[[:space:]]*=[[:space:]]*true' "$manifest" 2>/dev/null; then
+        echo "-- manifest.toml: native = true, skipping glibc verification --"
+        return 0
+    fi
+
+    echo "-- verifying glibc / interpreter / prefix under ${dir#"$(pwd)"/} --"
+    fail_marker="$STAGING_ROOT/.verify-failed"
+    rm -f "$fail_marker"
+
+    find "$dir" -type f -perm -u+x -print | while IFS= read -r f; do
+        magic="$(od -An -tx1 -N4 "$f" 2>/dev/null | tr -d ' \n')"
+        [ "$magic" = "7f454c46" ] || continue
+
+        interp="$(readelf -l "$f" 2>/dev/null | sed -n 's/.*interpreter: \([^]]*\).*/\1/p')"
+        rel="${f#"$dir"/}"
+
+        echo "  $rel"
+        echo "    interpreter : ${interp:-<none - static or not a dynamic exe>}"
+
+        if readelf -d "$f" 2>/dev/null | grep -q 'NEEDED.*libc\.musl-'; then
+            echo "    FAIL: linked against musl, not glibc"
+            touch "$fail_marker"
+            continue
+        fi
+
+        if [ -n "$interp" ]; then
+            case "$interp" in
+                */x86_64-zainium-linux-gnu/*ld-linux-*) ;;
+                *)
+                    echo "    FAIL: interpreter is not the Zainium glibc loader under the gnu sysroot: $interp"
+                    touch "$fail_marker"
+                    continue
+                    ;;
+            esac
+        fi
+
+        echo "    OK"
+    done
+
+    if [ -f "$fail_marker" ]; then
+        rm -f "$fail_marker"
+        echo "glibc/interpreter verification FAILED for $pkgname — see FAIL lines above"
+        exit 1
+    fi
+    echo "-- glibc verification passed --"
+}
+
 verify_musl() {
     dir="$1"
     manifest="$2"
+
+    if [ "${GLIBC_MODE:-0}" = 1 ]; then
+        verify_glibc "$dir" "$manifest"
+        return $?
+    fi
 
     if grep -Eq '^[[:space:]]*native[[:space:]]*=[[:space:]]*true' "$manifest" 2>/dev/null; then
         echo "-- manifest.toml: native = true, skipping musl verification --"
