@@ -1,0 +1,29 @@
+[package]
+name             = "rust-src"
+version          = "1.100.1"
+description      = "Rust standard library source (core, alloc, std) for build-std and rust-analyzer"
+license          = "MIT OR Apache-2.0"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://www.rust-lang.org/"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = []
+provides         = ["rust-src"]
+tags             = ["development", "rust"]
+
+[install]
+lib     = "/overlayer/zexlib/union/lib"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]
