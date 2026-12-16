@@ -1,18 +1,20 @@
 maintainer="Zainium Dynamics"
 pkgname=rustc
 pkgver=1.100.1
-pkgrel=0
-source="https://static.rust-lang.org/dist/rustc-$pkgver-src.tar.gz
-0001-zainium-targets.patch"
+pkgrel=1
+source="https://static.rust-lang.org/dist/rustc-$pkgver-src.tar.gz"
 sha256sums="67a6e519b177b5f62cb3685a200527fc0fc685df40a33ca2017f14bafd6bf710  rustc-$pkgver-src.tar.gz"
 makedepends="build-base python3 ninja perl"
 needs_toolchain="musl gcc-musl binutils cmake curl curl-dev pkgconf linux-headers llvm llvm-dev xz xz-dev zlib zlib-dev libffi libffi-dev zstd zstd-dev libxml2 libxml2-dev ncurses ncurses-dev make git"
 
 build() {
     cd "$SRCDIR/rustc-$pkgver-src"
-    patch -p1 < "$SRCDIR/0001-zainium-targets.patch"
 
     local sysroot=/overlayer/syshub
+    # portable upstream target; Zainium identity comes from the gcc toolchain + rpath, not a custom triple
+    local rust_triple=x86_64-unknown-linux-musl
+    local gcc_triple=x86_64-zainium-linux-musl
+    local musl_root="$sysroot/$gcc_triple"
 
     for sub in "src/doc/book:https://github.com/rust-lang/book.git" "src/doc/reference:https://github.com/rust-lang/reference.git" "src/tools/rustc-perf:https://github.com/rust-lang/rustc-perf.git"; do
         dest="${sub%%:*}"
@@ -29,12 +31,10 @@ build() {
         real="$(ls "$sysroot"/lib/${pair#*:} 2>/dev/null | grep -v -e '-gdb.py' | head -1)"
         [ -n "$real" ] && ln -s "$(basename "$real")" "$sysroot/lib/$link"
     done
-    local triple=x86_64-zainium-linux-musl
-    local musl_root="$sysroot/$triple"
     local gccver
-    gccver="$(ls "$sysroot/lib/gcc/$triple" | head -1)"
-    local gcc_prefix="$sysroot/lib/gcc/$triple/$gccver/"
-    local cxx_inc="-I$sysroot/include/c++/$gccver -I$sysroot/include/c++/$gccver/$triple"
+    gccver="$(ls "$sysroot/lib/gcc/$gcc_triple" | head -1)"
+    local gcc_prefix="$sysroot/lib/gcc/$gcc_triple/$gccver/"
+    local cxx_inc="-I$sysroot/include/c++/$gccver -I$sysroot/include/c++/$gccver/$gcc_triple"
 
     cat > bootstrap.toml <<EOF
 change-id = 154508
@@ -45,22 +45,22 @@ download-ci-llvm = false
 link-shared = true
 
 [build]
-host = ["$triple"]
-target = ["$triple"]
+host = ["$rust_triple"]
+target = ["$rust_triple"]
 docs = false
 compiler-docs = false
 submodules = false
 locked-deps = true
 vendor = false
 extended = true
-tools = ["rustdoc", "clippy", "rustfmt", "rust-analyzer", "rust-analyzer-proc-macro-srv", "src"]
+tools = ["rustdoc", "clippy", "rustfmt", "rust-analyzer", "rust-analyzer-proc-macro-srv"]
 sanitizers = false
 profiler = false
 build-stage = 2
 verbose = 1
 description = "Zainium zexlib $pkgver"
 optimized-compiler-builtins = false
-cargo-native-static = true
+cargo-native-static = false
 
 [install]
 prefix = "/overlayer/zexlib/union"
@@ -85,22 +85,12 @@ lld = false
 llvm-tools = true
 deny-warnings = false
 
-[target.x86_64-unknown-linux-musl]
-cc = "/usr/bin/gcc"
-cxx = "/usr/bin/g++"
-ar = "/usr/bin/ar"
-ranlib = "/usr/bin/ranlib"
-linker = "/usr/bin/gcc"
-llvm-config = "$sysroot/bin/llvm-config"
-crt-static = false
-rustflags = ["-Clink-arg=-L$sysroot/lib", "-Clink-arg=-Wl,-rpath=$sysroot/lib", "-Clink-arg=-Wl,--no-as-needed", "-Clink-arg=-lxml2", "-Clink-arg=-lzstd", "-Clink-arg=-lz", "-Clink-arg=-Wl,--as-needed"]
-
-[target.$triple]
-cc = "$sysroot/bin/$triple-gcc"
-cxx = "$sysroot/bin/$triple-g++"
-ar = "$sysroot/bin/$triple-ar"
-ranlib = "$sysroot/bin/$triple-ranlib"
-linker = "$sysroot/bin/$triple-gcc"
+[target.$rust_triple]
+cc = "$sysroot/bin/$gcc_triple-gcc"
+cxx = "$sysroot/bin/$gcc_triple-g++"
+ar = "$sysroot/bin/$gcc_triple-ar"
+ranlib = "$sysroot/bin/$gcc_triple-ranlib"
+linker = "$sysroot/bin/$gcc_triple-gcc"
 musl-root = "$musl_root"
 musl-libdir = "$musl_root/lib"
 crt-static = false
@@ -114,11 +104,11 @@ EOF
     export PATH="$PATH:$sysroot/bin"
     export BOOTSTRAP_SKIP_TARGET_SANITY=1
     export PKG_CONFIG_ALLOW_CROSS=1
-    export CFLAGS_x86_64_zainium_linux_musl="-B$gcc_prefix"
-    export CXXFLAGS_x86_64_zainium_linux_musl="-B$gcc_prefix $cxx_inc"
-    export CC_x86_64_zainium_linux_musl="$sysroot/bin/$triple-gcc"
-    export CXX_x86_64_zainium_linux_musl="$sysroot/bin/$triple-g++"
-    export AR_x86_64_zainium_linux_musl="$sysroot/bin/$triple-ar"
+    export CFLAGS_x86_64_unknown_linux_musl="-B$gcc_prefix"
+    export CXXFLAGS_x86_64_unknown_linux_musl="-B$gcc_prefix $cxx_inc"
+    export CC_x86_64_unknown_linux_musl="$sysroot/bin/$gcc_triple-gcc"
+    export CXX_x86_64_unknown_linux_musl="$sysroot/bin/$gcc_triple-g++"
+    export AR_x86_64_unknown_linux_musl="$sysroot/bin/$gcc_triple-ar"
 
     python3 ./x.py build --stage 2 -j"$(nproc)"
     DESTDIR="$(pwd)/_zexbuild-install" python3 ./x.py install -j"$(nproc)"
@@ -129,6 +119,8 @@ package() {
     mkdir -p "$PAYLOAD_DIR"
     cp -a "$inst"/. "$PAYLOAD_DIR/"
     rm -f "$PAYLOAD_DIR/lib/rustlib/install.log" "$PAYLOAD_DIR/lib/rustlib/uninstall.sh" "$PAYLOAD_DIR/lib/rustlib/components" "$PAYLOAD_DIR/lib/rustlib/rust-installer-version" "$PAYLOAD_DIR"/lib/rustlib/manifest-*
+    # rust-src ships as its own package
+    rm -rf "$PAYLOAD_DIR/lib/rustlib/src"
 
     find "$PAYLOAD_DIR" -type f | while read -r f; do
         grep -q '/usr' "$f" || continue
