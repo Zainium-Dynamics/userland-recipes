@@ -12,4 +12,11 @@ package() {
     local src="$SRCDIR/rust-src-$pkgver/rust-src/lib/rustlib/src/rust"
     mkdir -p "$PAYLOAD_DIR/lib/rustlib/src/rust"
     cp -a "$src"/. "$PAYLOAD_DIR/lib/rustlib/src/rust/"
+
+    # layout policy: no /usr refs in payload text (vendor/docker/llvm source strings)
+    find "$PAYLOAD_DIR" -type f | while read -r f; do
+        grep -q '/usr' "$f" || continue
+        tr -d '\000' < "$f" | cmp -s - "$f" || continue
+        sed -i -e 's#/usr/local#/overlayer/zexlib/union#g' -e 's#/usr/#/overlayer/zexlib/union/#g' "$f"
+    done
 }
