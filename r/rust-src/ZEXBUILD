@@ -1,0 +1,22 @@
+maintainer="Zainium Dynamics"
+pkgname=rust-src
+pkgver=1.100.1
+pkgrel=0
+source="https://static.rust-lang.org/dist/rust-src-$pkgver.tar.gz"
+sha256sums="6371047fbdd595fa0df700f45b829d2c26e69b35e8556f8fe43b0c5ac6656e92  rust-src-$pkgver.tar.gz"
+
+# prebuilt component: std/core/alloc source for build-std and rust-analyzer
+build() { :; }
+
+package() {
+    local src="$SRCDIR/rust-src-$pkgver/rust-src/lib/rustlib/src/rust"
+    mkdir -p "$PAYLOAD_DIR/lib/rustlib/src/rust"
+    cp -a "$src"/. "$PAYLOAD_DIR/lib/rustlib/src/rust/"
+
+    # layout policy: no /usr refs in payload text (vendor/docker/llvm source strings)
+    find "$PAYLOAD_DIR" -type f | while read -r f; do
+        grep -q '/usr' "$f" || continue
+        tr -d '\000' < "$f" | cmp -s - "$f" || continue
+        sed -i -e 's#/usr/local#/overlayer/zexlib/union#g' -e 's#/usr/#/overlayer/zexlib/union/#g' "$f"
+    done
+}
