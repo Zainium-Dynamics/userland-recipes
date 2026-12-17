@@ -2,10 +2,6 @@ maintainer="Zainium Dynamics"
 pkgname=qt6-qtbase
 pkgver=6.12.1
 pkgrel=0
-# musl patches from Alpine's qt6-qtbase aport:
-#  lfs64        -- musl-1.2.4 dropped the legacy *64 LFS api
-#  dns-resolver -- musl has no res_ninit/res_nmkquery/res_nsend; shim them
-#  symlinks     -- qt dev-tool link path needs the install prefix
 source="https://download.qt.io/archive/qt/${pkgver%.*}/$pkgver/submodules/qtbase-everywhere-src-$pkgver.tar.xz
 0001-qt6-qtbase-lfs64.patch
 0002-qt6-qtbase-dns-resolver.patch
