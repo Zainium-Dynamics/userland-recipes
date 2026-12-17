@@ -1,0 +1,65 @@
+maintainer="Zainium Dynamics"
+pkgname=qt6-qtbase
+pkgver=6.12.1
+pkgrel=0
+source="https://download.qt.io/archive/qt/${pkgver%.*}/$pkgver/submodules/qtbase-everywhere-src-$pkgver.tar.xz
+0001-qt6-qtbase-lfs64.patch
+0002-qt6-qtbase-dns-resolver.patch
+symlinks.patch"
+sha256sums="cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53  qtbase-everywhere-src-$pkgver.tar.xz"
+makedepends="samurai perl"
+needs_toolchain="cmake curl libarchive acl bzip2 expat lz4 nghttp2 xz gcc-musl pkgconf python
+    glib glib-dev dbus dbus-dev
+    fontconfig fontconfig-dev freetype freetype-dev harfbuzz harfbuzz-dev
+    libpng libpng-dev libjpeg-turbo libjpeg-turbo-dev
+    pcre2 pcre2-dev zlib zlib-dev zstd zstd-dev openssl openssl-dev
+    libxkbcommon libxkbcommon-dev libinput libinput-dev eudev eudev-dev
+    mesa mesa-dev libglvnd libglvnd-dev
+    libxcb libxcb-dev libX11 libX11-dev
+    xcb-util xcb-util-dev xcb-util-image xcb-util-image-dev
+    xcb-util-keysyms xcb-util-keysyms-dev xcb-util-renderutil xcb-util-renderutil-dev
+    xcb-util-wm xcb-util-wm-dev xcb-util-cursor xcb-util-cursor-dev libXau libXau-dev libXdmcp libXdmcp-dev xorgproto xcb-proto libpthread-stubs linux-headers"
+
+build() {
+    cd "$SRCDIR/qtbase-everywhere-src-$pkgver"
+    patch -p1 < ../0001-qt6-qtbase-lfs64.patch
+    patch -p1 < ../0002-qt6-qtbase-dns-resolver.patch
+    patch -p1 < ../symlinks.patch
+
+    /overlayer/syshub/bin/cmake -B build -G Ninja -Wno-dev \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/overlayer/zexlib/union \
+        -DCMAKE_PREFIX_PATH=/overlayer/syshub \
+        -DINSTALL_LIBDIR=lib \
+        -DINSTALL_INCLUDEDIR=include/qt6 \
+        -DINSTALL_ARCHDATADIR=lib/qt6 \
+        -DINSTALL_DATADIR=share/qt6 \
+        -DINSTALL_BINDIR=lib/qt6/bin \
+        -DINSTALL_PUBLICBINDIR=bin \
+        -DINSTALL_MKSPECSDIR=lib/qt6/mkspecs \
+        -DINSTALL_DOCDIR=share/doc/qt6 \
+        -DQT_BUILD_EXAMPLES=OFF -DQT_BUILD_TESTS=OFF -DQT_BUILD_BENCHMARKS=OFF \
+        -DQT_FEATURE_openssl_linked=ON \
+        -DQT_FEATURE_system_pcre2=ON \
+        -DQT_FEATURE_system_harfbuzz=ON \
+        -DQT_FEATURE_xcb=ON \
+        -DQT_FEATURE_xcb_xlib=ON \
+        -DQT_FEATURE_dbus=ON \
+        -DQT_FEATURE_glib=ON \
+        -DQT_FEATURE_sql=OFF \
+        -DQT_FEATURE_icu=OFF \
+        -DQT_FEATURE_vulkan=OFF \
+        -DQT_FEATURE_libproxy=OFF \
+        -DQT_FEATURE_journald=OFF \
+        -DQT_FEATURE_cups=OFF \
+        -DQT_FEATURE_accessibility=OFF \
+        -DQT_FEATURE_relocatable=OFF \
+        -DQT_FEATURE_reduce_relocations=OFF
+    ninja -C build
+    DESTDIR="$SRCDIR/_inst" ninja -C build install
+}
+
+package() {
+    cp -a "$SRCDIR/_inst/overlayer/zexlib/union/." "$PAYLOAD_DIR/"
+    :
+}
