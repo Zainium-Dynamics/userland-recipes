@@ -18,7 +18,7 @@ needs_toolchain="cmake curl libarchive acl bzip2 expat lz4 nghttp2 xz gcc-musl p
     libxcb libxcb-dev libX11 libX11-dev
     xcb-util xcb-util-dev xcb-util-image xcb-util-image-dev
     xcb-util-keysyms xcb-util-keysyms-dev xcb-util-renderutil xcb-util-renderutil-dev
-    xcb-util-wm xcb-util-wm-dev xcb-util-cursor xcb-util-cursor-dev"
+    xcb-util-wm xcb-util-wm-dev xcb-util-cursor xcb-util-cursor-dev libXau libXau-dev libXdmcp libXdmcp-dev xorgproto xcb-proto libpthread-stubs"
 
 build() {
     cd "$SRCDIR/qtbase-everywhere-src-$pkgver"
