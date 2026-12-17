@@ -1,0 +1,62 @@
+maintainer="Zainium Dynamics"
+pkgname=qt6-qtbase
+pkgver=6.12.1
+pkgrel=0
+# musl patches from Alpine's qt6-qtbase aport:
+#  lfs64        -- musl-1.2.4 dropped the legacy *64 LFS api
+#  dns-resolver -- musl has no res_ninit/res_nmkquery/res_nsend; shim them
+#  symlinks     -- qt dev-tool link path needs the install prefix
+source="https://download.qt.io/archive/qt/${pkgver%.*}/$pkgver/submodules/qtbase-everywhere-src-$pkgver.tar.xz
+0001-qt6-qtbase-lfs64.patch
+0002-qt6-qtbase-dns-resolver.patch
+symlinks.patch"
+sha256sums="PENDING  qtbase-everywhere-src-$pkgver.tar.xz"
+makedepends="cmake samurai perl python3
+    glib-dev dbus-dev fontconfig-dev freetype-dev harfbuzz-dev
+    libpng-dev libjpeg-turbo-dev pcre2-dev zlib-dev zstd-dev openssl-dev sqlite-dev
+    libxkbcommon-dev mesa-dev libinput-dev eudev-dev
+    libxcb-dev libx11-dev xcb-util-dev xcb-util-image-dev xcb-util-keysyms-dev
+    xcb-util-renderutil-dev xcb-util-wm-dev xcb-util-cursor-dev"
+
+build() {
+    cd "$SRCDIR/qtbase-everywhere-src-$pkgver"
+    patch -p1 < ../0001-qt6-qtbase-lfs64.patch
+    patch -p1 < ../0002-qt6-qtbase-dns-resolver.patch
+    patch -p1 < ../symlinks.patch
+
+    cmake -B build -G Ninja -Wno-dev \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/overlayer/zexlib/union \
+        -DINSTALL_LIBDIR=lib \
+        -DINSTALL_INCLUDEDIR=include/qt6 \
+        -DINSTALL_ARCHDATADIR=lib/qt6 \
+        -DINSTALL_DATADIR=share/qt6 \
+        -DINSTALL_BINDIR=lib/qt6/bin \
+        -DINSTALL_PUBLICBINDIR=bin \
+        -DINSTALL_MKSPECSDIR=lib/qt6/mkspecs \
+        -DINSTALL_DOCDIR=share/doc/qt6 \
+        -DQT_BUILD_EXAMPLES=OFF -DQT_BUILD_TESTS=OFF -DQT_BUILD_BENCHMARKS=OFF \
+        -DQT_FEATURE_openssl_linked=ON \
+        -DQT_FEATURE_system_pcre2=ON \
+        -DQT_FEATURE_system_harfbuzz=ON \
+        -DQT_FEATURE_system_sqlite=ON \
+        -DQT_FEATURE_xcb=ON \
+        -DQT_FEATURE_xcb_xlib=ON \
+        -DQT_FEATURE_dbus=ON \
+        -DQT_FEATURE_glib=ON \
+        -DQT_FEATURE_icu=OFF \
+        -DQT_FEATURE_vulkan=OFF \
+        -DQT_FEATURE_libproxy=OFF \
+        -DQT_FEATURE_journald=OFF \
+        -DQT_FEATURE_cups=OFF \
+        -DQT_FEATURE_accessibility=OFF \
+        -DQT_FEATURE_relocatable=OFF \
+        -DQT_FEATURE_reduce_relocations=OFF
+    cmake --build build -j"$(nproc)"
+    DESTDIR="$SRCDIR/_inst" cmake --install build
+}
+
+package() {
+    cp -a "$SRCDIR/_inst/overlayer/zexlib/union/." "$PAYLOAD_DIR/"
+    :
+}
