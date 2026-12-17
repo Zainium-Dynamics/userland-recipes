@@ -1,7 +1,7 @@
 maintainer="Zainium Dynamics"
 pkgname=cargo
 pkgver=0.101.0
-pkgrel=0
+pkgrel=1
 source="https://github.com/rust-lang/cargo/archive/refs/tags/$pkgver.tar.gz"
 sha256sums="484f5a3f8ef7b3641704df44409d0dce79c35fda39f1758e2413116ec5173393  $pkgver.tar.gz"
 makedepends="build-base perl"
@@ -9,11 +9,12 @@ needs_toolchain="musl gcc-musl binutils rustc cargo make cmake curl curl-dev ngh
 
 build() {
     local sysroot=/overlayer/syshub
-    local triple=x86_64-zainium-linux-musl
+    local rust_triple=x86_64-unknown-linux-musl   # portable upstream target
+    local gcc_triple=x86_64-zainium-linux-musl     # GCC/sysroot toolchain triple
     local gccver
-    gccver="$(ls "$sysroot/lib/gcc/$triple" | head -1)"
-    local gcc_prefix="$sysroot/lib/gcc/$triple/$gccver/"
-    local gcc="$sysroot/bin/$triple-gcc"
+    gccver="$(ls "$sysroot/lib/gcc/$gcc_triple" | head -1)"
+    local gcc_prefix="$sysroot/lib/gcc/$gcc_triple/$gccver/"
+    local gcc="$sysroot/bin/$gcc_triple-gcc"
 
     for pair in "libstdc++.so.6:libstdc++.so.6.0.*" "libstdc++.so:libstdc++.so.6.0.*" "libatomic.so.1:libatomic.so.1.*"; do
         link="${pair%%:*}"
@@ -33,23 +34,23 @@ build() {
     export OPENSSL_DIR="$sysroot"
     export OPENSSL_LIB_DIR="$sysroot/lib"
     export OPENSSL_INCLUDE_DIR="$sysroot/include"
-    export CC_x86_64_zainium_linux_musl="$gcc"
-    export CXX_x86_64_zainium_linux_musl="$sysroot/bin/$triple-g++"
-    export AR_x86_64_zainium_linux_musl="$sysroot/bin/$triple-ar"
-    export CFLAGS_x86_64_zainium_linux_musl="-O2 -pipe -fPIC -B$gcc_prefix -I$sysroot/include"
-    export CARGO_TARGET_X86_64_ZAINIUM_LINUX_MUSL_LINKER="$gcc"
-    export CARGO_TARGET_X86_64_ZAINIUM_LINUX_MUSL_AR="$sysroot/bin/$triple-ar"
+    export CC_x86_64_unknown_linux_musl="$gcc"
+    export CXX_x86_64_unknown_linux_musl="$sysroot/bin/$gcc_triple-g++"
+    export AR_x86_64_unknown_linux_musl="$sysroot/bin/$gcc_triple-ar"
+    export CFLAGS_x86_64_unknown_linux_musl="-O2 -pipe -fPIC -B$gcc_prefix -I$sysroot/include"
+    export CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER="$gcc"
+    export CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_AR="$sysroot/bin/$gcc_triple-ar"
     export RUSTFLAGS="-C target-feature=-crt-static -C link-arg=-B$gcc_prefix -C link-arg=-L$sysroot/lib -C link-arg=-Wl,-rpath,\$ORIGIN/../lib"
 
     cargo update -p openssl-sys
-    cargo build --release --target "$triple" -p cargo --features vendored-libgit2
+    cargo build --release --target "$rust_triple" -p cargo --features vendored-libgit2
 }
 
 package() {
     cd "$SRCDIR/cargo-$pkgver"
     mkdir -p "$PAYLOAD_DIR/bin"
 
-    cp target/x86_64-zainium-linux-musl/release/cargo "$PAYLOAD_DIR/bin/cargo"
+    cp target/x86_64-unknown-linux-musl/release/cargo "$PAYLOAD_DIR/bin/cargo"
     strip "$PAYLOAD_DIR/bin/cargo" 2>/dev/null || true
     chmod 755 "$PAYLOAD_DIR/bin/cargo"
 
