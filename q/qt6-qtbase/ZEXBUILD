@@ -26,6 +26,9 @@ build() {
     patch -p1 < ../0002-qt6-qtbase-dns-resolver.patch
     patch -p1 < ../symlinks.patch
 
+    # tools link against libQt6Core.so; find its transitive .so deps in the sealed base
+    export LDFLAGS="${LDFLAGS:-} -Wl,-rpath-link,/overlayer/syshub/lib"
+
     /overlayer/syshub/bin/cmake -B build -G Ninja -Wno-dev \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/overlayer/zexlib/union \
