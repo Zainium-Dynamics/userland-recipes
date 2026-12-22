@@ -9,7 +9,7 @@ symlinks.patch"
 sha256sums="cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53  qtbase-everywhere-src-$pkgver.tar.xz"
 makedepends="samurai perl"
 needs_toolchain="cmake curl libarchive acl bzip2 expat lz4 nghttp2 xz gcc-musl binutils pkgconf python
-    glib glib-dev dbus dbus-dev
+    glib glib-dev gettext gettext-dev dbus dbus-dev
     fontconfig fontconfig-dev freetype freetype-dev harfbuzz harfbuzz-dev
     libpng libpng-dev libjpeg-turbo libjpeg-turbo-dev
     pcre2 pcre2-dev zlib zlib-dev zstd zstd-dev openssl openssl-dev
