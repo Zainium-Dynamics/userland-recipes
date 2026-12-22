@@ -33,6 +33,7 @@ build() {
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_INSTALL_PREFIX=/overlayer/zexlib/union \
         -DCMAKE_PREFIX_PATH=/overlayer/syshub \
+        -DELF_INTERPRETER=/overlayer/syshub/x86_64-zainium-linux-musl/lib/ld-musl-x86_64.so.1 \
         -DINSTALL_LIBDIR=lib \
         -DINSTALL_INCLUDEDIR=include/qt6 \
         -DINSTALL_ARCHDATADIR=lib/qt6 \
