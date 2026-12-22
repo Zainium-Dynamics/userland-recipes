@@ -1,0 +1,1557 @@
+--- a/bin/qmake-and-qtpaths-wrapper.in
++++ b/bin/qmake-and-qtpaths-wrapper.in
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/overlayer/syshub/bin/sh
+ 
+ # The directory of this script is the expanded absolute path of the "$qt_prefix/bin" directory.
+ script_dir_path=`dirname $0`
+--- a/bin/qt-cmake-create.in
++++ b/bin/qt-cmake-create.in
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/overlayer/syshub/bin/sh
+ 
+ HELP_MESSAGE="Usage
+     qt-cmake-create <path/to/project>"
+--- a/bin/qt-cmake.in
++++ b/bin/qt-cmake.in
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/overlayer/syshub/bin/sh
+ 
+ # The directory of this script is the expanded absolute path of the "$qt_prefix/bin" directory.
+ script_dir_path=`dirname $0`
+--- a/bin/qt-configure-module.in
++++ b/bin/qt-configure-module.in
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/overlayer/syshub/bin/sh
+ set -eu
+ 
+ script_dir_path=`dirname $0`
+--- a/cmake/qt-internal-config.redo.in
++++ b/cmake/qt-internal-config.redo.in
+@@ -1,2 +1,2 @@
+-#!/bin/sh
++#!/overlayer/syshub/bin/sh
+ @configure_path@ @repo_path@ -redo "$@"
+--- a/coin/axivion/start_analysis.sh
++++ b/coin/axivion/start_analysis.sh
+@@ -1,4 +1,4 @@
+-#!/bin/bash
++#!/overlayer/syshub/bin/bash
+ # Copyright (C) 2024 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
+--- a/dist/changes-2.2.1
++++ b/dist/changes-2.2.1
+@@ -34,7 +34,7 @@
+   not have icons for them (yet). They are accessible through the menu
+   structure, though.
+ 
+-- Introduced concept of a global /etc/designerrc and a templatePath
++- Introduced concept of a global /overlayer/syshub/etc/designerrc and a templatePath
+   for the sake of Linux Standard Base (LSB) and the way Linux
+   ditributors like to package the Qt Free Edition.
+ 
+--- a/dist/changes-3.0.7
++++ b/dist/changes-3.0.7
+@@ -213,7 +213,7 @@
+ 
+ - QPrintDialog
+ 	Unix only: Continue parsing the nsswitch.conf file using
+-	additional services when /etc/printers.conf is not found.
++	additional services when /overlayer/syshub/etc/printers.conf is not found.
+ 	Windows only: Handle lack of default printers more
+ 	gracefully. Fix reentrancy issues when reading printer dialog
+ 	settings.
+--- a/dist/changes-5.1.1
++++ b/dist/changes-5.1.1
+@@ -188,7 +188,7 @@
+ 
+ - cmake config files
+ 
+- * Use absolute path in the /usr move workaround if -libdir is specified
++ * Use absolute path in the /overlayer/syshub move workaround if -libdir is specified
+  * Always use forward slashes in paths passed to cmake
+  * Make clients use the QT_NO_DEBUG flag when using QtCore in release mode
+  * [QTBUG-32134] Add path to the headers in frameworks to the include dirs
+--- a/dist/changes-5.12.5
++++ b/dist/changes-5.12.5
+@@ -49,8 +49,8 @@
+ 
+  - QTimeZone:
+    * The IANA timezone database backend now properly follows symlinks even
+-     when they point to variable locations like /run or /var (useful when
++     when they point to variable locations like /run or /overlayer/syshub/var (useful when
+-     /etc is mounted read-only).
++     /overlayer/syshub/etc is mounted read-only).
+ 
+ ****************************************************************************
+ *                                  QtGui                                   *
+--- a/dist/changes-5.13.1
++++ b/dist/changes-5.13.1
+@@ -64,8 +64,8 @@
+ 
+  - QTimeZone:
+    * The IANA timezone database backend now properly follows symlinks even
+-     when they point to variable locations like /run or /var (useful when
++     when they point to variable locations like /run or /overlayer/syshub/var (useful when
+-     /etc is mounted read-only).
++     /overlayer/syshub/etc is mounted read-only).
+ 
+  - QVector:
+    * Fixed a regression that caused fill() not to detach, corrupting shared
+--- a/libexec/qt-android-runner.py
++++ b/libexec/qt-android-runner.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ # Copyright (C) 2024 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
+--- a/libexec/qt-apple-runner.sh
++++ b/libexec/qt-apple-runner.sh
+@@ -1,4 +1,4 @@
+-#!/bin/bash
++#!/overlayer/syshub/bin/bash
+ # Copyright (C) 2026 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
+@@ -39,7 +39,7 @@
+ bundle=$(dirname "$app")
+ [ -d "$bundle" ] || die "⚠️ Bundle not found: $bundle"
+ 
+-bundle_id=$(/usr/libexec/PlistBuddy -c "Print:CFBundleIdentifier" \
++bundle_id=$(/overlayer/syshub/libexec/PlistBuddy -c "Print:CFBundleIdentifier" \
+     "$bundle/Info.plist" 2>/dev/null) \
+     || die "⚠️ Failed to read CFBundleIdentifier from $bundle/Info.plist"
+ 
+--- a/libexec/qt-internal-configure-examples.in
++++ b/libexec/qt-internal-configure-examples.in
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/overlayer/syshub/bin/sh
+ script_dir_path=`dirname $0`
+ script_dir_path=`(cd "$script_dir_path"; pwd)`
+ 
+--- a/libexec/qt-internal-configure-tests.in
++++ b/libexec/qt-internal-configure-tests.in
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/overlayer/syshub/bin/sh
+ script_dir_path=`dirname $0`
+ script_dir_path=`(cd "$script_dir_path"; pwd)`
+ 
+--- a/libexec/qt-internal-ninja.in
++++ b/libexec/qt-internal-ninja.in
+@@ -1,2 +1,2 @@
+-#!/bin/sh
++#!/overlayer/syshub/bin/sh
+ @original_ninja@ @ninja_arguments@ "$@"
+--- a/libexec/qt-internal-strip.in
++++ b/libexec/qt-internal-strip.in
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/overlayer/syshub/bin/sh
+ # echo the invoked command
+ set -x
+ @original_strip@ @strip_arguments@ "$@"
+--- a/mkspecs/aix-g++/qmake.conf
++++ b/mkspecs/aix-g++/qmake.conf
+@@ -39,10 +39,10 @@
+ 
+ QMAKE_INCDIR            =
+ QMAKE_LIBDIR            =
+-QMAKE_INCDIR_X11        = /usr/X11R6/include
++QMAKE_INCDIR_X11        = /overlayer/syshub/X11R6/include
+-QMAKE_LIBDIR_X11        = /usr/X11R6/lib
++QMAKE_LIBDIR_X11        = /overlayer/syshub/X11R6/lib
+-QMAKE_INCDIR_OPENGL     = /usr/X11R6/include
++QMAKE_INCDIR_OPENGL     = /overlayer/syshub/X11R6/include
+-QMAKE_LIBDIR_OPENGL     = /usr/X11R6/lib
++QMAKE_LIBDIR_OPENGL     = /overlayer/syshub/X11R6/lib
+ 
+ QMAKE_LINK              = g++
+ QMAKE_LINK_SHLIB        = g++
+--- a/mkspecs/aix-g++-64/qmake.conf
++++ b/mkspecs/aix-g++-64/qmake.conf
+@@ -39,10 +39,10 @@
+ 
+ QMAKE_INCDIR            =
+ QMAKE_LIBDIR            =
+-QMAKE_INCDIR_X11        = /usr/X11R6/include
++QMAKE_INCDIR_X11        = /overlayer/syshub/X11R6/include
+-QMAKE_LIBDIR_X11        = /usr/X11R6/lib
++QMAKE_LIBDIR_X11        = /overlayer/syshub/X11R6/lib
+-QMAKE_INCDIR_OPENGL     = /usr/X11R6/include
++QMAKE_INCDIR_OPENGL     = /overlayer/syshub/X11R6/include
+-QMAKE_LIBDIR_OPENGL     = /usr/X11R6/lib
++QMAKE_LIBDIR_OPENGL     = /overlayer/syshub/X11R6/lib
+ 
+ QMAKE_LINK              = g++
+ QMAKE_LINK_SHLIB        = g++
+--- a/mkspecs/common/solaris.conf
++++ b/mkspecs/common/solaris.conf
+@@ -14,8 +14,8 @@
+ QMAKE_LFLAGS_REL_RPATH  = -Wl,-z,origin
+ QMAKE_REL_RPATH_BASE    = $ORIGIN
+ 
+-QMAKE_INCDIR_X11        = /usr/X11/include
++QMAKE_INCDIR_X11        = /overlayer/syshub/X11/include
+-QMAKE_INCDIR_OPENGL     = /usr/X11/include/mesa
++QMAKE_INCDIR_OPENGL     = /overlayer/syshub/X11/include/mesa
+ 
+ QMAKE_LIBS              =
+ QMAKE_LIBS_DYNLOAD      = -ldl
+--- a/mkspecs/cygwin-g++/qmake.conf
++++ b/mkspecs/cygwin-g++/qmake.conf
+@@ -39,10 +39,10 @@
+ 
+ QMAKE_INCDIR            =
+ QMAKE_LIBDIR            =
+-QMAKE_INCDIR_X11        = /usr/X11R6/include
++QMAKE_INCDIR_X11        = /overlayer/syshub/X11R6/include
+-QMAKE_LIBDIR_X11        = /usr/X11R6/lib
++QMAKE_LIBDIR_X11        = /overlayer/syshub/X11R6/lib
+-QMAKE_INCDIR_OPENGL     = /usr/X11R6/include
++QMAKE_INCDIR_OPENGL     = /overlayer/syshub/X11R6/include
+-QMAKE_LIBDIR_OPENGL     = /usr/X11R6/lib
++QMAKE_LIBDIR_OPENGL     = /overlayer/syshub/X11R6/lib
+ 
+ QMAKE_LINK              = g++
+ QMAKE_LINK_SHLIB        = g++
+--- a/mkspecs/darwin-g++/qmake.conf
++++ b/mkspecs/darwin-g++/qmake.conf
+@@ -49,10 +49,10 @@
+ 
+ QMAKE_INCDIR            =
+ QMAKE_LIBDIR            =
+-QMAKE_INCDIR_X11        = /usr/X11R6/include
++QMAKE_INCDIR_X11        = /overlayer/syshub/X11R6/include
+-QMAKE_LIBDIR_X11        = /usr/X11R6/lib
++QMAKE_LIBDIR_X11        = /overlayer/syshub/X11R6/lib
+-QMAKE_INCDIR_OPENGL     = /usr/X11R6/include
++QMAKE_INCDIR_OPENGL     = /overlayer/syshub/X11R6/include
+-QMAKE_LIBDIR_OPENGL     = /usr/X11R6/lib
++QMAKE_LIBDIR_OPENGL     = /overlayer/syshub/X11R6/lib
+ 
+ QMAKE_LINK              = c++
+ QMAKE_LINK_SHLIB        = c++
+--- a/mkspecs/devices/freebsd-generic-clang/qmake.conf
++++ b/mkspecs/devices/freebsd-generic-clang/qmake.conf
+@@ -2,7 +2,7 @@
+ # Generic qmake configuration for cross-compiling with clang
+ #
+ # A minimal configure line could look something like this:
+-# ./configure -device freebsd-generic-clang -device-option CROSS_COMPILE=/usr/armv6-freebsd/usr/bin/
++# ./configure -device freebsd-generic-clang -device-option CROSS_COMPILE=/overlayer/syshub/armv6-freebsd/usr/bin/
+ 
+ include(../common/freebsd_device_pre.conf)
+ include(../common/freebsd_device_post.conf)
+--- a/mkspecs/devices/linux-arm-hisilicon-hix5hd2-g++/qmake.conf
++++ b/mkspecs/devices/linux-arm-hisilicon-hix5hd2-g++/qmake.conf
+@@ -19,8 +19,8 @@
+ 
+ include(../common/linux_device_pre.conf)
+ 
+-QMAKE_INCDIR_POST += /usr/arm-linux-gnueabihf/include
++QMAKE_INCDIR_POST += /overlayer/syshub/arm-linux-gnueabihf/include
+-QMAKE_LIBDIR_POST += /usr/arm-linux-gnueabihf/lib
++QMAKE_LIBDIR_POST += /overlayer/syshub/arm-linux-gnueabihf/lib
+ 
+ QMAKE_LIBS += -lrt
+ 
+--- a/mkspecs/devices/linux-emu-g++/qmake.conf
++++ b/mkspecs/devices/linux-emu-g++/qmake.conf
+@@ -5,8 +5,8 @@
+ # Example configure command:
+ #
+ # ./configure \
+-#    -prefix /usr/local/qt5 \
++#    -prefix /overlayer/syshub/qt5 \
+-#    -hostprefix /usr/local/qt5-host \
++#    -hostprefix /overlayer/syshub/qt5-host \
+ #    -extprefix $PWD/../qt5 \
+ #    -device emu \
+ #    -device-option CROSS_COMPILE=$QT/Boot2Qt/emulator/toolchain/sysroots/x86_64-pokysdk-linux/usr/bin/i586-poky-linux/i586-poky-linux- \
+--- a/mkspecs/devices/linux-imx53qsb-g++/qmake.conf
++++ b/mkspecs/devices/linux-imx53qsb-g++/qmake.conf
+@@ -10,7 +10,7 @@
+ #
+ # export PATH=/opt/imx53qsb/x86_64-linux/usr/bin/armv7a-vfp-neon-poky-linux-gnueabi:$PATH
+ #
+-# ./configure -prefix /usr/local/qt5-imx53 -hostprefix /opt/imx53qsb/x86_64-linux/usr/local/qt5-imx53 -release -device linux-imx53qsb-g++
++# ./configure -prefix /overlayer/syshub/qt5-imx53 -hostprefix /opt/imx53qsb/x86_64-linux/usr/local/qt5-imx53 -release -device linux-imx53qsb-g++
+ # -opensource -confirm-license -device-option CROSS_COMPILE=arm-poky-linux-gnueabi- -sysroot /opt/imx53qsb/sysroot
+ # -eglfs -no-pch -opengl es2 -no-xcb -silent
+ 
+--- a/mkspecs/devices/linux-imx6-g++/qmake.conf
++++ b/mkspecs/devices/linux-imx6-g++/qmake.conf
+@@ -10,10 +10,10 @@
+ #
+ # Below is an example configure line that assumes the SDK is in
+ # $HOME/imx6/toolchain. On device Qt is expected to be placed under
+-# /usr/local/qt5 whereas on the host 'make install' will copy the host tools and
++# /overlayer/syshub/qt5 whereas on the host 'make install' will copy the host tools and
+ # the target libraries to $HOME/imx6/qt5.
+ #
+-# ./configure -prefix /usr/local/qt5 -extprefix $HOME/imx6/qt5 -device linux-imx6-g++ \
++# ./configure -prefix /overlayer/syshub/qt5 -extprefix $HOME/imx6/qt5 -device linux-imx6-g++ \
+ #   -device-option CROSS_COMPILE=$HOME/imx6/toolchain/sysroots/x86_64-pokysdk-linux/usr/bin/arm-poky-linux-gnueabi/arm-poky-linux-gnueabi- \
+ #   -sysroot $HOME/imx6/toolchain/sysroots/cortexa9hf-vfp-neon-poky-linux-gnueabi \
+ #   -nomake examples -nomake tests -v
+--- a/mkspecs/devices/linux-imx8-g++/qmake.conf
++++ b/mkspecs/devices/linux-imx8-g++/qmake.conf
+@@ -12,14 +12,14 @@
+ #
+ # Below is an example configure line that assumes there is an AArch64
+ # toolchain and sysroot available in $HOME/imx8. On device Qt is
+-# expected to be placed under /usr/local/qt514 whereas on the host
++# expected to be placed under /overlayer/syshub/qt514 whereas on the host
+ # 'make install' will copy the host tools and the target libraries to
+ # $HOME/imx8/qt5.
+ #
+ # ./configure -release -opengl es2 -device linux-imx8-g++ \
+ #   -device-option CROSS_COMPILE=~/imx8/toolchain/x86_64-pokysdk-linux/usr/bin/aarch64-poky-linux/aarch64-poky-linux- \
+ #   -sysroot ~/imx8/sysroot \
+-#   -opensource -confirm-license -make libs -prefix /usr/local/qt514 -extprefix ~/imx8/qt5 -v
++#   -opensource -confirm-license -make libs -prefix /overlayer/syshub/qt514 -extprefix ~/imx8/qt5 -v
+ 
+ include(../common/linux_device_pre.conf)
+ 
+--- a/mkspecs/devices/linux-rasp-pi3-vc4-g++/qmake.conf
++++ b/mkspecs/devices/linux-rasp-pi3-vc4-g++/qmake.conf
+@@ -23,7 +23,7 @@
+ # ./configure -release -opengl es2 -device linux-rasp-pi3-vc4-g++ \
+ #   -device-option CROSS_COMPILE=~/raspbian/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/arm-linux-gnueabihf- \
+ #   -sysroot ~/raspbian/sysroot \
+-#   -prefix /usr/local/qt5pi -extprefix ~/raspbian/qt5pi -hostprefix ~/raspbian/qt5 \
++#   -prefix /overlayer/syshub/qt5pi -extprefix ~/raspbian/qt5pi -hostprefix ~/raspbian/qt5 \
+ #   -v -nomake examples -nomake tests -no-use-gold-linker
+ 
+ include(../common/linux_device_pre.conf)
+--- a/mkspecs/devices/linux-rasp-pi4-aarch64/qmake.conf
++++ b/mkspecs/devices/linux-rasp-pi4-aarch64/qmake.conf
+@@ -4,7 +4,7 @@
+ # Tested with Raspberry Pi OS 64-bit and aarch64 gcc compiler from Debian package repository
+ #
+ # A minimal configure line could look something like this:
+-# ./configure -release -opengl es2 -device linux-rasp-pi4-aarch64 -device-option CROSS_COMPILE=aarch64-linux-gnu- -sysroot ~/rpi-sysroot -prefix /usr/local/qt6 -extprefix $HOME/qt-raspi
++# ./configure -release -opengl es2 -device linux-rasp-pi4-aarch64 -device-option CROSS_COMPILE=aarch64-linux-gnu- -sysroot ~/rpi-sysroot -prefix /overlayer/syshub/qt6 -extprefix $HOME/qt-raspi
+ 
+ DISTRO_OPTS            += deb-multi-arch
+ 
+--- a/mkspecs/devices/linux-rasp-pi4-v3d-g++/qmake.conf
++++ b/mkspecs/devices/linux-rasp-pi4-v3d-g++/qmake.conf
+@@ -8,10 +8,10 @@
+ # toolchain from Linaro.
+ #
+ # Example configure command line, assuming installation to
+-# /usr/local/qt5pi on device and ~/rpi/qt5 on the host:
++# /overlayer/syshub/qt5pi on device and ~/rpi/qt5 on the host:
+ #
+ # ./configure -release -opengl es2 -device linux-rasp-pi4-v3d-g++ -device-option CROSS_COMPILE=~/rpi/gcc-linaro-7.4.1-2019.02-x86_64_arm-linux-gnueabihf/bin/arm-linux-gnueabihf- \
+-#   -sysroot ~/rpi/sysroot -opensource -confirm-license -make libs -prefix /usr/local/qt5pi -extprefix ~/rpi/qt5 -v
++#   -sysroot ~/rpi/sysroot -opensource -confirm-license -make libs -prefix /overlayer/syshub/qt5pi -extprefix ~/rpi/qt5 -v
+ #
+ # Check the configure output carefully. EGLFS, EGLFS GBM, and EGL on X11
+ # should all be 'yes'. Otherwise something is wrong.
+--- a/mkspecs/devices/linux-rcar-h2-g++/qmake.conf
++++ b/mkspecs/devices/linux-rcar-h2-g++/qmake.conf
+@@ -6,9 +6,9 @@
+ # Below is an example configure line that assumes the SDK is in
+ # $HOME/rcar/toolchain. 'make install' will copy the host tools to qt5-host and
+ # the target contents to qt5. The latter is what should be deployed to
+-# /usr/local/qt5 on the target device.
++# /overlayer/syshub/qt5 on the target device.
+ #
+-# ./configure -prefix /usr/local/qt5 -extprefix $HOME/rcar/qt5 -hostprefix $HOME/rcar/qt5-host \
++# ./configure -prefix /overlayer/syshub/qt5 -extprefix $HOME/rcar/qt5 -hostprefix $HOME/rcar/qt5-host \
+ #   -device rcar-h2 \
+ #   -device-option CROSS_COMPILE=$HOME/rcar/toolchain/sysroots/x86_64-pokysdk-linux/usr/bin/arm-poky-linux-gnueabi/arm-poky-linux-gnueabi- \
+ #   -sysroot $HOME/rcar/toolchain/sysroots/cortexa15hf-neon-poky-linux-gnueabi \
+--- a/mkspecs/devices/linux-tegra2-g++/qmake.conf
++++ b/mkspecs/devices/linux-tegra2-g++/qmake.conf
+@@ -4,7 +4,7 @@
+ # This mkspec is based and tested on the TrimSlice using "Ubuntu Natty (11.04) - l4t.r15.01"-release.
+ # It might work with other boards and releases as well.
+ # A typical configure line looks like this:
+-# <path-to-qt-src>/configure -opensource -confirm-license -make libs -prefix /usr/local/Qt-5.0.0/Qt5-tegra2
++# <path-to-qt-src>/configure -opensource -confirm-license -make libs -prefix /overlayer/syshub/Qt-5.0.0/Qt5-tegra2
+ # -device tegra2 -device-option CROSS_COMPILE=<path-to-crosstoolchain>/bin/arm-none-linux-gnueabi- \
+ # -sysroot <path-to-rootfs>
+ 
+--- a/mkspecs/features/uikit/device_destinations.sh
++++ b/mkspecs/features/uikit/device_destinations.sh
+@@ -1,4 +1,4 @@
+-#!/bin/bash
++#!/overlayer/syshub/bin/bash
+ # Copyright (C) 2016 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
+--- a/mkspecs/features/uikit/devices.py
++++ b/mkspecs/features/uikit/devices.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ # Copyright (C) 2017 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
+@@ -27,11 +27,11 @@
+ 
+ def simctl_runtimes():
+     return json.loads(subprocess.check_output(
+-        ["/usr/bin/xcrun", "simctl", "list", "runtimes", "--json"]))["runtimes"]
++        ["/overlayer/syshub/bin/xcrun", "simctl", "list", "runtimes", "--json"]))["runtimes"]
+ 
+ def simctl_devices():
+     return json.loads(subprocess.check_output(
+-        ["/usr/bin/xcrun", "simctl", "list", "devices", "--json"]))["devices"]
++        ["/overlayer/syshub/bin/xcrun", "simctl", "list", "devices", "--json"]))["devices"]
+ 
+ if __name__ == "__main__":
+     parser = argparse.ArgumentParser()
+--- a/mkspecs/freebsd-clang/qmake.conf
++++ b/mkspecs/freebsd-clang/qmake.conf
+@@ -7,9 +7,9 @@
+ 
+ include(../common/bsd/bsd.conf)
+ 
+-# Addon software goes into /usr/local on FreeBSD, by default we will look there
++# Addon software goes into /overlayer/syshub on FreeBSD, by default we will look there
+-QMAKE_INCDIR_POST       = /usr/local/include
++QMAKE_INCDIR_POST       = /overlayer/syshub/include
+-QMAKE_LIBDIR_POST       = /usr/local/lib
++QMAKE_LIBDIR_POST       = /overlayer/syshub/lib
+ 
+ QMAKE_LFLAGS_NOUNDEF    = -Wl,--no-undefined
+ 
+--- a/mkspecs/freebsd-g++/qmake.conf
++++ b/mkspecs/freebsd-g++/qmake.conf
+@@ -7,9 +7,9 @@
+ 
+ include(../common/bsd/bsd.conf)
+ 
+-# Addon software goes into /usr/local on FreeBSD, by default we will look there
++# Addon software goes into /overlayer/syshub on FreeBSD, by default we will look there
+-QMAKE_INCDIR_POST       = /usr/local/include
++QMAKE_INCDIR_POST       = /overlayer/syshub/include
+-QMAKE_LIBDIR_POST       = /usr/local/lib
++QMAKE_LIBDIR_POST       = /overlayer/syshub/lib
+ 
+ include(../common/gcc-base-unix.conf)
+ include(../common/g++-unix.conf)
+--- a/mkspecs/hpuxi-g++-64/qmake.conf
++++ b/mkspecs/hpuxi-g++-64/qmake.conf
+@@ -46,11 +46,11 @@
+ QMAKE_CXXFLAGS_THREAD   = -D_POSIX_C_SOURCE=199506L
+ 
+ QMAKE_INCDIR            =
+-QMAKE_LIBDIR            = /usr/lib/hpux64
++QMAKE_LIBDIR            = /overlayer/syshub/lib/hpux64
+-QMAKE_INCDIR_X11        = /usr/include/X11R6
++QMAKE_INCDIR_X11        = /overlayer/syshub/include/X11R6
+-QMAKE_LIBDIR_X11        = /usr/lib/hpux64/X11R6
++QMAKE_LIBDIR_X11        = /overlayer/syshub/lib/hpux64/X11R6
+-QMAKE_INCDIR_OPENGL     = /opt/graphics/OpenGL/include /usr/contrib/X11R6/include
++QMAKE_INCDIR_OPENGL     = /opt/graphics/OpenGL/include /overlayer/syshub/contrib/X11R6/include
+-QMAKE_LIBDIR_OPENGL     = /opt/graphics/OpenGL/lib/hpux64 /usr/contrib/X11R6/lib/hpux64
++QMAKE_LIBDIR_OPENGL     = /opt/graphics/OpenGL/lib/hpux64 /overlayer/syshub/contrib/X11R6/lib/hpux64
+ 
+ QMAKE_LINK              = g++
+ QMAKE_LINK_SHLIB        = g++
+--- a/mkspecs/linux-g++-64/qmake.conf
++++ b/mkspecs/linux-g++-64/qmake.conf
+@@ -18,7 +18,7 @@
+ include(../common/g++-unix.conf)
+ 
+ 
+-QMAKE_LIBDIR_X11        = /usr/X11R6/lib64
++QMAKE_LIBDIR_X11        = /overlayer/syshub/X11R6/lib64
+-QMAKE_LIBDIR_OPENGL     = /usr/X11R6/lib64
++QMAKE_LIBDIR_OPENGL     = /overlayer/syshub/X11R6/lib64
+ 
+ load(qt_config)
+--- a/mkspecs/linux-icc-64/qmake.conf
++++ b/mkspecs/linux-icc-64/qmake.conf
+@@ -12,5 +12,5 @@
+ 
+ # Change the all LIBDIR variables to use lib64 instead of lib
+ 
+-QMAKE_LIBDIR_X11        = /usr/X11R6/lib64
++QMAKE_LIBDIR_X11        = /overlayer/syshub/X11R6/lib64
+-QMAKE_LIBDIR_OPENGL     = /usr/X11R6/lib64
++QMAKE_LIBDIR_OPENGL     = /overlayer/syshub/X11R6/lib64
+--- a/mkspecs/lynxos-g++/qmake.conf
++++ b/mkspecs/lynxos-g++/qmake.conf
+@@ -43,9 +43,9 @@
+ 
+ QMAKE_INCDIR            =
+ QMAKE_LIBDIR            =
+-QMAKE_INCDIR_X11        = /usr/include/X11
++QMAKE_INCDIR_X11        = /overlayer/syshub/include/X11
+ QMAKE_LIBDIR_X11        =
+-QMAKE_INCDIR_OPENGL     = /usr/include/GL
++QMAKE_INCDIR_OPENGL     = /overlayer/syshub/include/GL
+ QMAKE_LIBDIR_OPENGL     =
+ 
+ QMAKE_LINK              = g++
+--- a/mkspecs/netbsd-g++/qmake.conf
++++ b/mkspecs/netbsd-g++/qmake.conf
+@@ -7,15 +7,15 @@
+ 
+ include(../common/bsd/bsd.conf)
+ 
+-# Addon software goes into /usr/pkg on NetBSD, by default we will look there
++# Addon software goes into /overlayer/syshub/pkg on NetBSD, by default we will look there
+-QMAKE_INCDIR_POST       = /usr/pkg/include
++QMAKE_INCDIR_POST       = /overlayer/syshub/pkg/include
+-QMAKE_LIBDIR_POST       = /usr/pkg/lib
++QMAKE_LIBDIR_POST       = /overlayer/syshub/pkg/lib
+ 
+ # System provided X11 defaults to X11R7 path on NetBSD since 5.0
+-QMAKE_INCDIR_X11        = /usr/X11R7/include
++QMAKE_INCDIR_X11        = /overlayer/syshub/X11R7/include
+-QMAKE_LIBDIR_X11        = /usr/X11R7/lib
++QMAKE_LIBDIR_X11        = /overlayer/syshub/X11R7/lib
+-QMAKE_INCDIR_OPENGL     = /usr/X11R7/include
++QMAKE_INCDIR_OPENGL     = /overlayer/syshub/X11R7/include
+-QMAKE_LIBDIR_OPENGL     = /usr/X11R7/lib
++QMAKE_LIBDIR_OPENGL     = /overlayer/syshub/X11R7/lib
+ 
+ # NetBSD requires rpath to be used for all lib dirs, see http://www.netbsd.org/docs/elf.html
+ QMAKE_RPATHDIR         += $$QMAKE_LIBDIR $$QMAKE_LIBDIR_X11
+--- a/mkspecs/openbsd-g++/qmake.conf
++++ b/mkspecs/openbsd-g++/qmake.conf
+@@ -7,15 +7,15 @@
+ 
+ include(../common/bsd/bsd.conf)
+ 
+-# Addon software goes into /usr/local on OpenBSD, by default we will look there
++# Addon software goes into /overlayer/syshub on OpenBSD, by default we will look there
+-QMAKE_INCDIR_POST       = /usr/local/include
++QMAKE_INCDIR_POST       = /overlayer/syshub/include
+-QMAKE_LIBDIR_POST       = /usr/local/lib
++QMAKE_LIBDIR_POST       = /overlayer/syshub/lib
+ 
+ # System provided X11 defaults to X11R6 path on OpenBSD
+-QMAKE_INCDIR_X11        = /usr/X11R6/include
++QMAKE_INCDIR_X11        = /overlayer/syshub/X11R6/include
+-QMAKE_LIBDIR_X11        = /usr/X11R6/lib
++QMAKE_LIBDIR_X11        = /overlayer/syshub/X11R6/lib
+-QMAKE_INCDIR_OPENGL     = /usr/X11R6/include
++QMAKE_INCDIR_OPENGL     = /overlayer/syshub/X11R6/include
+-QMAKE_LIBDIR_OPENGL     = /usr/X11R6/lib
++QMAKE_LIBDIR_OPENGL     = /overlayer/syshub/X11R6/lib
+ 
+ QMAKE_RPATHDIR         += $$QMAKE_LIBDIR_X11
+ 
+--- a/mkspecs/solaris-cc/qmake.conf
++++ b/mkspecs/solaris-cc/qmake.conf
+@@ -41,12 +41,12 @@
+ QMAKE_CXXFLAGS_THREAD   = $$QMAKE_CFLAGS_THREAD
+ QMAKE_CXXFLAGS_HIDESYMS = $$QMAKE_CFLAGS_HIDESYMS
+ 
+-QMAKE_INCDIR            = /usr/sfw/include
++QMAKE_INCDIR            = /overlayer/syshub/sfw/include
+-QMAKE_LIBDIR            = /usr/sfw/lib
++QMAKE_LIBDIR            = /overlayer/syshub/sfw/lib
+-QMAKE_INCDIR_X11        = /usr/openwin/include
++QMAKE_INCDIR_X11        = /overlayer/syshub/openwin/include
+-QMAKE_LIBDIR_X11        = /usr/openwin/lib
++QMAKE_LIBDIR_X11        = /overlayer/syshub/openwin/lib
+-QMAKE_INCDIR_OPENGL     = /usr/openwin/include
++QMAKE_INCDIR_OPENGL     = /overlayer/syshub/openwin/include
+-QMAKE_LIBDIR_OPENGL     = /usr/openwin/lib
++QMAKE_LIBDIR_OPENGL     = /overlayer/syshub/openwin/lib
+ 
+ QMAKE_LINK              = CC
+ QMAKE_LINK_SHLIB        = CC
+--- a/mkspecs/solaris-cc-64/qmake.conf
++++ b/mkspecs/solaris-cc-64/qmake.conf
+@@ -58,12 +58,12 @@
+ QMAKE_CXXFLAGS_THREAD   = $$QMAKE_CFLAGS_THREAD
+ QMAKE_CXXFLAGS_HIDESYMS = $$QMAKE_CFLAGS_HIDESYMS
+ 
+-QMAKE_INCDIR            = /usr/sfw/include
++QMAKE_INCDIR            = /overlayer/syshub/sfw/include
+-QMAKE_LIBDIR            = /usr/sfw/lib/64
++QMAKE_LIBDIR            = /overlayer/syshub/sfw/lib/64
+-QMAKE_INCDIR_X11        = /usr/openwin/include
++QMAKE_INCDIR_X11        = /overlayer/syshub/openwin/include
+-QMAKE_LIBDIR_X11        = /usr/openwin/lib/64
++QMAKE_LIBDIR_X11        = /overlayer/syshub/openwin/lib/64
+-QMAKE_INCDIR_OPENGL     = /usr/openwin/include
++QMAKE_INCDIR_OPENGL     = /overlayer/syshub/openwin/include
+-QMAKE_LIBDIR_OPENGL     = /usr/openwin/lib/64
++QMAKE_LIBDIR_OPENGL     = /overlayer/syshub/openwin/lib/64
+ 
+ QMAKE_LINK              = CC
+ QMAKE_LINK_SHLIB        = CC
+--- a/mkspecs/solaris-g++/qmake.conf
++++ b/mkspecs/solaris-g++/qmake.conf
+@@ -8,8 +8,8 @@
+ 
+ include(../common/solaris.conf)
+ 
+-QMAKE_LIBDIR_X11        = /usr/X11/lib
++QMAKE_LIBDIR_X11        = /overlayer/syshub/X11/lib
+-QMAKE_LIBDIR_OPENGL     = /usr/X11/lib
++QMAKE_LIBDIR_OPENGL     = /overlayer/syshub/X11/lib
+ 
+ include(../common/gcc-base.conf)
+ 
+--- a/mkspecs/solaris-g++-64/qmake.conf
++++ b/mkspecs/solaris-g++-64/qmake.conf
+@@ -11,8 +11,8 @@
+ QMAKE_CFLAGS            = -m64
+ QMAKE_LFLAGS            = -m64
+ 
+-QMAKE_LIBDIR_X11        = /usr/X11/lib/64
++QMAKE_LIBDIR_X11        = /overlayer/syshub/X11/lib/64
+-QMAKE_LIBDIR_OPENGL     = /usr/X11/lib/64
++QMAKE_LIBDIR_OPENGL     = /overlayer/syshub/X11/lib/64
+ 
+ include(../common/gcc-base.conf)
+ 
+--- a/qmake/generators/mac/pbuilder_pbx.cpp
++++ b/qmake/generators/mac/pbuilder_pbx.cpp
+@@ -583,7 +583,7 @@
+           << "\t\t\t" << writeSettings("isa", "PBXShellScriptBuildPhase", SettingsNoQuote) << ";\n"
+           << "\t\t\t" << writeSettings("runOnlyForDeploymentPostprocessing", "0", SettingsNoQuote) << ";\n"
+           << "\t\t\t" << writeSettings("name", "Qt Qmake") << ";\n"
+-          << "\t\t\t" << writeSettings("shellPath", "/bin/sh") << ";\n"
++          << "\t\t\t" << writeSettings("shellPath", "/overlayer/syshub/bin/sh") << ";\n"
+           << "\t\t\t" << writeSettings("shellScript", "make -C " + IoUtils::shellQuoteUnix(Option::output_dir)
+                                                       + " -f " + IoUtils::shellQuoteUnix(mkfile)) << ";\n"
+           << "\t\t\t" << writeSettings("showEnvVarsInLog", "0") << ";\n"
+@@ -843,7 +843,7 @@
+           << "\t\t\t" << writeSettings("name", "Qt Preprocessors") << ";\n"
+           << "\t\t\t" << writeSettings("inputPaths", inputPaths, SettingsAsList, 4) << ";\n"
+           << "\t\t\t" << writeSettings("outputPaths", outputPaths, SettingsAsList, 4) << ";\n"
+-          << "\t\t\t" << writeSettings("shellPath", "/bin/sh") << ";\n"
++          << "\t\t\t" << writeSettings("shellPath", "/overlayer/syshub/bin/sh") << ";\n"
+           << "\t\t\t" << writeSettings("shellScript", "make -C " + IoUtils::shellQuoteUnix(Option::output_dir)
+                                                       + " -f " + IoUtils::shellQuoteUnix(mkfile)) << ";\n"
+           << "\t\t\t" << writeSettings("showEnvVarsInLog", "0") << ";\n"
+@@ -1031,7 +1031,7 @@
+           << "\t\t\t" << writeSettings("isa", "PBXShellScriptBuildPhase", SettingsNoQuote) << ";\n"
+           << "\t\t\t" << writeSettings("runOnlyForDeploymentPostprocessing", "0", SettingsNoQuote) << ";\n"
+           << "\t\t\t" << writeSettings("name", "Qt Sublibs") << ";\n"
+-          << "\t\t\t" << writeSettings("shellPath", "/bin/sh") << "\n"
++          << "\t\t\t" << writeSettings("shellPath", "/overlayer/syshub/bin/sh") << "\n"
+           << "\t\t\t" << writeSettings("shellScript", "make -C " + IoUtils::shellQuoteUnix(Option::output_dir)
+                                                       + " -f " + IoUtils::shellQuoteUnix(mkfile)) << ";\n"
+           << "\t\t\t" << writeSettings("showEnvVarsInLog", "0") << ";\n"
+@@ -1071,7 +1071,7 @@
+           << "\t\t\t" << writeSettings("isa", "PBXShellScriptBuildPhase", SettingsNoQuote) << ";\n"
+           << "\t\t\t" << writeSettings("runOnlyForDeploymentPostprocessing", "0", SettingsNoQuote) << ";\n"
+           << "\t\t\t" << writeSettings("name", "Qt Prelink") << ";\n"
+-          << "\t\t\t" << writeSettings("shellPath", "/bin/sh") << ";\n"
++          << "\t\t\t" << writeSettings("shellPath", "/overlayer/syshub/bin/sh") << ";\n"
+           << "\t\t\t" << writeSettings("shellScript", project->values("QMAKE_PRE_LINK")) << ";\n"
+           << "\t\t\t" << writeSettings("showEnvVarsInLog", "0") << ";\n"
+           << "\t\t};\n";
+@@ -1115,7 +1115,7 @@
+           << "\t\t\t" << writeSettings("isa", "PBXShellScriptBuildPhase", SettingsNoQuote) << ";\n"
+           << "\t\t\t" << writeSettings("runOnlyForDeploymentPostprocessing", "0", SettingsNoQuote) << ";\n"
+           << "\t\t\t" << writeSettings("name", "Qt Postlink") << ";\n"
+-          << "\t\t\t" << writeSettings("shellPath", "/bin/sh") << ";\n"
++          << "\t\t\t" << writeSettings("shellPath", "/overlayer/syshub/bin/sh") << ";\n"
+           << "\t\t\t" << writeSettings("shellScript", project->values("QMAKE_POST_LINK")) << ";\n"
+           << "\t\t\t" << writeSettings("showEnvVarsInLog", "0") << ";\n"
+           << "\t\t};\n";
+@@ -1134,7 +1134,7 @@
+           << "\t\t\t" << writeSettings("inputPaths", ProStringList(), SettingsAsList, 4) << ";\n"
+           << "\t\t\t" << writeSettings("outputPaths", ProStringList(), SettingsAsList, 4) << ";\n"
+           << "\t\t\t" << writeSettings("runOnlyForDeploymentPostprocessing", "0", SettingsNoQuote) << ";\n"
+-          << "\t\t\t" << writeSettings("shellPath", "/bin/sh") << ";\n"
++          << "\t\t\t" << writeSettings("shellPath", "/overlayer/syshub/bin/sh") << ";\n"
+           << "\t\t\t" << writeSettings("shellScript", fixForOutput("cp -r $BUILT_PRODUCTS_DIR/$FULL_PRODUCT_NAME " + IoUtils::shellQuoteUnix(destDir))) << ";\n"
+           << "\t\t\t" << writeSettings("showEnvVarsInLog", "0") << ";\n"
+           << "\t\t};\n";
+@@ -1691,7 +1691,7 @@
+                 for (int i = 0; i < tmp.size(); i++) {
+                     QString var = tmp[i].toQString(), val = QString::fromLocal8Bit(qgetenv(var.toLatin1().constData()));
+                     if (val.isEmpty() && var == "TB")
+-                        val = "/usr/bin/";
++                        val = "/overlayer/syshub/bin/";
+                     t << "\t\t\t\t" << writeSettings(var, val) << ";\n";
+                 }
+                 if (!project->isEmpty("PRECOMPILED_HEADER")) {
+--- a/qmake/generators/makefile.cpp
++++ b/qmake/generators/makefile.cpp
+@@ -3300,7 +3300,7 @@
+     QString prefix = pkgConfigPrefix();
+     QString libDir = project->first("QMAKE_PKGCONFIG_LIBDIR").toQString();
+     if(libDir.isEmpty())
+-        libDir = prefix + "/lib";
++        libDir = prefix + "/overlayer/syshub/lib";
+     QString includeDir = project->first("QMAKE_PKGCONFIG_INCDIR").toQString();
+     if(includeDir.isEmpty())
+         includeDir = prefix + "/include";
+--- a/qmake/library/qmakebuiltins.cpp
++++ b/qmake/library/qmakebuiltins.cpp
+@@ -475,7 +475,7 @@
+     proc->setNativeArguments(QLatin1String("/v:off /s /c \"") + command + QLatin1Char('"'));
+     proc->start(m_option->getEnv(QLatin1String("COMSPEC")), QStringList());
+ # else
+-    proc->start(QLatin1String("/bin/sh"), QStringList() << QLatin1String("-c") << command);
++    proc->start(QLatin1String("/overlayer/syshub/bin/sh"), QStringList() << QLatin1String("-c") << command);
+ # endif
+     proc->waitForFinished(-1);
+ }
+--- a/src/corelib/global/qlogging.cpp
++++ b/src/corelib/global/qlogging.cpp
+@@ -1545,7 +1545,7 @@
+     };
+ #  else
+     // The results of backtrace_symbols looks like this:
+-    //    /lib/libc.so.6(__libc_start_main+0xf3) [0x4a937413]
++    //    /overlayer/syshub/lib/libc.so.6(__libc_start_main+0xf3) [0x4a937413]
+     // The offset and function name are optional.
+     // This regexp tries to extract the library name (without the path) and the function name.
+     // This code is protected by QMessagePattern::mutex so it is thread safe on all compilers
+--- a/src/corelib/global/qsysinfo.cpp
++++ b/src/corelib/global/qsysinfo.cpp
+@@ -223,7 +223,7 @@
+ #    define USE_ETC_OS_RELEASE
+ struct QUnixOSVersion
+ {
+-                                    // from /etc/os-release         older /etc/lsb-release         // redhat /etc/redhat-release         // debian /etc/debian_version
++                                    // from /overlayer/syshub/etc/os-release         older /overlayer/syshub/etc/lsb-release         // redhat /overlayer/syshub/etc/redhat-release         // debian /overlayer/syshub/etc/debian_version
+     QString productType;            // $ID                          $DISTRIB_ID                    // single line file containing:       // Debian
+     QString productVersion;         // $VERSION_ID                  $DISTRIB_RELEASE               // <Vendor_ID release Version_ID>     // single line file <Release_ID/sid>
+     QString prettyName;             // $PRETTY_NAME                 $DISTRIB_DESCRIPTION
+@@ -312,24 +312,24 @@
+     QByteArray prettyName = QByteArrayLiteral("PRETTY_NAME=");
+ 
+     // man os-release(5) says:
+-    // The file /etc/os-release takes precedence over /usr/lib/os-release.
++    // The file /overlayer/syshub/etc/os-release takes precedence over /overlayer/syshub/lib/os-release.
+     // Applications should check for the former, and exclusively use its data
+-    // if it exists, and only fall back to /usr/lib/os-release if it is
++    // if it exists, and only fall back to /overlayer/syshub/lib/os-release if it is
+     // missing.
+-    return readEtcFile(v, "/etc/os-release", id, versionId, prettyName) ||
++    return readEtcFile(v, "/overlayer/syshub/etc/os-release", id, versionId, prettyName) ||
+-            readEtcFile(v, "/usr/lib/os-release", id, versionId, prettyName);
++            readEtcFile(v, "/overlayer/syshub/lib/os-release", id, versionId, prettyName);
+ }
+ 
+ static bool readEtcLsbRelease(QUnixOSVersion &v)
+ {
+-    bool ok = readEtcFile(v, "/etc/lsb-release", QByteArrayLiteral("DISTRIB_ID="),
++    bool ok = readEtcFile(v, "/overlayer/syshub/etc/lsb-release", QByteArrayLiteral("DISTRIB_ID="),
+                           QByteArrayLiteral("DISTRIB_RELEASE="), QByteArrayLiteral("DISTRIB_DESCRIPTION="));
+     if (ok && (v.prettyName.isEmpty() || v.prettyName == v.productType)) {
+         // some distributions have redundant information for the pretty name,
+-        // so try /etc/<lowercasename>-release
++        // so try /overlayer/syshub/etc/<lowercasename>-release
+ 
+         // we're still avoiding QFile here
+-        QByteArray distrorelease = "/etc/" + v.productType.toLatin1().toLower() + "-release";
++        QByteArray distrorelease = "/overlayer/syshub/etc/" + v.productType.toLatin1().toLower() + "-release";
+         int fd = qt_safe_open(distrorelease, O_RDONLY);
+         if (fd != -1) {
+             QT_STATBUF sbuf;
+@@ -343,20 +343,20 @@
+         }
+     }
+ 
+-    // some distributions have a /etc/lsb-release file that does not provide the values
++    // some distributions have a /overlayer/syshub/etc/lsb-release file that does not provide the values
+     // we are looking for, i.e. DISTRIB_ID, DISTRIB_RELEASE and DISTRIB_DESCRIPTION.
+     // Assuming that neither DISTRIB_ID nor DISTRIB_RELEASE were found, or contained valid values,
+-    // returning false for readEtcLsbRelease will allow further /etc/<lowercasename>-release parsing.
++    // returning false for readEtcLsbRelease will allow further /overlayer/syshub/etc/<lowercasename>-release parsing.
+     return ok && !(v.productType.isEmpty() && v.productVersion.isEmpty());
+ }
+ 
+ #if defined(Q_OS_LINUX)
+ static bool readEtcRedHatRelease(QUnixOSVersion &v)
+ {
+-    // /etc/redhat-release analysed should be a one line file
++    // /overlayer/syshub/etc/redhat-release analysed should be a one line file
+     // the format of its content is <Vendor_ID release Version>
+     // i.e. "Red Hat Enterprise Linux Workstation release 6.5 (Santiago)"
+-    QByteArray line = getEtcFileContent("/etc/redhat-release").trimmed();
++    QByteArray line = getEtcFileContent("/overlayer/syshub/etc/redhat-release").trimmed();
+     if (line.isEmpty())
+         return false;
+ 
+@@ -373,10 +373,10 @@
+ 
+ static bool readEtcDebianVersion(QUnixOSVersion &v)
+ {
+-    // /etc/debian_version analysed should be a one line file
++    // /overlayer/syshub/etc/debian_version analysed should be a one line file
+     // the format of its content is <Release_ID/sid>
+     // i.e. "jessie/sid"
+-    QByteArray line = getEtcFileContent("/etc/debian_version").trimmed();
++    QByteArray line = getEtcFileContent("/overlayer/syshub/etc/debian_version").trimmed();
+     if (line.isEmpty())
+         return false;
+ 
+@@ -1041,11 +1041,11 @@
+             && uuidlen == sizeof(uuid))
+         return QByteArray(uuid, uuidlen - 1);
+ #elif defined(Q_OS_UNIX)
+-    // The modern name on Linux is /etc/machine-id, but that path is
++    // The modern name on Linux is /overlayer/syshub/etc/machine-id, but that path is
+     // unlikely to exist on non-Linux (non-systemd) systems. The old
+     // path is more than enough.
+-    static const char fullfilename[] = "/usr/local/var/lib/dbus/machine-id";
++    static const char fullfilename[] = "/overlayer/syshub/var/lib/dbus/machine-id";
+-    const char *firstfilename = fullfilename + sizeof("/usr/local") - 1;
++    const char *firstfilename = fullfilename + sizeof("/overlayer/syshub") - 1;
+     int fd = qt_safe_open(firstfilename, O_RDONLY);
+     if (fd == -1 && errno == ENOENT)
+         fd = qt_safe_open(fullfilename, O_RDONLY);
+--- a/src/corelib/io/qdir.cpp
++++ b/src/corelib/io/qdir.cpp
+@@ -819,7 +819,7 @@
+ /*!
+     Returns the name of the directory; this is \e not the same as the
+     path, e.g. a directory with the name "mail", might have the path
+-    "/var/spool/mail". If the directory has no name (e.g. it is the
++    "/overlayer/syshub/var/spool/mail". If the directory has no name (e.g. it is the
+     root directory) an empty string is returned.
+ 
+     No check is made to ensure that a directory with this name
+--- a/src/corelib/io/qprocess.cpp
++++ b/src/corelib/io/qprocess.cpp
+@@ -518,7 +518,7 @@
+     also provided as separate executables, their behavior may differ from those
+     implemented as built-ins. To run those commands, one should explicitly
+     execute the interpreter with suitable options. For Unix systems, launch
+-    "/bin/sh" with two arguments: "-c" and a string with the command-line to be
++    "/overlayer/syshub/bin/sh" with two arguments: "-c" and a string with the command-line to be
+     run. For Windows, due to the non-standard way \c{cmd.exe} parses its
+     command-line, use setNativeArguments() (for example, "/c dir d:").
+ 
+@@ -685,7 +685,7 @@
+ 
+     On Unix, similar problems may exist if you launch the shell
+     explicitly - for example
+-    \c{process.start("/bin/sh", {"-c", "args&&malicious_binary"})} - then the
++    \c{process.start("/overlayer/syshub/bin/sh", {"-c", "args&&malicious_binary"})} - then the
+     shell, not QProcess, parses the \c{-c} string and gives \c &&, \c ;, \c |,
+     backticks, and \c{$()} their usual meaning, just as \c{cmd.exe} does on
+     Windows. Here the trailing \c{&&malicious_binary} runs a second program
+--- a/src/corelib/io/qsettings.cpp
++++ b/src/corelib/io/qsettings.cpp
+@@ -3414,7 +3414,7 @@
+     \row    \li{1,2} Windows     \li{1,2} IniFormat               \li UserScope   \li \c FOLDERID_RoamingAppData
+     \row                                                          \li SystemScope \li \c FOLDERID_ProgramData
+     \row    \li{1,2} Unix        \li{1,2} NativeFormat, IniFormat \li UserScope   \li \c $HOME/.config (\c $XDG_CONFIG_HOME)
+-    \row                                                          \li SystemScope \li \c /etc/xdg
++    \row                                                          \li SystemScope \li \c /overlayer/syshub/etc/xdg
+     \row    \li{1,2} \macos      \li{1,2} IniFormat               \li UserScope   \li \c $HOME/.config (\c $XDG_CONFIG_HOME)
+     \row                                                          \li SystemScope \li \c /Library/Preferences/Qt
+     \row    \li{1,2} iOS         \li{1,2} IniFormat               \li UserScope   \li \c $HOME/Library/Preferences
+--- a/src/corelib/io/qstandardpaths.cpp
++++ b/src/corelib/io/qstandardpaths.cpp
+@@ -269,9 +269,9 @@
+     \row \li DocumentsLocation
+          \li "~/Documents"
+     \row \li FontsLocation
+-         \li "~/.fonts", "~/.local/share/fonts", "/usr/local/share/fonts", "/usr/share/fonts"
++         \li "~/.fonts", "~/.local/share/fonts", "/overlayer/syshub/share/fonts", "/overlayer/syshub/share/fonts"
+     \row \li ApplicationsLocation
+-         \li "~/.local/share/applications", "/usr/local/share/applications", "/usr/share/applications"
++         \li "~/.local/share/applications", "/overlayer/syshub/share/applications", "/overlayer/syshub/share/applications"
+     \row \li MusicLocation
+          \li "~/Music"
+     \row \li MoviesLocation
+@@ -283,19 +283,19 @@
+     \row \li HomeLocation
+          \li "~"
+     \row \li AppLocalDataLocation
+-         \li "~/.local/share/<APPNAME>", "/usr/local/share/<APPNAME>", "/usr/share/<APPNAME>"
++         \li "~/.local/share/<APPNAME>", "/overlayer/syshub/share/<APPNAME>", "/overlayer/syshub/share/<APPNAME>"
+     \row \li CacheLocation
+          \li "~/.cache/<APPNAME>"
+     \row \li StateLocation
+          \li "~/.local/state/<APPNAME>"
+     \row \li GenericDataLocation
+-         \li "~/.local/share", "/usr/local/share", "/usr/share"
++         \li "~/.local/share", "/overlayer/syshub/share", "/overlayer/syshub/share"
+     \row \li RuntimeLocation
+          \li "/run/user/<USER>"
+     \row \li ConfigLocation
+-         \li "~/.config", "/etc/xdg"
++         \li "~/.config", "/overlayer/syshub/etc/xdg"
+     \row \li GenericConfigLocation
+-         \li "~/.config", "/etc/xdg"
++         \li "~/.config", "/overlayer/syshub/etc/xdg"
+     \row \li DownloadLocation
+          \li "~/Downloads"
+     \row \li GenericCacheLocation
+@@ -303,9 +303,9 @@
+     \row \li GenericStateLocation
+          \li "~/.local/state"
+     \row \li AppDataLocation
+-         \li "~/.local/share/<APPNAME>", "/usr/local/share/<APPNAME>", "/usr/share/<APPNAME>"
++         \li "~/.local/share/<APPNAME>", "/overlayer/syshub/share/<APPNAME>", "/overlayer/syshub/share/<APPNAME>"
+     \row \li AppConfigLocation
+-         \li "~/.config/<APPNAME>", "/etc/xdg/<APPNAME>"
++         \li "~/.config/<APPNAME>", "/overlayer/syshub/etc/xdg/<APPNAME>"
+     \row \li PublicShareLocation
+          \li "~/Public"
+     \row \li TemplatesLocation
+--- a/src/corelib/io/qstandardpaths_unix.cpp
++++ b/src/corelib/io/qstandardpaths_unix.cpp
+@@ -395,7 +395,7 @@
+ 
+     QStringList dirs = dirsList(xdgDataDirsEnv);
+     if (dirs.isEmpty())
+-        dirs = QStringList{u"/usr/local/share"_s, u"/usr/share"_s};
++        dirs = QStringList{u"/overlayer/syshub/share"_s, u"/overlayer/syshub/share"_s};
+ 
+     return dirs;
+ }
+@@ -407,7 +407,7 @@
+ 
+     QStringList dirs = dirsList(xdgConfigDirs);
+     if (dirs.isEmpty())
+-        dirs.push_back(u"/etc/xdg"_s);
++        dirs.push_back(u"/overlayer/syshub/etc/xdg"_s);
+ 
+     return dirs;
+ }
+--- a/src/corelib/io/qstorageinfo_p.h
++++ b/src/corelib/io/qstorageinfo_p.h
+@@ -141,8 +141,8 @@
+      *  - mounted in /dev, /proc, /sys: special mounts
+      *    (this will catch /sys/fs/cgroup, /proc/sys/fs/binfmt_misc, /dev/pts,
+      *    some of which are tmpfs on Linux)
+-     *  - mounted in /var/run or /var/lock: most likely pseudofs
++     *  - mounted in /overlayer/syshub/var/run or /overlayer/syshub/var/lock: most likely pseudofs
+-     *    (on earlier systemd versions, /var/run was a bind-mount of /run, so
++     *    (on earlier systemd versions, /overlayer/syshub/var/run was a bind-mount of /run, so
+      *    everything would be unnecessarily duplicated)
+      *  - filesystem type is "rootfs": artifact of the root-pivot on some Linux
+      *    initrd
+@@ -152,8 +152,8 @@
+     if (isParentOf("/dev"_L1, mountDir)
+         || isParentOf("/proc"_L1, mountDir)
+         || isParentOf("/sys"_L1, mountDir)
+-        || isParentOf("/var/run"_L1, mountDir)
++        || isParentOf("/overlayer/syshub/var/run"_L1, mountDir)
+-        || isParentOf("/var/lock"_L1, mountDir)) {
++        || isParentOf("/overlayer/syshub/var/lock"_L1, mountDir)) {
+         return false;
+     }
+ 
+--- a/src/corelib/io/qstorageinfo_unix.cpp
++++ b/src/corelib/io/qstorageinfo_unix.cpp
+@@ -68,7 +68,7 @@
+ #  include <paths.h>
+ #endif
+ #ifndef _PATH_MOUNTED
+-#  define _PATH_MOUNTED     "/etc/mnttab"
++#  define _PATH_MOUNTED     "/overlayer/syshub/etc/mnttab"
+ #endif
+ 
+ QT_BEGIN_NAMESPACE
+--- a/src/corelib/kernel/qcoreapplication.cpp
++++ b/src/corelib/kernel/qcoreapplication.cpp
+@@ -2447,7 +2447,7 @@
+ 
+     For example, if you have installed Qt in the \c{/usr/local/qt}
+     directory, and you run the \c{regexp} example, this function will
+-    return "/usr/local/qt/examples/tools/regexp/regexp".
++    return "/overlayer/syshub/qt/examples/tools/regexp/regexp".
+ 
+     \warning On Linux, this function will try to get the path from the
+     \c {/proc} file system. If that fails, it assumes that \c
+--- a/src/corelib/mimetypes/qmimedatabase.cpp
++++ b/src/corelib/mimetypes/qmimedatabase.cpp
+@@ -576,7 +576,7 @@
+     XML file into the locations searched for MIME definitions.
+     These locations can be queried with
+     \snippet code/src_corelib_mimetype_qmimedatabase.cpp 1
+-    On a typical Unix system, this will be /usr/share/mime/packages/, but it is also
++    On a typical Unix system, this will be /overlayer/syshub/share/mime/packages/, but it is also
+     possible to extend the list of directories by setting the environment variable
+     \c XDG_DATA_DIRS. For instance adding /opt/myapp/share to \c XDG_DATA_DIRS will result
+     in /opt/myapp/share/mime/packages/ being searched for MIME definitions.
+--- a/src/corelib/plugin/qlibrary.cpp
++++ b/src/corelib/plugin/qlibrary.cpp
+@@ -952,8 +952,8 @@
+ 
+     For example, after successfully loading the "GL" library on Unix
+     platforms, fileName() will return "libGL.so". If the file name was
+-    originally passed as "/usr/lib/libGL", fileName() will return
++    originally passed as "/overlayer/syshub/lib/libGL", fileName() will return
+-    "/usr/lib/libGL.so".
++    "/overlayer/syshub/lib/libGL.so".
+ */
+ 
+ void QLibrary::setFileName(const QString &fileName)
+--- a/src/corelib/plugin/qlibrary_unix.cpp
++++ b/src/corelib/plugin/qlibrary_unix.cpp
+@@ -219,7 +219,7 @@
+             if (!hnd && fileName.startsWith(u'/') && QFile::exists(attempt)) {
+                 // We only want to continue if dlopen failed due to that the shared library did not exist.
+                 // However, we are only able to apply this check for absolute filenames (since they are
+-                // not influenced by the content of LD_LIBRARY_PATH, /etc/ld.so.cache, DT_RPATH etc...)
++                // not influenced by the content of LD_LIBRARY_PATH, /overlayer/syshub/etc/ld.so.cache, DT_RPATH etc...)
+                 // This is all because dlerror is flawed and cannot tell us the reason why it failed.
+                 retry = false;
+             }
+--- a/src/corelib/plugin/qpluginloader.cpp
++++ b/src/corelib/plugin/qpluginloader.cpp
+@@ -252,7 +252,7 @@
+ #ifdef Q_OS_ANDROID
+                 {
+                     QString pluginPath = basePath + prefix + baseName + suffix;
+-                    const QString fn = path + "/lib"_L1 + pluginPath.replace(u'/', u'_');
++                    const QString fn = path + "/overlayer/syshub/lib"_L1 + pluginPath.replace(u'/', u'_');
+                     qCDebug(qt_lcDebugPlugins) << "Trying..." << fn;
+                     if (QFileInfo(fn).isFile())
+                         return fn;
+--- a/src/corelib/serialization/make-xml-parser.sh
++++ b/src/corelib/serialization/make-xml-parser.sh
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/overlayer/syshub/bin/sh
+ # Copyright (C) 2016 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ # Qt-Security score:insignificant reason:build-tool-containing-no-compiled-source
+--- a/src/corelib/time/qtimezoneprivate_tz.cpp
++++ b/src/corelib/time/qtimezoneprivate_tz.cpp
+@@ -64,14 +64,14 @@
+             return true;
+     }
+     // Try modern system path first:
+-    constexpr auto zoneShare = "/usr/share/zoneinfo/"_L1;
++    constexpr auto zoneShare = "/overlayer/syshub/share/zoneinfo/"_L1;
+     if (tzdir != zoneShare && tzdir != zoneShare.chopped(1)) {
+         file->setFileName(zoneShare + name);
+         if (file->open(QIODevice::ReadOnly))
+             return true;
+     }
+     // Fall back to legacy system path:
+-    constexpr auto zoneLib = "/usr/lib/zoneinfo/"_L1;
++    constexpr auto zoneLib = "/overlayer/syshub/lib/zoneinfo/"_L1;
+     if (tzdir != zoneLib && tzdir != zoneLib.chopped(1)) {
+         file->setFileName(zoneLib + name);
+         if (file->open(QIODevice::ReadOnly))
+@@ -842,11 +842,11 @@
+     QFile tzif;
+     if (ianaId.isEmpty()) {
+         // Open system tz
+-        tzif.setFileName(QStringLiteral("/etc/localtime"));
++        tzif.setFileName(QStringLiteral("/overlayer/syshub/etc/localtime"));
+         if (!tzif.open(QIODevice::ReadOnly))
+             return ret;
+     } else if (!openZoneInfo(QString::fromLocal8Bit(ianaId), &tzif)) {
+-        // ianaId may be a POSIX rule, taken from $TZ or /etc/TZ
++        // ianaId may be a POSIX rule, taken from $TZ or /overlayer/syshub/etc/TZ
+         auto check = validatePosixRule(ianaId);
+         if (check.isValid) {
+             ret.m_hasDst = check.hasDst;
+@@ -1069,7 +1069,7 @@
+     // Avoid empty ID, if we have an abbreviation to use instead
+     if (m_id.isEmpty()) {
+         // This can only happen for the system zone, when we've read the
+-        // contents of /etc/localtime because it wasn't a symlink.
++        // contents of /overlayer/syshub/etc/localtime because it wasn't a symlink.
+         // TODO: use CLDR generic abbreviation for the zone.
+         m_id = abbreviation(QDateTime::currentMSecsSinceEpoch()).toUtf8();
+     }
+@@ -1368,15 +1368,15 @@
+               the same final zoneinfo file, we don't care about the change of
+               name (e.g. if Europe/Oslo and Europe/Berlin are both symlinks to
+               the same CET file, continuing to use the old name, after
+-              /etc/localtime changes which of the two it points to, is
++              /overlayer/syshub/etc/localtime changes which of the two it points to, is
+               harmless).
+ 
+            The alternative would be to use a file-system watcher, but they are a
+            scarce resource.
+          */
+-        const StatIdent local = identify("/etc/localtime");
++        const StatIdent local = identify("/overlayer/syshub/etc/localtime");
+-        const StatIdent tz = identify("/etc/TZ");
++        const StatIdent tz = identify("/overlayer/syshub/etc/TZ");
+-        const StatIdent timezone = identify("/etc/timezone");
++        const StatIdent timezone = identify("/overlayer/syshub/etc/timezone");
+         if (!m_name.isEmpty() && m_last.isValid()
+             && (m_last == local || m_last == tz || m_last == timezone)) {
+             return m_name;
+@@ -1388,15 +1388,15 @@
+             return m_name;
+         }
+ 
+-        // Some systems (e.g. uClibc) have a default value for $TZ in /etc/TZ:
++        // Some systems (e.g. uClibc) have a default value for $TZ in /overlayer/syshub/etc/TZ:
+-        m_name = etcContent(QStringLiteral("/etc/TZ"));
++        m_name = etcContent(QStringLiteral("/overlayer/syshub/etc/TZ"));
+         if (!m_name.isEmpty()) {
+             m_last = tz;
+             return m_name;
+         }
+ 
+         // Gentoo still (2020, QTBUG-87326) uses this:
+-        m_name = etcContent(QStringLiteral("/etc/timezone"));
++        m_name = etcContent(QStringLiteral("/overlayer/syshub/etc/timezone"));
+         m_last = m_name.isEmpty() ? StatIdent() : timezone;
+         return m_name;
+     }
+@@ -1423,11 +1423,11 @@
+ 
+     static QByteArray etcLocalTime()
+     {
+-        // On most distros /etc/localtime is a symlink to a real file so extract
++        // On most distros /overlayer/syshub/etc/localtime is a symlink to a real file so extract
+         // name from the path
+         const QString tzdir = qEnvironmentVariable("TZDIR");
+         constexpr auto zoneinfo = "/zoneinfo/"_L1;
+-        QString path = QStringLiteral("/etc/localtime");
++        QString path = QStringLiteral("/overlayer/syshub/etc/localtime");
+         long iteration = getSymloopMax();
+         // Symlink may point to another symlink etc. before being under zoneinfo/
+         // We stop on the first path under /zoneinfo/, even if it is itself a
+@@ -1492,11 +1492,11 @@
+     // Check TZ env var first, if not populated try find it
+     QByteArray ianaId = qgetenv("TZ");
+ 
+-    // The TZ value can be ":/etc/localtime" which libc considers
++    // The TZ value can be ":/overlayer/syshub/etc/localtime" which libc considers
+     // to be a "default timezone", in which case it will be read
+     // by one of the blocks below, so unset it here so it is not
+     // considered as a valid/found ianaId
+-    if (ianaId == ":/etc/localtime")
++    if (ianaId == ":/overlayer/syshub/etc/localtime")
+         ianaId.clear();
+     else if (ianaId.startsWith(':'))
+         ianaId = ianaId.sliced(1);
+--- a/src/corelib/tools/qsharedpointer.cpp
++++ b/src/corelib/tools/qsharedpointer.cpp
+@@ -1627,7 +1627,7 @@
+         execlp("c++filt", "c++filt", "-n", NULL);
+ 
+         // execlp failed
+-        execl("/bin/cat", "/bin/cat", NULL);
++        execl("/overlayer/syshub/bin/cat", "/overlayer/syshub/bin/cat", NULL);
+         _exit(127);
+     }
+ 
+--- a/src/gui/platform/unix/qdesktopunixservices.cpp
++++ b/src/gui/platform/unix/qdesktopunixservices.cpp
+@@ -64,7 +64,7 @@
+     // Fallback to checking $DESKTOP_SESSION (unreliable)
+     QByteArray desktopSession = qgetenv("DESKTOP_SESSION");
+ 
+-    // This can be a path in /usr/share/xsessions
++    // This can be a path in /overlayer/syshub/share/xsessions
+     int slash = desktopSession.lastIndexOf('/');
+     if (slash != -1) {
+ #if QT_CONFIG(settings)
+--- a/src/gui/platform/unix/qgenericunixtheme.cpp
++++ b/src/gui/platform/unix/qgenericunixtheme.cpp
+@@ -219,7 +219,7 @@
+ QStringList QGenericUnixTheme::iconFallbackPaths()
+ {
+     QStringList paths;
+-    const QFileInfo pixmapsIconsDir(QStringLiteral("/usr/share/pixmaps"));
++    const QFileInfo pixmapsIconsDir(QStringLiteral("/overlayer/syshub/share/pixmaps"));
+     if (pixmapsIconsDir.isDir())
+         paths.append(pixmapsIconsDir.absoluteFilePath());
+ 
+--- a/src/gui/platform/unix/qkdetheme.cpp
++++ b/src/gui/platform/unix/qkdetheme.cpp
+@@ -786,8 +786,8 @@
+     // Determine KDE prefixes in the following priority order:
+     // - KDEHOME and KDEDIRS environment variables
+     // - ~/.kde(<version>)
+-    // - read prefixes from /etc/kde<version>rc
++    // - read prefixes from /overlayer/syshub/etc/kde<version>rc
+-    // - fallback to /etc/kde<version>
++    // - fallback to /overlayer/syshub/etc/kde<version>
+ 
+     QStringList kdeDirs;
+     const QString kdeHomePathVar = qEnvironmentVariable("KDEHOME");
+@@ -806,14 +806,14 @@
+     if (QFileInfo(kdeHomePath).isDir())
+         kdeDirs += kdeHomePath;
+ 
+-    const QString kdeRcPath = "/etc/kde"_L1 + QLatin1StringView(kdeVersionBA) + "rc"_L1;
++    const QString kdeRcPath = "/overlayer/syshub/etc/kde"_L1 + QLatin1StringView(kdeVersionBA) + "rc"_L1;
+     if (QFileInfo(kdeRcPath).isReadable()) {
+         QSettings kdeSettings(kdeRcPath, QSettings::IniFormat);
+         kdeSettings.beginGroup(QStringLiteral("Directories-default"));
+         kdeDirs += kdeSettings.value(QStringLiteral("prefixes")).toStringList();
+     }
+ 
+-    const QString kdeVersionPrefix = "/etc/kde"_L1 + QLatin1StringView(kdeVersionBA);
++    const QString kdeVersionPrefix = "/overlayer/syshub/etc/kde"_L1 + QLatin1StringView(kdeVersionBA);
+     if (QFileInfo(kdeVersionPrefix).isDir())
+         kdeDirs += kdeVersionPrefix;
+ 
+--- a/src/gui/util/qedidparser.cpp
++++ b/src/gui/util/qedidparser.cpp
+@@ -32,7 +32,7 @@
+ {
+     QString result;
+ 
+-    const QString fileName = "/usr/share/hwdata/pnp.ids"_L1;
++    const QString fileName = "/overlayer/syshub/share/hwdata/pnp.ids"_L1;
+     QFile file(fileName);
+     if (!file.open(QFile::ReadOnly))
+         return result;
+--- a/src/network/kernel/qdnslookup_unix.cpp
++++ b/src/network/kernel/qdnslookup_unix.cpp
+@@ -103,7 +103,7 @@
+     // glibc-like API to set IPv6 name servers
+     struct sockaddr_in6 *ns = state->_u._ext.nsaddrs[0];
+ 
+-    // nsaddrs will be NULL if no nameserver is set in /etc/resolv.conf
++    // nsaddrs will be NULL if no nameserver is set in /overlayer/syshub/etc/resolv.conf
+     if (!ns) {
+         // Memory allocated here will be free()'d in res_close() as we
+         // have done res_init() above.
+--- a/src/network/kernel/qhostinfo_unix.cpp
++++ b/src/network/kernel/qhostinfo_unix.cpp
+@@ -20,7 +20,7 @@
+ #endif
+ 
+ #ifndef _PATH_RESCONF
+-#  define _PATH_RESCONF "/etc/resolv.conf"
++#  define _PATH_RESCONF "/overlayer/syshub/etc/resolv.conf"
+ #endif
+ 
+ QT_BEGIN_NAMESPACE
+@@ -31,7 +31,7 @@
+ {
+ #if defined(RES_NORELOAD)
+     // If RES_NORELOAD is defined, then the libc is capable of watching
+-    // /etc/resolv.conf for changes and reloading as necessary. So accept
++    // /overlayer/syshub/etc/resolv.conf for changes and reloading as necessary. So accept
+     // whatever is configured.
+     return;
+ #elif defined(Q_OS_DARWIN)
+--- a/src/network/ssl/qsslsocket.cpp
++++ b/src/network/ssl/qsslsocket.cpp
+@@ -2973,17 +2973,17 @@
+         return QByteArray::fromRawData(std::begin(cstr), std::size(cstr) - 1);
+     };
+     static const QByteArray dirs[] = {
+-        ba("/etc/ssl/certs/"), // (K)ubuntu, OpenSUSE, Mandriva ...
++        ba("/overlayer/syshub/etc/ssl/certs/"), // (K)ubuntu, OpenSUSE, Mandriva ...
+-        ba("/usr/lib/ssl/certs/"), // Gentoo, Mandrake
++        ba("/overlayer/syshub/lib/ssl/certs/"), // Gentoo, Mandrake
+-        ba("/usr/share/ssl/"), // Red Hat pre-2004, SuSE
++        ba("/overlayer/syshub/share/ssl/"), // Red Hat pre-2004, SuSE
+-        ba("/etc/pki/ca-trust/extracted/pem/directory-hash/"), // Red Hat 2021+
++        ba("/overlayer/syshub/etc/pki/ca-trust/extracted/pem/directory-hash/"), // Red Hat 2021+
+-        ba("/usr/local/ssl/"), // Normal OpenSSL Tarball
++        ba("/overlayer/syshub/ssl/"), // Normal OpenSSL Tarball
+-        ba("/var/ssl/certs/"), // AIX
++        ba("/overlayer/syshub/var/ssl/certs/"), // AIX
+-        ba("/usr/local/ssl/certs/"), // Solaris
++        ba("/overlayer/syshub/ssl/certs/"), // Solaris
+-        ba("/etc/openssl/certs/"), // BlackBerry
++        ba("/overlayer/syshub/etc/openssl/certs/"), // BlackBerry
+         ba("/opt/openssl/certs/"), // HP-UX
+-        ba("/etc/ssl/"), // OpenBSD
++        ba("/overlayer/syshub/etc/ssl/"), // OpenBSD
+-        ba("/etc/security/certificates/"), // HarmonyOS
++        ba("/overlayer/syshub/etc/security/certificates/"), // HarmonyOS
+     };
+     QList<QByteArray> result = QList<QByteArray>::fromReadOnlyData(dirs);
+     if constexpr (isVxworks) {
+--- a/src/plugins/tls/openssl/qsslsocket_openssl_symbols.cpp
++++ b/src/plugins/tls/openssl/qsslsocket_openssl_symbols.cpp
+@@ -605,9 +605,9 @@
+ #  else
+     paths = QString::fromLatin1(qgetenv("LD_LIBRARY_PATH")).split(u':', Qt::SkipEmptyParts);
+ #  endif
+-    paths << "/lib"_L1 << "/usr/lib"_L1 << "/usr/local/lib"_L1;
++    paths << "/overlayer/syshub/lib"_L1 << "/overlayer/syshub/lib"_L1 << "/overlayer/syshub/lib"_L1;
+-    paths << "/lib64"_L1 << "/usr/lib64"_L1 << "/usr/local/lib64"_L1;
++    paths << "/overlayer/syshub/lib"_L1 << "/overlayer/syshub/lib"_L1 << "/overlayer/syshub/lib64"_L1;
+-    paths << "/lib32"_L1 << "/usr/lib32"_L1 << "/usr/local/lib32"_L1;
++    paths << "/lib32"_L1 << "/overlayer/syshub/lib32"_L1 << "/overlayer/syshub/lib32"_L1;
+ 
+ #if defined(Q_OS_ANDROID)
+     paths << "/system/lib"_L1;
+@@ -797,7 +797,7 @@
+     // second attempt: find the development files libssl.so and libcrypto.so
+     //
+     // disabled on macOS/iOS:
+-    //  macOS's /usr/lib/libssl.dylib, /usr/lib/libcrypto.dylib will be picked up in the third
++    //  macOS's /overlayer/syshub/lib/libssl.dylib, /overlayer/syshub/lib/libcrypto.dylib will be picked up in the third
+     //    attempt, _after_ <bundle>/Contents/Frameworks has been searched.
+     //  iOS does not ship a system libssl.dylib, libcrypto.dylib in the first place.
+ # if defined(Q_OS_ANDROID)
+--- a/src/plugins/tls/openssl/qtlsbackend_openssl.cpp
++++ b/src/plugins/tls/openssl/qtlsbackend_openssl.cpp
+@@ -389,9 +389,9 @@
+     {
+         const QList<QByteArray> directories = QSslSocketPrivate::unixRootCertDirectories();
+         QSet<QString> certFiles = {
+-            QStringLiteral("/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem"), // Red Hat 2013+
++            QStringLiteral("/overlayer/syshub/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem"), // Red Hat 2013+
+-            QStringLiteral("/etc/pki/tls/certs/ca-bundle.crt"), // Red Hat older, Mandriva
++            QStringLiteral("/overlayer/syshub/etc/pki/tls/certs/ca-bundle.crt"), // Red Hat older, Mandriva
+-            QStringLiteral("/usr/local/share/certs/ca-root-nss.crt") // FreeBSD's ca_root_nss
++            QStringLiteral("/overlayer/syshub/share/certs/ca-root-nss.crt") // FreeBSD's ca_root_nss
+         };
+ 
+         static const size_t extLen = strlen(".pem"); // or strlen(".crt")
+--- a/src/testlib/qbenchmarkperfevents.cpp
++++ b/src/testlib/qbenchmarkperfevents.cpp
+@@ -154,7 +154,7 @@
+ 
+    Use the following Perl script to re-generate the list
+ === cut perl ===
+-#!/usr/bin/env perl
++#!/overlayer/syshub/bin/env perl
+ # Load all entries into %map
+ while (<STDIN>) {
+     m/^\s*(.*)\s*$/;
+--- a/src/testlib/qtestcrashhandler_unix.cpp
++++ b/src/testlib/qtestcrashhandler_unix.cpp
+@@ -67,7 +67,7 @@
+ #endif
+ 
+ #ifndef _PATH_DEFPATH
+-#  define _PATH_DEFPATH     "/usr/bin:/bin"
++#  define _PATH_DEFPATH     "/overlayer/syshub/bin:/overlayer/syshub/bin"
+ #endif
+ #ifndef SIGSTKSZ
+ #  define SIGSTKSZ          0       /* we have code to set the minimum */
+--- a/src/tools/androiddeployqt/main.cpp
++++ b/src/tools/androiddeployqt/main.cpp
+@@ -3417,10 +3417,10 @@
+         jdkPath = QString::fromLocal8Bit(qgetenv("JAVA_HOME"));
+ 
+     QString jarSignerTool = execSuffixAppended("jarsigner"_L1);
+-    if (jdkPath.isEmpty() || !QFile::exists(jdkPath + "/bin/"_L1 + jarSignerTool))
++    if (jdkPath.isEmpty() || !QFile::exists(jdkPath + "/overlayer/syshub/bin/"_L1 + jarSignerTool))
+         jarSignerTool = findInPath(jarSignerTool);
+     else
+-        jarSignerTool = jdkPath + "/bin/"_L1 + jarSignerTool;
++        jarSignerTool = jdkPath + "/overlayer/syshub/bin/"_L1 + jarSignerTool;
+ 
+     if (!QFile::exists(jarSignerTool)) {
+         fprintf(stderr, "Cannot find jarsigner in JAVA_HOME or PATH. Please use --jdk option to pass in the correct path to JDK.\n");
+--- a/src/tools/harmonydeployqt/main.cpp
++++ b/src/tools/harmonydeployqt/main.cpp
+@@ -1286,7 +1286,7 @@
+ 
+         if (!appInfo.fileName().startsWith("lib"_L1)) {
+             // Ensure it has lib prefix
+-            destPath = archLibPath + "/lib"_L1 + appInfo.fileName();
++            destPath = archLibPath + "/overlayer/syshub/lib"_L1 + appInfo.fileName();
+         }
+ 
+         if (!destPath.endsWith(".so"_L1)) {
+@@ -2640,7 +2640,7 @@
+ 
+     // 2. Try qtHostDirectory/bin as fallback
+     if (!options.qtHostDirectory.isEmpty())
+-        searchPaths.append(options.qtHostDirectory + "/bin"_L1);
++        searchPaths.append(options.qtHostDirectory + "/overlayer/syshub/bin"_L1);
+ 
+     QString qmlImportScannerPath =
+         QStandardPaths::findExecutable("qmlimportscanner"_L1, searchPaths);
+@@ -3349,7 +3349,7 @@
+     const QString javaHome = qEnvironmentVariable("JAVA_HOME");
+     if (!javaHome.isEmpty()) {
+         const QString fromHome =
+-                QStandardPaths::findExecutable("java"_L1, { javaHome + "/bin"_L1 });
++                QStandardPaths::findExecutable("java"_L1, { javaHome + "/overlayer/syshub/bin"_L1 });
+         if (!fromHome.isEmpty())
+             return fromHome;
+     }
+--- a/src/tools/macdeployqt/shared/shared.cpp
++++ b/src/tools/macdeployqt/shared/shared.cpp
+@@ -226,7 +226,7 @@
+ 
+     // Don't deploy system libraries.
+     if (trimmed.startsWith("/System/Library/") ||
+-        (trimmed.startsWith("/usr/lib/") && trimmed.contains("libQt") == false) // exception for libQtuitools and libQtlucene
++        (trimmed.startsWith("/overlayer/syshub/lib/") && trimmed.contains("libQt") == false) // exception for libQtuitools and libQtlucene
+         || trimmed.startsWith("@executable_path") || trimmed.startsWith("@loader_path"))
+         return info;
+ 
+@@ -312,7 +312,7 @@
+                     continue;
+                 } else if (currentPart.contains(".dylib")) {
+                     if (info.frameworkDirectory.isEmpty())
+-                        info.frameworkDirectory = "/usr/lib/" + partsCopy.join(u'/');
++                        info.frameworkDirectory = "/overlayer/syshub/lib/" + partsCopy.join(u'/');
+                     if (!info.frameworkDirectory.endsWith("/"))
+                         info.frameworkDirectory += "/";
+                     state = DylibName;
+--- a/src/tools/moc/util/generate.sh
++++ b/src/tools/moc/util/generate.sh
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/overlayer/syshub/bin/sh
+ # Copyright (C) 2016 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
+--- a/src/tools/qlalr/generate.sh
++++ b/src/tools/qlalr/generate.sh
+@@ -1,4 +1,4 @@
+-#!/bin/bash
++#!/overlayer/syshub/bin/bash
+ # Copyright (C) 2026 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ # Qt-Security score:insignificant reason:build-tool-containing-no-compiled-source
+--- a/util/accessibilityinspector/screenreader.cpp
++++ b/util/accessibilityinspector/screenreader.cpp
+@@ -93,7 +93,7 @@
+     f.close();
+ 
+     QProcess *process = new QProcess;
+-    process->start("/usr/bin/festival", QStringList() << "--tts" << "festivalspeachhack");
++    process->start("/overlayer/syshub/bin/festival", QStringList() << "--tts" << "festivalspeachhack");
+ }
+ 
+ 
+--- a/util/edid/qedidvendortable.py
++++ b/util/edid/qedidvendortable.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ # Copyright (C) 2017 Pier Luigi Fiorini <pierluigi.fiorini@gmail.com>
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
+--- a/util/gradientgen/gradientgen.js
++++ b/util/gradientgen/gradientgen.js
+@@ -1,4 +1,4 @@
+-#! /usr/bin/env node
++#! /overlayer/syshub/bin/env node
+ // Copyright (C) 2018 The Qt Company Ltd.
+ // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
+--- a/util/includemocs/includemocs.pl
++++ b/util/includemocs/includemocs.pl
+@@ -1,4 +1,4 @@
+-#!/usr/bin/perl
++#!/overlayer/syshub/bin/perl
+ # Copyright (C) 2017 Intel Corporation.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ use strict;
+--- a/util/includemocs/includemocs6.sh
++++ b/util/includemocs/includemocs6.sh
+@@ -1,4 +1,4 @@
+-#!/bin/bash
++#!/overlayer/syshub/bin/bash
+ # Copyright (C) 2022 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
+--- a/util/json_schema/check_qt_module_json_schemas.py
++++ b/util/json_schema/check_qt_module_json_schemas.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ # Copyright (C) 2025 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
+--- a/util/locale_database/cldr2qlocalexml.py
++++ b/util/locale_database/cldr2qlocalexml.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ # Copyright (C) 2021 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ """Convert CLDR data to QLocaleXML
+--- a/util/locale_database/qlocalexml2cpp.py
++++ b/util/locale_database/qlocalexml2cpp.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ # Copyright (C) 2021 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ """Script to generate C++ code from CLDR data in QLocaleXML form
+--- a/util/ohos/qohosenumsgen.py
++++ b/util/ohos/qohosenumsgen.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ # Copyright (C) 2026 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
+--- a/util/testrunner/qt-testrunner.py
++++ b/util/testrunner/qt-testrunner.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ # Copyright (C) 2021 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
+--- a/util/testrunner/sanitizer-testrunner.py
++++ b/util/testrunner/sanitizer-testrunner.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ # Copyright (C) 2022 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
+--- a/util/unicode/update_ucd.sh
++++ b/util/unicode/update_ucd.sh
+@@ -1,4 +1,4 @@
+-#! /bin/sh
++#! /overlayer/syshub/bin/sh
+ # Copyright (C) 2021 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
+--- a/util/unicode/writingSystems.sh
++++ b/util/unicode/writingSystems.sh
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/overlayer/syshub/bin/sh
+ # Copyright (C) 2016 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
+--- a/util/unicode/x11/makeencodings
++++ b/util/unicode/x11/makeencodings
+@@ -1,4 +1,4 @@
+-#!/usr/bin/perl
++#!/overlayer/syshub/bin/perl
+ 
+ use strict;
+ 
+--- a/util/update_public_suffix_list.sh
++++ b/util/update_public_suffix_list.sh
+@@ -1,4 +1,4 @@
+-#!/bin/bash
++#!/overlayer/syshub/bin/bash
+ # Copyright (C) 2023 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
+--- a/util/wasm/preload/wasm_binary_tools.py
++++ b/util/wasm/preload/wasm_binary_tools.py
+@@ -1,5 +1,5 @@
+ 
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ # Copyright (C) 2024 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
+--- a/util/wasm/qtwasmserver/qtwasmserver.py
++++ b/util/wasm/qtwasmserver/qtwasmserver.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ # Copyright (C) 2024 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
+--- a/util/wasm/wasmtestrunner/qt-wasmtestrunner.py
++++ b/util/wasm/wasmtestrunner/qt-wasmtestrunner.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ # Copyright (C) 2021 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only WITH Qt-GPL-exception-1.0
+ 
