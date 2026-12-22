@@ -46,7 +46,8 @@ build() {
         -DQT_FEATURE_system_pcre2=ON \
         -DQT_FEATURE_system_harfbuzz=ON \
         -DQT_FEATURE_xcb=ON \
-        -DQT_FEATURE_xcb_xlib=ON \
+        -DQT_FEATURE_xlib=OFF \
+        -DQT_FEATURE_egl=ON \
         -DQT_FEATURE_dbus=ON \
         -DQT_FEATURE_glib=ON \
         -DQT_FEATURE_sql=OFF \
