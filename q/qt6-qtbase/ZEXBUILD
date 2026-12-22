@@ -5,7 +5,8 @@ pkgrel=0
 source="https://download.qt.io/archive/qt/${pkgver%.*}/$pkgver/submodules/qtbase-everywhere-src-$pkgver.tar.xz
 0001-qt6-qtbase-lfs64.patch
 0002-qt6-qtbase-dns-resolver.patch
-symlinks.patch"
+symlinks.patch
+0001-zainium-paths.patch"
 sha256sums="cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53  qtbase-everywhere-src-$pkgver.tar.xz"
 makedepends="samurai perl"
 needs_toolchain="cmake curl libarchive acl bzip2 expat lz4 nghttp2 xz gcc-musl binutils pkgconf python
@@ -25,6 +26,9 @@ build() {
     patch -p1 < ../0001-qt6-qtbase-lfs64.patch
     patch -p1 < ../0002-qt6-qtbase-dns-resolver.patch
     patch -p1 < ../symlinks.patch
+    # replant: rewrite hard-coded /usr paths to the Zainium layout (no /usr on
+    # Zainium; the layout policy refuses /usr anywhere in packaged content)
+    patch -p1 < ../0001-zainium-paths.patch
 
     # tools link against libQt6Core.so; find its transitive .so deps in the sealed base
     export LDFLAGS="${LDFLAGS:-} -Wl,-rpath-link,/overlayer/syshub/lib"
@@ -62,14 +66,6 @@ build() {
         -DQT_FEATURE_reduce_relocations=OFF
     ninja -C build
     DESTDIR="$SRCDIR/_inst" ninja -C build install
-
-    # No /usr on Zainium; the layout policy forbids /usr in packaged content.
-    # Qt's cmake configs and qmake mkspecs carry /usr paths (search hints,
-    # comments, foreign-platform specs). /overlayer/syshub is the real system
-    # prefix, so the rewrite stays valid. Text files only -- grep -I skips ELF.
-    grep -rIl '/usr' "$SRCDIR/_inst/overlayer/zexlib/union" | while IFS= read -r f; do
-        sed -i 's#/usr#/overlayer/syshub#g' "$f"
-    done
 }
 
 package() {
