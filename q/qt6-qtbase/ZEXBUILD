@@ -62,16 +62,17 @@ build() {
         -DQT_FEATURE_reduce_relocations=OFF
     ninja -C build
     DESTDIR="$SRCDIR/_inst" ninja -C build install
-}
 
-package() {
-    cp -a "$SRCDIR/_inst/overlayer/zexlib/union/." "$PAYLOAD_DIR/"
     # No /usr on Zainium; the layout policy forbids /usr in packaged content.
     # Qt's cmake configs and qmake mkspecs carry /usr paths (search hints,
     # comments, foreign-platform specs). /overlayer/syshub is the real system
     # prefix, so the rewrite stays valid. Text files only -- grep -I skips ELF.
-    grep -rIl '/usr' "$PAYLOAD_DIR" | while IFS= read -r f; do
+    grep -rIl '/usr' "$SRCDIR/_inst/overlayer/zexlib/union" | while IFS= read -r f; do
         sed -i 's#/usr#/overlayer/syshub#g' "$f"
     done
+}
+
+package() {
+    cp -a "$SRCDIR/_inst/overlayer/zexlib/union/." "$PAYLOAD_DIR/"
     :
 }
