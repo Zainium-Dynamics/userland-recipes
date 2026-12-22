@@ -66,6 +66,12 @@ build() {
         -DQT_FEATURE_reduce_relocations=OFF
     ninja -C build
     DESTDIR="$SRCDIR/_inst" ninja -C build install
+
+    # layout policy forbids /usr in packaged content; replant fixed the source
+    # but .cmake modules, build-generated *.pri and vendored/foreign mkspecs
+    # still carry it. grep -I skips binaries, so scrub only installed text.
+    find "$SRCDIR/_inst" -type f -exec grep -Il '/usr' {} + \
+        | while IFS= read -r f; do sed -i 's#/usr#/overlayer/syshub#g' "$f"; done
 }
 
 package() {
