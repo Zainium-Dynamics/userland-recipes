@@ -102,5 +102,6 @@ dev() {
     for d in mkspecs modules metatypes bin; do
         [ -d "$u/lib/qt6/$d" ] && cp -a "$u/lib/qt6/$d" "$PAYLOAD_DIR/lib/qt6/$d"
     done
+    cp -a "$SRCDIR/_inst/overlayer/zexlib/union/." "$PAYLOAD_DIR/"
     :
 }
