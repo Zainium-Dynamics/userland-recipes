@@ -1,7 +1,8 @@
 maintainer="Zainium Dynamics"
 pkgname=qt6-qtbase
 pkgver=6.12.1
-pkgrel=0
+pkgrel=1
+subpackages="qt6-qtbase-dev"
 source="https://download.qt.io/archive/qt/${pkgver%.*}/$pkgver/submodules/qtbase-everywhere-src-$pkgver.tar.xz
 0001-qt6-qtbase-lfs64.patch
 0002-qt6-qtbase-dns-resolver.patch
@@ -75,6 +76,32 @@ build() {
 }
 
 package() {
+    local u="$SRCDIR/_inst/overlayer/zexlib/union"
+    cp -a "$u/." "$PAYLOAD_DIR/"
+    # runtime only: headers, cmake, mkspecs, module json, dev tools and link
+    # metadata move to -dev; libs, plugins and data stay here
+    rm -rf "$PAYLOAD_DIR/include" "$PAYLOAD_DIR/bin" \
+        "$PAYLOAD_DIR/lib/cmake" "$PAYLOAD_DIR/lib/pkgconfig" \
+        "$PAYLOAD_DIR/lib/qt6/mkspecs" "$PAYLOAD_DIR/lib/qt6/modules" \
+        "$PAYLOAD_DIR/lib/qt6/metatypes" "$PAYLOAD_DIR/lib/qt6/bin"
+    rm -f "$PAYLOAD_DIR"/lib/*.prl
+    :
+}
+
+dev() {
+    local u="$SRCDIR/_inst/overlayer/zexlib/union"
+    mkdir -p "$PAYLOAD_DIR/lib/qt6"
+    cp -a "$u/include" "$PAYLOAD_DIR/include"
+    [ -d "$u/bin" ] && cp -a "$u/bin" "$PAYLOAD_DIR/bin"
+    for d in cmake pkgconfig; do
+        [ -d "$u/lib/$d" ] && cp -a "$u/lib/$d" "$PAYLOAD_DIR/lib/$d"
+    done
+    for f in "$u"/lib/*.prl; do
+        [ -e "$f" ] && cp -a "$f" "$PAYLOAD_DIR/lib/"
+    done
+    for d in mkspecs modules metatypes bin; do
+        [ -d "$u/lib/qt6/$d" ] && cp -a "$u/lib/qt6/$d" "$PAYLOAD_DIR/lib/qt6/$d"
+    done
     cp -a "$SRCDIR/_inst/overlayer/zexlib/union/." "$PAYLOAD_DIR/"
     :
 }

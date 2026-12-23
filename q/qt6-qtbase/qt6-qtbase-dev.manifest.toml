@@ -1,0 +1,32 @@
+[package]
+name             = "qt6-qtbase-dev"
+version          = "6.12.1"
+description      = "Qt 6 base headers, cmake, mkspecs, pkgconfig and dev tools (qmake, moc, uic, rcc)"
+license          = "LGPL-3.0-only OR GPL-3.0-only"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://www.qt.io"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["qt6-qtbase"]
+provides         = ["qt6-qtbase-dev"]
+tags             = ["library", "dev"]
+
+[install]
+include = "/overlayer/zexlib/union/include"
+lib     = "/overlayer/zexlib/union/lib"
+share   = "/overlayer/zexlib/union/share"
+bin     = "/overlayer/zexlib/union/bin"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]
