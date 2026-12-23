@@ -1,7 +1,7 @@
 maintainer="Zainium Dynamics"
 pkgname=qt6-qtbase
 pkgver=6.12.1
-pkgrel=0
+pkgrel=1
 subpackages="qt6-qtbase-dev"
 source="https://download.qt.io/archive/qt/${pkgver%.*}/$pkgver/submodules/qtbase-everywhere-src-$pkgver.tar.xz
 0001-qt6-qtbase-lfs64.patch
