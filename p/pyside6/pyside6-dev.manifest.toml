@@ -1,0 +1,30 @@
+[package]
+name             = "pyside6-dev"
+version          = "6.12.1"
+description      = "PySide6 headers, cmake and pkgconfig for building against the Qt 6 Python bindings"
+license          = "LGPL-3.0-only OR GPL-3.0-only"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://doc.qt.io/qtforpython/"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["pyside6", "shiboken6-dev", "qt6-qtbase-dev"]
+provides         = ["pyside6-dev"]
+tags             = ["library", "dev"]
+
+[install]
+include = "/overlayer/zexlib/union/include"
+lib     = "/overlayer/zexlib/union/lib"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]

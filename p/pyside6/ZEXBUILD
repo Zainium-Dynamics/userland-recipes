@@ -1,0 +1,74 @@
+maintainer="Zainium Dynamics"
+pkgname=pyside6
+pkgver=6.12.1
+pkgrel=0
+subpackages="pyside6-dev"
+source="https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-$pkgver-src/pyside-setup-everywhere-src-$pkgver.tar.xz
+0001-zainium-paths.patch"
+sha256sums="0aa1cc6fccad1a3d326c01a793597d2c7cc9c81a9da2c2dd37e5d0bab04f2300  pyside-setup-everywhere-src-$pkgver.tar.xz"
+makedepends="samurai"
+needs_toolchain="cmake curl libarchive acl bzip2 expat lz4 nghttp2 xz
+    gcc-musl binutils pkgconf python python-dev
+    libffi readline ncurses util-linux sqlite gettext
+    clang llvm llvm-dev libxml2 libxml2-dev
+    qt6-qtbase qt6-qtbase-dev shiboken6 shiboken6-dev
+    qt6-qtdeclarative qt6-qtdeclarative-dev qt6-qtshadertools qt6-qtshadertools-dev
+    glib glib-dev pcre2 pcre2-dev zlib zlib-dev zstd zstd-dev
+    openssl openssl-dev freetype freetype-dev harfbuzz harfbuzz-dev
+    libpng libpng-dev fontconfig fontconfig-dev dbus dbus-dev
+    mesa mesa-dev libglvnd libglvnd-dev
+    libxkbcommon libxkbcommon-dev libinput libinput-dev eudev eudev-dev
+    libX11 libX11-dev libxcb libxcb-dev libXau libXau-dev libXdmcp libXdmcp-dev
+    xcb-proto xorgproto libpthread-stubs linux-headers gettext-dev
+    libjpeg-turbo libjpeg-turbo-dev
+    xcb-util xcb-util-dev xcb-util-cursor xcb-util-cursor-dev
+    xcb-util-image xcb-util-image-dev xcb-util-keysyms xcb-util-keysyms-dev
+    xcb-util-renderutil xcb-util-renderutil-dev xcb-util-wm xcb-util-wm-dev"
+
+build() {
+    cd "$SRCDIR/pyside-setup-everywhere-src-$pkgver"
+    # replant: rewrite hard-coded /usr paths to the Zainium layout
+    patch -p1 < ../0001-zainium-paths.patch
+
+    # bindings are generated with libclang; point it at the sealed base
+    export CLANG_INSTALL_DIR=/overlayer/syshub
+    # no /usr here, so tell clang where the base system headers live (e.g. GL/gl.h
+    # from libglvnd); shiboken's libclang honours these
+    export CPLUS_INCLUDE_PATH="/overlayer/syshub/include${CPLUS_INCLUDE_PATH:+:$CPLUS_INCLUDE_PATH}"
+    export C_INCLUDE_PATH="/overlayer/syshub/include${C_INCLUDE_PATH:+:$C_INCLUDE_PATH}"
+    export LDFLAGS="${LDFLAGS:-} -Wl,-rpath-link,/overlayer/syshub/lib"
+
+    # finds Shiboken6 + Shiboken6Tools and Qt6 from the sealed base
+    /overlayer/syshub/bin/cmake -B build -S sources/pyside6 -G Ninja -Wno-dev \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/overlayer/zexlib/union \
+        -DCMAKE_PREFIX_PATH=/overlayer/syshub \
+        -DPython_EXECUTABLE=/overlayer/syshub/bin/python3 \
+        -DBUILD_TESTS=OFF
+    ninja -C build
+    DESTDIR="$SRCDIR/_inst" ninja -C build install
+
+    # layout policy forbids /usr in packaged content; scrub installed text
+    find "$SRCDIR/_inst" -type f -exec grep -Il '/usr' {} + \
+        | while IFS= read -r f; do sed -i 's#/usr#/overlayer/syshub#g' "$f"; done
+}
+
+package() {
+    local u="$SRCDIR/_inst/overlayer/zexlib/union"
+    cp -a "$u/." "$PAYLOAD_DIR/"
+    # runtime: the PySide6 python module and libpyside; headers, cmake and
+    # pkgconfig move to -dev
+    rm -rf "$PAYLOAD_DIR/include" "$PAYLOAD_DIR/lib/cmake" \
+        "$PAYLOAD_DIR/lib/pkgconfig"
+    :
+}
+
+dev() {
+    local u="$SRCDIR/_inst/overlayer/zexlib/union"
+    [ -d "$u/include" ] && cp -a "$u/include" "$PAYLOAD_DIR/include"
+    mkdir -p "$PAYLOAD_DIR/lib"
+    for d in cmake pkgconfig; do
+        [ -d "$u/lib/$d" ] && cp -a "$u/lib/$d" "$PAYLOAD_DIR/lib/$d"
+    done
+    :
+}
