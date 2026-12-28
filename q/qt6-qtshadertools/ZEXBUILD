@@ -1,0 +1,62 @@
+maintainer="Zainium Dynamics"
+pkgname=qt6-qtshadertools
+pkgver=6.12.1
+pkgrel=0
+subpackages="qt6-qtshadertools-dev"
+source="https://download.qt.io/archive/qt/${pkgver%.*}/$pkgver/submodules/qtshadertools-everywhere-src-$pkgver.tar.xz"
+sha256sums="f8c5b9c91eca0927198918c537d1b4d515f96dc9a3b178a88a1ff1d2f85c7877  qtshadertools-everywhere-src-$pkgver.tar.xz"
+makedepends="samurai perl"
+needs_toolchain="cmake curl libarchive acl bzip2 lz4 nghttp2 xz gcc-musl binutils pkgconf python
+    zlib zlib-dev
+    qt6-qtbase qt6-qtbase-dev"
+
+build() {
+    cd "$SRCDIR/qtshadertools-everywhere-src-$pkgver"
+
+    # tools link against libQt6Core.so; find its transitive .so deps in the sealed base
+    export LDFLAGS="${LDFLAGS:-} -Wl,-rpath-link,/overlayer/syshub/lib"
+
+    # layout (include/qt6, lib/qt6, ...) is inherited from the installed qtbase
+    /overlayer/syshub/bin/cmake -B build -G Ninja -Wno-dev \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/overlayer/zexlib/union \
+        -DCMAKE_PREFIX_PATH=/overlayer/syshub \
+        -DELF_INTERPRETER=/overlayer/syshub/x86_64-zainium-linux-musl/lib/ld-musl-x86_64.so.1 \
+        -DQT_BUILD_EXAMPLES=OFF -DQT_BUILD_TESTS=OFF -DQT_BUILD_BENCHMARKS=OFF
+    ninja -C build
+    DESTDIR="$SRCDIR/_inst" ninja -C build install
+
+    # layout policy forbids /usr in packaged content; scrub installed text
+    find "$SRCDIR/_inst" -type f -exec grep -Il '/usr' {} + \
+        | while IFS= read -r f; do sed -i 's#/usr#/overlayer/syshub#g' "$f"; done
+}
+
+package() {
+    local u="$SRCDIR/_inst/overlayer/zexlib/union"
+    cp -a "$u/." "$PAYLOAD_DIR/"
+    # runtime only: headers, cmake, mkspecs, module json, dev tools and link
+    # metadata move to -dev; libs, plugins and data stay here
+    rm -rf "$PAYLOAD_DIR/include" "$PAYLOAD_DIR/bin" \
+        "$PAYLOAD_DIR/lib/cmake" "$PAYLOAD_DIR/lib/pkgconfig" \
+        "$PAYLOAD_DIR/lib/qt6/mkspecs" "$PAYLOAD_DIR/lib/qt6/modules" \
+        "$PAYLOAD_DIR/lib/qt6/metatypes" "$PAYLOAD_DIR/lib/qt6/bin"
+    rm -f "$PAYLOAD_DIR"/lib/*.prl
+    :
+}
+
+dev() {
+    local u="$SRCDIR/_inst/overlayer/zexlib/union"
+    mkdir -p "$PAYLOAD_DIR/lib/qt6"
+    [ -d "$u/include" ] && cp -a "$u/include" "$PAYLOAD_DIR/include"
+    [ -d "$u/bin" ] && cp -a "$u/bin" "$PAYLOAD_DIR/bin"
+    for d in cmake pkgconfig; do
+        [ -d "$u/lib/$d" ] && cp -a "$u/lib/$d" "$PAYLOAD_DIR/lib/$d"
+    done
+    for f in "$u"/lib/*.prl; do
+        [ -e "$f" ] && cp -a "$f" "$PAYLOAD_DIR/lib/"
+    done
+    for d in mkspecs modules metatypes bin; do
+        [ -d "$u/lib/qt6/$d" ] && cp -a "$u/lib/qt6/$d" "$PAYLOAD_DIR/lib/qt6/$d"
+    done
+    :
+}

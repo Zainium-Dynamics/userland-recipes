@@ -1,0 +1,32 @@
+[package]
+name             = "qt6-qtshadertools"
+version          = "6.12.1"
+description      = "Qt 6 shader tools -- the qsb tool and Qt6ShaderTools libraries for Qt Quick"
+license          = "LGPL-3.0-only OR GPL-3.0-only"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://www.qt.io"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["qt6-qtbase"]
+provides         = ["qt6-qtshadertools", "qtshadertools"]
+tags             = ["library", "gui"]
+
+[install]
+include = "/overlayer/zexlib/union/include"
+share   = "/overlayer/zexlib/union/share"
+lib     = "/overlayer/zexlib/union/lib"
+bin     = "/overlayer/zexlib/union/bin"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks  = []
+
+[hooks]
