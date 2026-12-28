@@ -1,0 +1,32 @@
+[package]
+name             = "shiboken6"
+version          = "6.12.1"
+description      = "Shiboken6 runtime: libshiboken and the shiboken6 Python module for PySide6"
+license          = "LGPL-3.0-only OR GPL-3.0-only"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://doc.qt.io/qtforpython/shiboken6/"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["musl", "qt6-qtbase", "python"]
+provides         = ["shiboken6"]
+tags             = ["library", "python"]
+
+[install]
+include = "/overlayer/zexlib/union/include"
+share   = "/overlayer/zexlib/union/share"
+lib     = "/overlayer/zexlib/union/lib"
+bin     = "/overlayer/zexlib/union/bin"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]
