@@ -7,7 +7,16 @@ source="https://download.qt.io/archive/qt/${pkgver%.*}/$pkgver/submodules/qtshad
 sha256sums="f8c5b9c91eca0927198918c537d1b4d515f96dc9a3b178a88a1ff1d2f85c7877  qtshadertools-everywhere-src-$pkgver.tar.xz"
 makedepends="samurai perl"
 needs_toolchain="cmake curl libarchive acl bzip2 expat lz4 nghttp2 xz gcc-musl binutils pkgconf python
-    zlib zlib-dev zstd zstd-dev openssl openssl-dev
+    glib glib-dev gettext gettext-dev dbus dbus-dev
+    fontconfig fontconfig-dev freetype freetype-dev harfbuzz harfbuzz-dev
+    libpng libpng-dev libjpeg-turbo libjpeg-turbo-dev
+    pcre2 pcre2-dev zlib zlib-dev zstd zstd-dev openssl openssl-dev
+    libxkbcommon libxkbcommon-dev libinput libinput-dev eudev eudev-dev
+    mesa mesa-dev libglvnd libglvnd-dev
+    libxcb libxcb-dev libX11 libX11-dev
+    xcb-util xcb-util-dev xcb-util-image xcb-util-image-dev
+    xcb-util-keysyms xcb-util-keysyms-dev xcb-util-renderutil xcb-util-renderutil-dev
+    xcb-util-wm xcb-util-wm-dev xcb-util-cursor xcb-util-cursor-dev libXau libXau-dev libXdmcp libXdmcp-dev xorgproto xcb-proto libpthread-stubs linux-headers
     qt6-qtbase qt6-qtbase-dev"
 
 build() {
