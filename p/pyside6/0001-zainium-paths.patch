@@ -1,0 +1,314 @@
+--- a/build_scripts/main.py
++++ b/build_scripts/main.py
+@@ -344,7 +344,7 @@
+         # with CMake's find_package calls which will use
+         # CMAKE_PREFIX_PATH.
+         # Don't add the Python scripts dir to PATH env when
+-        # cross-compiling, it could be in the device sysroot (/usr)
++        # cross-compiling, it could be in the device sysroot (/overlayer/syshub)
+         # which can cause CMake device QtFooToolsConfig packages to be
+         # picked up instead of host QtFooToolsConfig packages.
+         additional_paths = []
+--- a/build_scripts/options.py
++++ b/build_scripts/options.py
+@@ -262,7 +262,7 @@
+         ('shiboken-extra-include-paths=', None,
+          'Extra include paths for shiboken. Comma separated.'),
+         # flatpak option is used to build PySide6 for Flatpak. Flatpak is a special case where
+-        # some of the headers for the Qt modules are located as system headers in /usr/include in
++        # some of the headers for the Qt modules are located as system headers in /overlayer/syshub/include in
+         # the KDE flatpak SDK. Therefore --shiboken-force-process-system headers will be by
+         # default enabled when --flatpak is enabled.
+         # Apart from that, headers for certain Qt modules like QtWebEngine, QtPdf etc. are located
+--- a/build_scripts/utils.py
++++ b/build_scripts/utils.py
+@@ -659,7 +659,7 @@
+     Returns ld.so output of shared library dependencies for given
+     `executable_path`.
+ 
+-    This is a partial port of /usr/bin/ldd from bash to Python for
++    This is a partial port of /overlayer/syshub/bin/ldd from bash to Python for
+     systems that do not have ldd.
+     The dependency list is retrieved by setting the
+     LD_TRACE_LOADED_OBJECTS=1 environment variable, and executing the
+@@ -684,7 +684,7 @@
+     chosen_rtld = None
+     # List of ld's considered by ldd on Ubuntu (here's hoping it's the
+     # same on all distros).
+-    rtld_list = ["/lib/ld-linux.so.2", "/lib64/ld-linux-x86-64.so.2", "/libx32/ld-linux-x32.so.2"]
++    rtld_list = ["/overlayer/syshub/lib/ld-linux.so.2", "/overlayer/syshub/lib/ld-linux-x86-64.so.2", "/libx32/ld-linux-x32.so.2"]
+ 
+     # Choose appropriate runtime dynamic linker.
+     for rtld in rtld_list:
+--- a/coin/axivion/start_analysis.sh
++++ b/coin/axivion/start_analysis.sh
+@@ -1,4 +1,4 @@
+-#!/bin/bash
++#!/overlayer/syshub/bin/bash
+ # Copyright (C) 2024 The Qt Company Ltd
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ 
+@@ -6,7 +6,7 @@
+ export PATH=/home/qt/bauhaus-suite/bin:$PATH
+ export BAUHAUS_CONFIG=$(cd $(dirname $(readlink -f $0)) && pwd)
+ export AXIVION_VERSION_NAME=$(git rev-parse HEAD)
+-export EXCLUDE_FILES="build/*:/usr/include/*"
++export EXCLUDE_FILES="build/*:/overlayer/syshub/include/*"
+ export MODULE=$TESTED_MODULE_COIN
+ export PACKAGE="Pyside"
+ export IRNAME=build/$TESTED_MODULE_COIN.ir
+--- a/coin/fetch_libclang_arm64.sh
++++ b/coin/fetch_libclang_arm64.sh
+@@ -1,4 +1,4 @@
+-#!/bin/bash
++#!/overlayer/syshub/bin/bash
+ # Copyright (C) 2024 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ # Download the file
+--- a/doc/changelogs/changes-6.2.2
++++ b/doc/changelogs/changes-6.2.2
+@@ -24,7 +24,7 @@
+  - [PYSIDE-1675] Error message are more correct now when indexed generic
+    types are involved like Union, Sequence and Iterable.
+  - [PYSIDE-535] PyPySide: fix tests and improvements.
+- - [PYSIDE-802] coin: Don't prepend /bin: to PATH on Linux hosts
++ - [PYSIDE-802] coin: Don't prepend /overlayer/syshub/bin: to PATH on Linux hosts
+  - [PYSIDE-803] Allow threads in QtGui.QTextDocument.print_
+  - [PYSIDE-841] Add new QML examples: 'properties', 'coercion', 'methods', 'default'
+  - [PYSIDE-841] Add new widgets examples: 'blurpicker', and 'dragable icons'
+--- a/sources/pyside-tools/deploy_lib/android/android_helper.py
++++ b/sources/pyside-tools/deploy_lib/android/android_helper.py
+@@ -122,7 +122,7 @@
+     if jdk_path:
+         logging.info(f"[DEPLOY] Checking the Jdk from JAVA_HOME: {jdk_path}")
+     else:
+-        jdk_path = subprocess.run(["/usr/libexec/java_home"], capture_output=True,
++        jdk_path = subprocess.run(["/overlayer/syshub/libexec/java_home"], capture_output=True,
+                                   text=True).stdout.strip()
+ 
+     major_version = None
+@@ -144,7 +144,7 @@
+         f"[DEPLOY] python-for-android requires Jdk {P4A_REQUIRED_JDK_VERSION}, but "
+         f"{found} was found at '{jdk_path or 'no path'}'. Install Jdk "
+         f"{P4A_REQUIRED_JDK_VERSION} and point JAVA_HOME at it, for example:\n"
+-        f"    export JAVA_HOME=$(/usr/libexec/java_home -v {P4A_REQUIRED_JDK_VERSION})\n"
++        f"    export JAVA_HOME=$(/overlayer/syshub/libexec/java_home -v {P4A_REQUIRED_JDK_VERSION})\n"
+         "Without it the build stops without printing a reason, because "
+         "python-for-android waits for an answer to a prompt that buildozer hides."
+     )
+--- a/sources/pyside-tools/deploy_lib/android/android_utilities.py
++++ b/sources/pyside-tools/deploy_lib/android/android_utilities.py
+@@ -128,11 +128,11 @@
+     if java_home and Path(java_home).exists():
+         return java_home
+ 
+-    # macOS ships /usr/libexec/java_home
++    # macOS ships /overlayer/syshub/libexec/java_home
+     if sys.platform == "darwin":
+         try:
+             result = subprocess.run(
+-                ["/usr/libexec/java_home"], capture_output=True, text=True
++                ["/overlayer/syshub/libexec/java_home"], capture_output=True, text=True
+             )
+             if result.returncode == 0:
+                 candidate = result.stdout.strip()
+@@ -142,7 +142,7 @@
+             pass
+ 
+     # Common Homebrew JDK install paths
+-    for candidate in ["/opt/homebrew/opt/openjdk", "/usr/local/opt/openjdk"]:
++    for candidate in ["/opt/homebrew/opt/openjdk", "/overlayer/syshub/opt/openjdk"]:
+         if Path(candidate).exists():
+             return candidate
+ 
+--- a/sources/pyside-tools/deploy_lib/ios/pbxproj.py
++++ b/sources/pyside-tools/deploy_lib/ios/pbxproj.py
+@@ -534,7 +534,7 @@
+         w("\t\t\toutputPaths = (")
+         w("\t\t\t);")
+         w("\t\t\trunOnlyForDeploymentPostprocessing = 0;")
+-        w("\t\t\tshellPath = /bin/bash;")
++        w("\t\t\tshellPath = /overlayer/syshub/bin/bash;")
+         w(f'\t\t\tshellScript = "{escaped}";')
+         w("\t\t};")
+     w("/* End PBXShellScriptBuildPhase section */")
+--- a/sources/pyside-tools/pyside_tool.py
++++ b/sources/pyside-tools/pyside_tool.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python
++#!/overlayer/syshub/bin/env python
+ # Copyright (C) 2022 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ # Qt-Security score:critical reason:execute-external-code
+--- a/sources/pyside6/plugins/designer/designercustomwidgets.cpp
++++ b/sources/pyside6/plugins/designer/designercustomwidgets.cpp
+@@ -218,7 +218,7 @@
+         break;
+     case QOperatingSystemVersion::MacOS: {
+         const auto version = pythonVersion();
+-        pythonPath.append(virtualEnvPath + "/lib/python"_ba +
++        pythonPath.append(virtualEnvPath + "/overlayer/syshub/lib/python"_ba +
+                           QByteArray::number(version.first) + '.'
+                           + QByteArray::number(version.second)
+                           + "/site-packages"_ba);
+--- a/sources/shiboken6_generator/ApiExtractor/clangparser/clangbuilder.cpp
++++ b/sources/shiboken6_generator/ApiExtractor/clangparser/clangbuilder.cpp
+@@ -214,7 +214,7 @@
+     VariableModelItem m_currentField;
+     TemplateTypeAliasModelItem m_currentTemplateTypeAlias;
+     QStringList m_forceProcessSystemIncludes; // files, like "memory"
+-    QStringList m_forceProcessSystemIncludePaths; // paths, like "/usr/include/Qt/"
++    QStringList m_forceProcessSystemIncludePaths; // paths, like "/overlayer/syshub/include/Qt/"
+     QString m_usingTypeRef; // Base classes in "using Base::member;"
+     bool m_withinUsingDeclaration = false;
+ 
+@@ -915,7 +915,7 @@
+     switch (clang::optionsTriplet().platform()) {
+     case Platform::Linux:
+     case Platform::Unix:
+-        if (fileName == u"/usr/include/stdlib.h"
++        if (fileName == u"/overlayer/syshub/include/stdlib.h"
+             || baseName == u"types.h"
+             || baseName == u"stdint-intn.h" // int32_t
+             || baseName == u"stdint-uintn.h") { // uint32_t
+@@ -928,8 +928,8 @@
+         // int32_t, which are used in the macOS implementation of OpenGL framework.
+         // They are installed under /Applications/Xcode.app/Contents/Developer/Platforms...
+         if (baseName == u"gltypes.h"
+-            || fileName.contains(u"/usr/include/_types")
++            || fileName.contains(u"/overlayer/syshub/include/_types")
+-            || fileName.contains(u"/usr/include/sys/_types")) {
++            || fileName.contains(u"/overlayer/syshub/include/sys/_types")) {
+             return SpecialSystemHeader::Types;
+         }
+         break;
+--- a/sources/shiboken6_generator/ApiExtractor/clangparser/compilersupport.cpp
++++ b/sources/shiboken6_generator/ApiExtractor/clangparser/compilersupport.cpp
+@@ -183,7 +183,7 @@
+ // g++ -E -x c++ - -v </dev/null
+ // Output looks like:
+ // #include <...> search starts here:
+-// /usr/local/include
++// /overlayer/syshub/include
+ // /System/Library/Frameworks (framework directory)
+ // End of search list.
+ static HeaderPaths gppInternalIncludePaths(const QString &compiler,
+@@ -285,7 +285,7 @@
+ {
+     for (const char *envVar : {"LLVM_INSTALL_DIR", "CLANG_INSTALL_DIR"}) {
+         if (qEnvironmentVariableIsSet(envVar)) {
+-            const QString path = QFile::decodeName(qgetenv(envVar)) + u"/lib"_s;
++            const QString path = QFile::decodeName(qgetenv(envVar)) + u"/overlayer/syshub/lib"_s;
+             if (QFileInfo::exists(path))
+                 return path;
+             qCWarning(lcShiboken, "%s: %s as pointed to by %s does not exist.",
+@@ -297,7 +297,7 @@
+ 
+ // Ask Clang itself where its built-in includes are. Needed for installations
+ // where they are not below llvm-config --libdir: Fedora ships them in
+-// /usr/lib/clang/<version> whereas --libdir may report /usr/lib64/llvm22/lib64.
++// /overlayer/syshub/lib/clang/<version> whereas --libdir may report /overlayer/syshub/lib/llvm22/lib64.
+ static QString queryClangResourceIncludesDir()
+ {
+     const QString binDir = queryLlvmConfigDir(u"--bindir"_s);
+@@ -309,7 +309,7 @@
+     QByteArray stdOut;
+     if (clang.isEmpty() || !runProcess(clang, {u"-print-resource-dir"_s}, &stdOut))
+         return {};
+-    // Clang reports the directory relative to its location ("/usr/bin/../lib/clang/22").
++    // Clang reports the directory relative to its location ("/overlayer/syshub/bin/../lib/clang/22").
+     const QFileInfo includeDir(QFile::decodeName(stdOut.trimmed()) + "/include"_L1);
+     return QFileInfo::exists(includeDir.filePath() + "/stddef.h"_L1)
+         ? includeDir.canonicalFilePath() : QString{};
+@@ -320,9 +320,9 @@
+     // Find the include directory of the highest version.
+     const QString clangPathLibDir = findClangLibDir();
+     if (!clangPathLibDir.isEmpty()) {
+-        // PYSIDE-2769: llvm-config --libdir may report /usr/lib64 whereas the includes
++        // PYSIDE-2769: llvm-config --libdir may report /overlayer/syshub/lib whereas the includes
+-        // are under /usr/lib/clang/../include (manylinux_2_28_x86_64, and Fedora, which
++        // are under /overlayer/syshub/lib/clang/../include (manylinux_2_28_x86_64, and Fedora, which
+-        // moved the resource directory to /usr/lib/clang as of LLVM 17). Check both.
++        // moved the resource directory to /overlayer/syshub/lib/clang as of LLVM 17). Check both.
+         QStringList clangDirNames{clangPathLibDir + "/clang"_L1};
+         if (clangPathLibDir.endsWith("64"_L1))
+             clangDirNames.append(clangPathLibDir.chopped(2) + "/clang"_L1);
+@@ -373,7 +373,7 @@
+     if (!compilerPath().isEmpty())
+         return compilerPath();
+     // Exclude macOS since cmakeCompiler returns the full path instead of the
+-    // /usr/bin/clang shim, which results in the default SDK sysroot path
++    // /overlayer/syshub/bin/clang shim, which results in the default SDK sysroot path
+     // missing (PYSIDE-1032)
+     if (_optionsTriplet.platform() == Platform::macOS)
+         return defaultCompiler;
+--- a/sources/shiboken6_generator/shiboken_tool.py
++++ b/sources/shiboken6_generator/shiboken_tool.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python
++#!/overlayer/syshub/bin/env python
+ # Copyright (C) 2022 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ # Qt-Security score:significant reason:build-tool
+--- a/tools/checklibs.py
++++ b/tools/checklibs.py
+@@ -2,7 +2,7 @@
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ from __future__ import annotations
+ 
+-#!/usr/bin/env python
++#!/overlayer/syshub/bin/env python
+ #
+ # checklibs.py
+ #
+@@ -311,7 +311,7 @@
+         return self.recorded_path and self.recorded_path.startswith('@')
+ 
+     def is_system_location(self):
+-        system_prefixes = ['/System/Library', '/usr/lib']
++        system_prefixes = ['/System/Library', '/overlayer/syshub/lib']
+         for prefix in system_prefixes:
+             if self.resolved_path and self.resolved_path.startswith(prefix):
+                 return True
+--- a/tools/cross_compile_android/android_utilities.py
++++ b/tools/cross_compile_android/android_utilities.py
+@@ -128,11 +128,11 @@
+     if java_home and Path(java_home).exists():
+         return java_home
+ 
+-    # macOS ships /usr/libexec/java_home
++    # macOS ships /overlayer/syshub/libexec/java_home
+     if sys.platform == "darwin":
+         try:
+             result = subprocess.run(
+-                ["/usr/libexec/java_home"], capture_output=True, text=True
++                ["/overlayer/syshub/libexec/java_home"], capture_output=True, text=True
+             )
+             if result.returncode == 0:
+                 candidate = result.stdout.strip()
+@@ -142,7 +142,7 @@
+             pass
+ 
+     # Common Homebrew JDK install paths
+-    for candidate in ["/opt/homebrew/opt/openjdk", "/usr/local/opt/openjdk"]:
++    for candidate in ["/opt/homebrew/opt/openjdk", "/overlayer/syshub/opt/openjdk"]:
+         if Path(candidate).exists():
+             return candidate
+ 
+--- a/tools/install-p311.sh
++++ b/tools/install-p311.sh
+@@ -1,4 +1,4 @@
+-#!/bin/bash
++#!/overlayer/syshub/bin/bash
+ # Copyright (C) 2024 The Qt Company Ltd.
+ # SPDX-License-Identifier: LicenseRef-Qt-Commercial OR LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only
+ 
+@@ -17,7 +17,7 @@
+     fi
+ 
+     cd Python-3.11.9/
+-    ./configure --prefix=/Users/qt/python311 --with-openssl=/usr/local/opt/openssl --enable-optimizations
++    ./configure --prefix=/Users/qt/python311 --with-openssl=/overlayer/syshub/opt/openssl --enable-optimizations
+     if [ $? -ne 0 ]; then
+         echo "Failed to configure Python."
+         exit 1
