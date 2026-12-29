@@ -44,7 +44,8 @@ build() {
         -DCMAKE_INSTALL_PREFIX=/overlayer/zexlib/union \
         -DCMAKE_PREFIX_PATH=/overlayer/syshub \
         -DPython_EXECUTABLE=/overlayer/syshub/bin/python3 \
-        -DBUILD_TESTS=OFF
+        -DBUILD_TESTS=OFF \
+        -DDISABLE_PYI=yes
     ninja -C build
     DESTDIR="$SRCDIR/_inst" ninja -C build install
 
