@@ -1,0 +1,30 @@
+[package]
+name             = "meson"
+version          = "1.13.1"
+description      = "Meson build system"
+license          = "Apache-2.0"
+maintainer       = "Zainium Dynamics"
+homepage         = "https://mesonbuild.com/"
+build_type       = "dynamic"
+libc_target      = "musl"
+
+blake3           = ""
+ed25519_sig      = ""
+ed25519_pubkey   = ""
+
+requires_syshub  = ""
+depends          = ["python"]
+provides         = ["meson"]
+tags             = ["devel", "build"]
+
+[install]
+bin     = "/overlayer/zexlib/union/bin"
+lib     = "/overlayer/zexlib/union/lib"
+_syshub = false
+
+[remove]
+files    = []
+dirs     = []
+symlinks = []
+
+[hooks]
