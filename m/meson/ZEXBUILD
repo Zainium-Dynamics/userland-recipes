@@ -1,0 +1,28 @@
+maintainer="Zainium Dynamics"
+pkgname=meson
+pkgver=1.13.1
+pkgrel=0
+source="https://github.com/mesonbuild/meson/archive/refs/tags/$pkgver.tar.gz
+0001-zainium-paths.patch"
+sha256sums="2802b90493d30db0b390894c691694ef630e7aa7e7d2a0783cf361f080fc74bd  $pkgver.tar.gz"
+needs_toolchain="python"
+
+# 0001-zainium-paths.patch (replant): /usr -> syshub across mesonbuild, to pass
+# the layout policy. pure-Python, nothing to compile
+build() {
+    patch -p1 < "$SRCDIR/0001-zainium-paths.patch"
+}
+
+package() {
+    local dest="$PAYLOAD_DIR/overlayer/syshub"
+    mkdir -p "$dest/lib/python3.14/site-packages" "$dest/bin"
+    cp -a mesonbuild "$dest/lib/python3.14/site-packages/"
+    find "$dest/lib/python3.14/site-packages/mesonbuild" -name '__pycache__' -type d -exec rm -rf {} +
+    cat > "$dest/bin/meson" <<'EOF'
+#!/overlayer/syshub/bin/python3
+import sys
+from mesonbuild import mesonmain
+sys.exit(mesonmain.main())
+EOF
+    chmod 755 "$dest/bin/meson"
+}

@@ -1,0 +1,563 @@
+--- a/mesonbuild/coredata.py
++++ b/mesonbuild/coredata.py
+@@ -300,7 +300,7 @@
+             if sys.platform != 'win32':
+                 paths = [
+                     os.environ.get('XDG_DATA_HOME', os.path.expanduser('~/.local/share')),
+-                ] + os.environ.get('XDG_DATA_DIRS', '/usr/local/share:/usr/share').split(':')
++                ] + os.environ.get('XDG_DATA_DIRS', '/overlayer/syshub/share:/overlayer/syshub/share').split(':')
+                 for path in paths:
+                     path_to_try = os.path.join(path, 'meson', ftype, f)
+                     if os.path.isfile(path_to_try):
+--- a/mesonbuild/envconfig.py
++++ b/mesonbuild/envconfig.py
+@@ -767,11 +767,11 @@
+         # cases where the version is 5.10 or below.
+         if mesonlib.version_compare(platform.uname().release, '<=5.10'):
+             return 'solaris'
+-        # This needs to be /usr/bin/uname because gnu-uname could be installed and
++        # This needs to be /overlayer/syshub/bin/uname because gnu-uname could be installed and
+         # won't provide the necessary information
+-        p, out, _ = Popen_safe(['/usr/bin/uname', '-o'])
++        p, out, _ = Popen_safe(['/overlayer/syshub/bin/uname', '-o'])
+         if p.returncode != 0:
+-            raise mesonlib.MesonException('Failed to run "/usr/bin/uname -o"')
++            raise mesonlib.MesonException('Failed to run "/overlayer/syshub/bin/uname -o"')
+         out = out.lower().strip()
+         if out not in {'illumos', 'solaris'}:
+             mlog.warning(f'Got an unexpected value for kernel on a SunOS derived platform, expected either "illumos" or "solaris", but got "{out}".'
+@@ -824,7 +824,7 @@
+     this arm64 Mac.
+     """
+     try:
+-        p, _, _ = Popen_safe(['/usr/bin/pgrep', '-q', 'oahd'])
++        p, _, _ = Popen_safe(['/overlayer/syshub/bin/pgrep', '-q', 'oahd'])
+     except OSError:
+         return False
+     return p.returncode == 0
+--- a/mesonbuild/mdevenv.py
++++ b/mesonbuild/mdevenv.py
+@@ -71,15 +71,15 @@
+     env = {} if dump_fmt else os.environ.copy()
+     if not is_windows():
+         # From XDG spec:
+-        # > If $XDG_DATA_DIRS is either not set or empty, a value equal to /usr/local/share/:/usr/share/ should be used.
++        # > If $XDG_DATA_DIRS is either not set or empty, a value equal to /overlayer/syshub/share/:/overlayer/syshub/share/ should be used.
+         # We need that default value, otherwise adding directories with devenv.prepend()
+         # would override system directories instead of adding to them. Note that
+         # devenv.set() still overrides this default. Distros set their default
+         # XDG_DATA_DIRS, but CI containers often do not.
+         if not env.get('XDG_DATA_DIRS'):
+-            env['XDG_DATA_DIRS'] = '/usr/local/share:/usr/share'
++            env['XDG_DATA_DIRS'] = '/overlayer/syshub/share:/overlayer/syshub/share'
+         if not env.get('XDG_CONFIG_DIRS'):
+-            env['XDG_CONFIG_DIRS'] = '/etc/xdg'
++            env['XDG_CONFIG_DIRS'] = '/overlayer/syshub/etc/xdg'
+ 
+     default_fmt = '${0}' if dump_fmt in {'sh', 'export'} else None
+     varnames = set()
+@@ -231,7 +231,7 @@
+                 args = [os.environ.get("COMSPEC", r"C:\WINDOWS\system32\cmd.exe")]
+                 args += ['/k', f'prompt {prompt_prefix} $P$G']
+         else:
+-            args = [os.environ.get("SHELL", os.path.realpath("/bin/sh"))]
++            args = [os.environ.get("SHELL", os.path.realpath("/overlayer/syshub/bin/sh"))]
+         if "bash" in args[0]:
+             # Let the GC remove the tmp file
+             tmprc = tempfile.NamedTemporaryFile(mode='w', encoding='utf-8')
+--- a/mesonbuild/options.py
++++ b/mesonbuild/options.py
+@@ -734,9 +734,9 @@
+ # Special prefix-dependent defaults for installation directories that reside in
+ # a path outside of the prefix in FHS and common usage.
+ BUILTIN_DIR_NOPREFIX_OPTIONS: T.Dict[OptionKey, T.Dict[str, str]] = {
+-    OptionKey('sysconfdir'):     {'/usr': '/etc'},
+-    OptionKey('localstatedir'):  {'/usr': '/var',     '/usr/local': '/var/local'},
+-    OptionKey('sharedstatedir'): {'/usr': '/var/lib', '/usr/local': '/var/local/lib'},
++    OptionKey('sysconfdir'):     {'/overlayer/syshub': '/overlayer/syshub/etc'},
++    OptionKey('localstatedir'):  {'/overlayer/syshub': '/overlayer/syshub/var',     '/overlayer/syshub': '/overlayer/syshub/var/local'},
++    OptionKey('sharedstatedir'): {'/overlayer/syshub': '/overlayer/syshub/var/lib', '/overlayer/syshub': '/overlayer/syshub/var/local/lib'},
+     OptionKey('python.platlibdir'): {},
+     OptionKey('python.purelibdir'): {},
+ }
+--- a/mesonbuild/programs.py
++++ b/mesonbuild/programs.py
+@@ -249,17 +249,17 @@
+                     if len(commands) > 0 and commands[0] == 'python3':
+                         commands = mesonlib.python_command + commands[1:]
+                 elif mesonlib.is_haiku():
+-                    # Haiku does not have /usr, but a lot of scripts assume that
+-                    # /usr/bin/env always exists. Detect that case and run the
++                    # Haiku does not have /overlayer/syshub, but a lot of scripts assume that
++                    # /overlayer/syshub/bin/env always exists. Detect that case and run the
+                     # script with the interpreter after it.
+-                    if commands[0] == '/usr/bin/env':
++                    if commands[0] == '/overlayer/syshub/bin/env':
+                         commands = commands[1:]
+                     # We know what python3 is, we're running on it
+                     if len(commands) > 0 and commands[0] == 'python3':
+                         commands = mesonlib.python_command + commands[1:]
+                 else:
+                     # Replace python3 with the actual python3 that we are using
+-                    if commands[0] == '/usr/bin/env' and commands[1] == 'python3':
++                    if commands[0] == '/overlayer/syshub/bin/env' and commands[1] == 'python3':
+                         commands = mesonlib.python_command + commands[2:]
+                     elif commands[0].split('/')[-1] == 'python3':
+                         commands = mesonlib.python_command + commands[1:]
+--- a/mesonbuild/wrap/wrap.py
++++ b/mesonbuild/wrap/wrap.py
+@@ -625,7 +625,7 @@
+                 raise WrapException('Path already exists but is not a directory')
+         else:
+             # Check first if we have the extracted directory in our cache. This can
+-            # happen for example when MESON_PACKAGE_CACHE_DIR=/usr/share/cargo/registry
++            # happen for example when MESON_PACKAGE_CACHE_DIR=/overlayer/syshub/share/cargo/registry
+             # on distros that ships Rust source code.
+             # TODO: We don't currently clone git repositories into the cache
+             # directory, but we should to avoid cloning multiple times the same
+--- a/mesonbuild/utils/universal.py
++++ b/mesonbuild/utils/universal.py
+@@ -770,7 +770,7 @@
+ 
+ 
+ def is_debianlike() -> bool:
+-    return os.path.isfile('/etc/debian_version')
++    return os.path.isfile('/overlayer/syshub/etc/debian_version')
+ 
+ 
+ def is_dragonflybsd() -> bool:
+@@ -1260,7 +1260,7 @@
+             pass
+     if is_freebsd() or is_irix():
+         return 'lib'
+-    if os.path.isdir('/usr/lib64') and not os.path.islink('/usr/lib64'):
++    if os.path.isdir('/overlayer/syshub/lib') and not os.path.islink('/overlayer/syshub/lib'):
+         return 'lib64'
+     return 'lib'
+ 
+@@ -1277,7 +1277,7 @@
+         return 'c:/'
+     if is_haiku():
+         return '/boot/system/non-packaged'
+-    return '/usr/local'
++    return '/overlayer/syshub'
+ 
+ 
+ def default_datadir() -> str:
+@@ -2576,7 +2576,7 @@
+ 
+     To shorten it as much as possible we use path relative to `workdir`
+     where possible and convert absolute paths to Windows shortpath (e.g.
+-    "/usr/x86_64-w64-mingw32/lib" to "Z:\\usr\\X86_~FWL\\lib").
++    "/overlayer/syshub/x86_64-w64-mingw32/lib" to "Z:\\usr\\X86_~FWL\\lib").
+ 
+     This limitation reportedly has been fixed with wine >= 6.4
+     '''
+--- a/mesonbuild/scripts/cmake_run_ctgt.py
++++ b/mesonbuild/scripts/cmake_run_ctgt.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#!/overlayer/syshub/bin/env python3
+ from __future__ import annotations
+ 
+ import argparse
+--- a/mesonbuild/scripts/coverage.py
++++ b/mesonbuild/scripts/coverage.py
+@@ -105,7 +105,7 @@
+                 else:
+                     llvm_cov_shim_path = os.path.join(log_dir, 'llvm-cov.sh')
+                     with open(llvm_cov_shim_path, 'w', encoding='utf-8') as llvm_cov_sh:
+-                        llvm_cov_sh.write(f'#!/usr/bin/env sh\nexec "{llvm_cov_exe}" gcov $@')
++                        llvm_cov_sh.write(f'#!/overlayer/syshub/bin/env sh\nexec "{llvm_cov_exe}" gcov $@')
+                     os.chmod(llvm_cov_shim_path, os.stat(llvm_cov_shim_path).st_mode | stat.S_IEXEC)
+                 gcov_tool_args = ['--gcov-tool', llvm_cov_shim_path]
+             else:
+--- a/mesonbuild/scripts/depfixer.py
++++ b/mesonbuild/scripts/depfixer.py
+@@ -679,7 +679,7 @@
+         # table might be set at the an offset of the rpath string.
+         # Example:
+         #
+-        # rpath        offset = 1314 string = /usr/lib/foo
++        # rpath        offset = 1314 string = /overlayer/syshub/lib/foo
+         # dym function offset = 1322 string = foo
+         #
+         # In the following case, the dym function string offset is
+--- a/mesonbuild/scripts/python_info.py
++++ b/mesonbuild/scripts/python_info.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python
++#!/overlayer/syshub/bin/env python
+ 
+ # ignore all lints for this file, since it is run by python2 as well
+ 
+@@ -33,7 +33,7 @@
+ 
+ # On Debian derivatives, the Python interpreter shipped by the distribution uses
+ # a custom install scheme, deb_system, for the system install, and changes the
+-# default scheme to a custom one pointing to /usr/local and replacing
++# default scheme to a custom one pointing to /overlayer/syshub and replacing
+ # site-packages with dist-packages.
+ # See https://github.com/mesonbuild/meson/issues/8739.
+ #
+--- a/mesonbuild/scripts/symbolextractor.py
++++ b/mesonbuild/scripts/symbolextractor.py
+@@ -120,7 +120,7 @@
+     # gnu_syms() works with GNU nm & readelf, not Solaris nm & elfdump
+     origpath = os.environ['PATH']
+     try:
+-        os.environ['PATH'] = '/usr/gnu/bin:' + origpath
++        os.environ['PATH'] = '/overlayer/syshub/gnu/bin:' + origpath
+         gnu_syms(libfilename, outfilename)
+     finally:
+         os.environ['PATH'] = origpath
+--- a/mesonbuild/modules/cmake.py
++++ b/mesonbuild/modules/cmake.py
+@@ -83,8 +83,8 @@
+ get_filename_component(PACKAGE_PREFIX_DIR "${CMAKE_CURRENT_LIST_DIR}/@PACKAGE_RELATIVE_PATH@" ABSOLUTE)
+ '''
+ PACKAGE_INIT_EXT = '''
+-# Use original install prefix when loaded through a "/usr move"
+-# cross-prefix symbolic link such as /lib -> /usr/lib.
++# Use original install prefix when loaded through a "/overlayer/syshub move"
++# cross-prefix symbolic link such as /overlayer/syshub/lib -> /overlayer/syshub/lib.
+ get_filename_component(_realCurr "${CMAKE_CURRENT_LIST_DIR}" REALPATH)
+ get_filename_component(_realOrig "@absInstallDir@" REALPATH)
+ if(_realCurr STREQUAL _realOrig)
+@@ -417,7 +417,7 @@
+         # path used in cmake scripts are POSIX even on Windows
+         PACKAGE_RELATIVE_PATH = mesonlib.as_posix(prefix, relative_to=abs_install_dir)
+         extra = ''
+-        if re.match('^(/usr)?/lib(64)?/.+', abs_install_dir):
++        if re.match('^(/overlayer/syshub)?/lib(64)?/.+', abs_install_dir):
+             extra = PACKAGE_INIT_EXT.replace('@absInstallDir@', abs_install_dir)
+             extra = extra.replace('@installPrefix@', prefix)
+ 
+--- a/mesonbuild/linkers/linkers.py
++++ b/mesonbuild/linkers/linkers.py
+@@ -351,7 +351,7 @@
+         # We want rpaths that point inside our build dir to always override
+         # those pointing to other places in the file system. This is so built
+         # binaries prefer our libraries to the ones that may lie somewhere
+-        # in the file system, such as /lib/x86_64-linux-gnu.
++        # in the file system, such as /overlayer/syshub/lib/x86_64-linux-gnu.
+         return rel_rpaths + abs_rpaths
+ 
+ 
+@@ -1806,7 +1806,7 @@
+         if len(sys_path) == 0:
+             # get_compiler_system_lib_dirs doesn't support our compiler.
+             # Use the default system library path
+-            all_paths.update(['/usr/lib', '/lib'])
++            all_paths.update(['/overlayer/syshub/lib', '/overlayer/syshub/lib'])
+         else:
+             # Include the compiler's default library paths, but filter out paths that don't exist
+             for p in sys_path:
+--- a/mesonbuild/dependencies/boost.py
++++ b/mesonbuild/dependencies/boost.py
+@@ -50,11 +50,11 @@
+ # Linux / Debian:   libboost_<module>.so -> libboost_<module>.so.1.66.0
+ # Linux / Red Hat:  libboost_<module>.so -> libboost_<module>.so.1.66.0
+ # Linux / OpenSuse: libboost_<module>.so -> libboost_<module>.so.1.66.0
+-# Win   / Cygwin:   libboost_<module>.dll.a                                 (location = /usr/lib)
++# Win   / Cygwin:   libboost_<module>.dll.a                                 (location = /overlayer/syshub/lib)
+ #                   libboost_<module>.a
+-#                   cygboost_<module>_1_64.dll                              (location = /usr/bin)
++#                   cygboost_<module>_1_64.dll                              (location = /overlayer/syshub/bin)
+ # Win   / VS:       boost_<module>-vc<ver>-mt[-gd]-<arch>-1_67.dll          (location = C:/local/boost_1_67_0)
+-# Mac   / homebrew: libboost_<module>.dylib + libboost_<module>-mt.dylib    (location = /usr/local/lib)
++# Mac   / homebrew: libboost_<module>.dylib + libboost_<module>-mt.dylib    (location = /overlayer/syshub/lib)
+ # Mac   / macports: libboost_<module>.dylib + libboost_<module>-mt.dylib    (location = /opt/local/lib)
+ #
+ # It's not clear that any other abi tags (e.g. -gd) are used in official packages.
+@@ -575,7 +575,7 @@
+             if i.is_dir() and i.name.startswith('lib'):
+                 dirs += [i]
+ 
+-        # Some distros put libraries not directly inside /usr/lib but in /usr/lib/x86_64-linux-gnu
++        # Some distros put libraries not directly inside /overlayer/syshub/lib but in /overlayer/syshub/lib/x86_64-linux-gnu
+         for i in dirs:
+             for j in i.iterdir():
+                 if j.is_dir() and j.name.endswith('-linux-gnu'):
+@@ -739,11 +739,11 @@
+             if m.is_darwin():
+                 tmp.extend([
+                     Path('/opt/homebrew/'),        # for Apple Silicon MacOS
+-                    Path('/usr/local/opt/boost'),  # for Intel Silicon MacOS
++                    Path('/overlayer/syshub/opt/boost'),  # for Intel Silicon MacOS
+                 ])
+             tmp += [Path('/opt/local')]
+-            tmp += [Path('/usr/local')]
+-            tmp += [Path('/usr')]
++            tmp += [Path('/overlayer/syshub')]
++            tmp += [Path('/overlayer/syshub')]
+ 
+             # Cleanup paths
+             tmp = [x for x in tmp if x.is_dir()]
+--- a/mesonbuild/dependencies/cmake.py
++++ b/mesonbuild/dependencies/cmake.py
+@@ -296,9 +296,9 @@
+         # Check PATH
+         system_env: T.List[str] = []
+         for i in os.environ.get('PATH', '').split(os.pathsep):
+-            if i.endswith('/bin') or i.endswith('\\bin'):
++            if i.endswith('/overlayer/syshub/bin') or i.endswith('\\bin'):
+                 i = i[:-4]
+-            if i.endswith('/sbin') or i.endswith('\\sbin'):
++            if i.endswith('/overlayer/syshub/sbin') or i.endswith('\\sbin'):
+                 i = i[:-5]
+             system_env += [i]
+ 
+--- a/mesonbuild/dependencies/cuda.py
++++ b/mesonbuild/dependencies/cuda.py
+@@ -142,7 +142,7 @@
+             return (defaults[0][0], defaults[0][1], True)
+ 
+         platform_msg = 'set the CUDA_PATH environment variable' if self._is_windows() \
+-            else 'set the CUDA_PATH environment variable/create the \'/usr/local/cuda\' symbolic link'
++            else 'set the CUDA_PATH environment variable/create the \'/overlayer/syshub/cuda\' symbolic link'
+         msg = f'Please specify the desired CUDA Toolkit version (e.g. dependency(\'cuda\', version : \'>=10.1\')) or {platform_msg} to point to the location of your desired version.'
+         return self._report_dependency_error(msg, (None, None, False))
+ 
+@@ -156,7 +156,7 @@
+         mlog.debug(f'Search paths: {paths}')
+ 
+         if nvcc_version and defaults:
+-            default_src = f"the {self.env_var} environment variable" if self.env_var else "the \'/usr/local/cuda\' symbolic link"
++            default_src = f"the {self.env_var} environment variable" if self.env_var else "the \'/overlayer/syshub/cuda\' symbolic link"
+             nvcc_warning = 'The default CUDA Toolkit as designated by {} ({}) doesn\'t match the current nvcc version {} and will be ignored.'.format(default_src, os.path.realpath(defaults[0][0]), nvcc_version)
+         else:
+             nvcc_warning = None
+@@ -214,8 +214,8 @@
+         return [(os.environ[var], False) for var in env_vars if var.startswith('CUDA_PATH_')]
+ 
+     def _cuda_paths_nix(self) -> T.List[T.Tuple[str, bool]]:
+-        # include /usr/local/cuda default only if no env_var was found
+-        pattern = '/usr/local/cuda-*' if self.env_var else '/usr/local/cuda*'
++        # include /overlayer/syshub/cuda default only if no env_var was found
++        pattern = '/overlayer/syshub/cuda-*' if self.env_var else '/overlayer/syshub/cuda*'
+         return [(path, os.path.basename(path) == 'cuda') for path in glob.iglob(pattern)]
+ 
+     toolkit_version_regex = re.compile(r'^CUDA Version\s+(.*)$')
+@@ -306,7 +306,7 @@
+             # For instance, there is a
+             #
+             # - libnvidia-ml.so in stubs/ of the CUDA tree
+-            # - libnvidia-ml.so in /usr/lib/ that is provided by the nvidia drivers
++            # - libnvidia-ml.so in /overlayer/syshub/lib/ that is provided by the nvidia drivers
+             #
+             # Users should never link to the latter, since its ABI may change.
+             search_dirs = [self.libdir, os.path.join(self.libdir, 'stubs')]
+--- a/mesonbuild/dependencies/dev.py
++++ b/mesonbuild/dependencies/dev.py
+@@ -53,7 +53,7 @@
+         self.main = kwargs.get('main', False)
+ 
+         sysroot = environment.properties[self.for_machine].get_sys_root() or ''
+-        self.src_dirs = [sysroot + '/usr/src/gtest/src', sysroot + '/usr/src/googletest/googletest/src']
++        self.src_dirs = [sysroot + '/overlayer/syshub/src/gtest/src', sysroot + '/overlayer/syshub/src/googletest/googletest/src']
+         if not self._add_sub_dependency(threads_factory(environment, {'native': self.for_machine})):
+             self.is_found = False
+             return
+@@ -148,7 +148,7 @@
+             self.prebuilt = True
+             return
+ 
+-        for d in ['/usr/src/googletest/googlemock/src', '/usr/src/gmock/src', '/usr/src/gmock']:
++        for d in ['/overlayer/syshub/src/googletest/googlemock/src', '/overlayer/syshub/src/gmock/src', '/overlayer/syshub/src/gmock']:
+             if os.path.exists(d):
+                 self.is_found = True
+                 # Yes, we need both because there are multiple
+@@ -237,7 +237,7 @@
+         generates.
+ 
+         Currently it works around the following:
+-            - FreeBSD: when statically linking -l/usr/lib/libexecinfo.so will
++            - FreeBSD: when statically linking -l/overlayer/syshub/lib/libexecinfo.so will
+               be generated, strip the -l in cases like this.
+             - Windows: We may get -LIBPATH:... which is later interpreted as
+               "-L IBPATH:...", if we're using an msvc like compilers convert
+@@ -534,7 +534,7 @@
+                 m.is_freebsd() or m.is_dragonflybsd() or m.is_android()):
+             # No need to set includes,
+             # on macos xcode/clang will do that for us.
+-            # on freebsd zlib.h is in /usr/include
++            # on freebsd zlib.h is in /overlayer/syshub/include
+ 
+             self.is_found = True
+             self.link_args = ['-lz']
+@@ -594,7 +594,7 @@
+             if m.is_darwin():
+                 problem_java_prefix = pathlib.Path('/System/Library/Frameworks/JavaVM.framework/Versions')
+                 if problem_java_prefix in self.java_home.parents:
+-                    res = subprocess.run(['/usr/libexec/java_home', '--failfast', '--arch', m.cpu_family],
++                    res = subprocess.run(['/overlayer/syshub/libexec/java_home', '--failfast', '--arch', m.cpu_family],
+                                          stdout=subprocess.PIPE)
+                     if res.returncode != 0:
+                         msg = 'JAVA_HOME could not be discovered on the system. Please set it explicitly.'
+--- a/mesonbuild/dependencies/misc.py
++++ b/mesonbuild/dependencies/misc.py
+@@ -351,12 +351,12 @@
+ 
+     def __init__(self, name: str, env: 'Environment', kwargs: DependencyObjectKWs):
+         exclude_paths = None
+-        # macOS mistakenly ships /usr/bin/ncurses5.4-config and a man page for
+-        # it, but none of the headers or libraries. Ignore /usr/bin because it
++        # macOS mistakenly ships /overlayer/syshub/bin/ncurses5.4-config and a man page for
++        # it, but none of the headers or libraries. Ignore /overlayer/syshub/bin because it
+         # can only contain this broken configtool script.
+-        # Homebrew is /usr/local or /opt/homebrew.
++        # Homebrew is /overlayer/syshub or /opt/homebrew.
+         if env.machines.build and env.machines.build.system == 'darwin':
+-            exclude_paths = ['/usr/bin']
++            exclude_paths = ['/overlayer/syshub/bin']
+         super().__init__(name, env, kwargs, exclude_paths=exclude_paths)
+         if not self.is_found:
+             return
+--- a/mesonbuild/dependencies/qt.py
++++ b/mesonbuild/dependencies/qt.py
+@@ -33,12 +33,12 @@
+     # usually Qt5 puts private headers in /QT_INSTALL_HEADERS/module/VERSION/module/private
+     # except for at least QtWebkit and Enginio where the module version doesn't match Qt version
+     # as an example with Qt 5.10.1 on linux you would get:
+-    # /usr/include/qt5/QtCore/5.10.1/QtCore/private/
+-    # /usr/include/qt5/QtWidgets/5.10.1/QtWidgets/private/
+-    # /usr/include/qt5/QtWebKit/5.212.0/QtWebKit/private/
++    # /overlayer/syshub/include/qt5/QtCore/5.10.1/QtCore/private/
++    # /overlayer/syshub/include/qt5/QtWidgets/5.10.1/QtWidgets/private/
++    # /overlayer/syshub/include/qt5/QtWebKit/5.212.0/QtWebKit/private/
+ 
+     # on Qt4 when available private folder is directly in module folder
+-    # like /usr/include/QtCore/private/
++    # like /overlayer/syshub/include/QtCore/private/
+     if int(mod_version.split('.')[0]) < 5:
+         return []
+ 
+@@ -202,9 +202,9 @@
+                             mod_private_dir = framework_inc
+                     if not os.path.isdir(mod_private_dir):
+                         # At least some versions of homebrew don't seem to set this
+-                        # up correctly. /usr/local/opt/qt/include/Qt + m_name is a
+-                        # symlink to /usr/local/opt/qt/include, but the pkg-config
+-                        # file points to /usr/local/Cellar/qt/x.y.z/Headers/, and
++                        # up correctly. /overlayer/syshub/opt/qt/include/Qt + m_name is a
++                        # symlink to /overlayer/syshub/opt/qt/include, but the pkg-config
++                        # file points to /overlayer/syshub/Cellar/qt/x.y.z/Headers/, and
+                         # the Qt + m_name there is not a symlink, it's a file
+                         mod_private_dir = qt_inc_dir
+                 mod_private_inc = _qt_get_private_includes(mod_private_dir, m, mod.version)
+--- a/mesonbuild/compilers/cuda.py
++++ b/mesonbuild/compilers/cuda.py
+@@ -410,7 +410,7 @@
+                 # This is either -o or a multi-letter flag, and it is receiving its
+                 # value after an = sign.
+                 flag, val = flag.split('=', 1)    # -o=something
+-            # Some dependencies (e.g., BoostDependency) add unspaced "-isystem/usr/include" arguments
++            # Some dependencies (e.g., BoostDependency) add unspaced "-isystem/overlayer/syshub/include" arguments
+             elif flag.startswith('-isystem'):
+                 val = flag[8:].strip()
+                 flag = flag[:8]
+--- a/mesonbuild/compilers/mixins/apple.py
++++ b/mesonbuild/compilers/mixins/apple.py
+@@ -33,7 +33,7 @@
+             return libomp_prefix
+     # Fallback: brew not on PATH, use historical defaults based on architecture
+     if cpu_family.startswith('x86'):
+-        return '/usr/local/opt/libomp'
++        return '/overlayer/syshub/opt/libomp'
+     return '/opt/homebrew/opt/libomp'
+ 
+ 
+--- a/mesonbuild/compilers/mixins/clike.py
++++ b/mesonbuild/compilers/mixins/clike.py
+@@ -1260,8 +1260,8 @@
+         for d in extra_dirs:
+             link_args += ['-F' + d]
+         # We can pass -Z to disable searching in the system frameworks, but
+-        # then we must also pass -L/usr/lib to pick up libSystem.dylib
+-        extra_args = [] if allow_system else ['-Z', '-L/usr/lib']
++        # then we must also pass -L/overlayer/syshub/lib to pick up libSystem.dylib
++        extra_args = [] if allow_system else ['-Z', '-L/overlayer/syshub/lib']
+         link_args += ['-framework', name]
+         if self.links(code, extra_args=(extra_args + link_args), disable_cache=True)[0]:
+             return link_args
+--- a/mesonbuild/compilers/mixins/gnu.py
++++ b/mesonbuild/compilers/mixins/gnu.py
+@@ -461,12 +461,12 @@
+         result: T.List[str] = []
+         for p in paths:
+             # GCC returns paths like this:
+-            # /usr/lib/gcc/x86_64-linux-gnu/8/../../../../x86_64-linux-gnu/lib
++            # /overlayer/syshub/lib/gcc/x86_64-linux-gnu/8/../../../../x86_64-linux-gnu/lib
+             # It would make sense to normalize them to get rid of the .. parts
+-            # Sadly when you are on a merged /usr fs it also kills these:
+-            # /lib/x86_64-linux-gnu
+-            # since /lib is a symlink to /usr/lib. This would mean
+-            # paths under /lib would be considered not a "system path",
++            # Sadly when you are on a merged /overlayer/syshub fs it also kills these:
++            # /overlayer/syshub/lib/x86_64-linux-gnu
++            # since /overlayer/syshub/lib is a symlink to /overlayer/syshub/lib. This would mean
++            # paths under /overlayer/syshub/lib would be considered not a "system path",
+             # which is wrong and breaks things. Store everything, just to be sure.
+             pobj = pathlib.Path(p)
+             if pobj.exists():
+--- a/mesonbuild/backend/backends.py
++++ b/mesonbuild/backend/backends.py
+@@ -1225,8 +1225,8 @@
+ 
+         if p.is_file():
+             p = p.parent
+-        # Heuristic: replace *last* occurrence of '/lib'
+-        binpath = Path('/bin'.join(p.as_posix().rsplit('/lib', maxsplit=1)))
++        # Heuristic: replace *last* occurrence of '/overlayer/syshub/lib'
++        binpath = Path('/overlayer/syshub/bin'.join(p.as_posix().rsplit('/overlayer/syshub/lib', maxsplit=1)))
+         for _ in binpath.glob('*.dll'):
+             return str(binpath)
+ 
+--- a/mesonbuild/backend/xcodebackend.py
++++ b/mesonbuild/backend/xcodebackend.py
+@@ -823,7 +823,7 @@
+     def to_shell_script(self, args: CompilerArgs) -> str:
+         quoted_cmd = [c.replace('"', chr(92) + '"') for c in args]
+         cmd = ' '.join(quoted_cmd)
+-        return f"\"#!/bin/sh\\n{cmd}\\n\""
++        return f"\"#!/overlayer/syshub/bin/sh\\n{cmd}\\n\""
+ 
+     def generate_pbx_build_rule(self, objects_dict: PbxDict) -> None:
+         for name, languages in self.build_rules.items():
+@@ -1357,7 +1357,7 @@
+         shell_dict.add_item('inputPaths', PbxArray())
+         shell_dict.add_item('outputPaths', PbxArray())
+         shell_dict.add_item('runOnlyForDeploymentPostprocessing', 0)
+-        shell_dict.add_item('shellPath', '/bin/sh')
++        shell_dict.add_item('shellPath', '/overlayer/syshub/bin/sh')
+         cmd = mesonlib.get_meson_command() + ['test', '--no-rebuild', '-C', self.environment.get_build_dir()]
+         cmdstr = ' '.join(["'%s'" % i for i in cmd])
+         shell_dict.add_item('shellScript', cmdstr)
+@@ -1372,7 +1372,7 @@
+         shell_dict.add_item('inputPaths', PbxArray())
+         shell_dict.add_item('outputPaths', PbxArray())
+         shell_dict.add_item('runOnlyForDeploymentPostprocessing', 0)
+-        shell_dict.add_item('shellPath', '/bin/sh')
++        shell_dict.add_item('shellPath', '/overlayer/syshub/bin/sh')
+         cmd = mesonlib.get_meson_command() + ['--internal', 'regencheck', os.path.join(self.environment.get_build_dir(), 'meson-private')]
+         cmdstr = ' '.join(["'%s'" % i for i in cmd])
+         shell_dict.add_item('shellScript', cmdstr)
+@@ -1399,7 +1399,7 @@
+             for o in ofilenames:
+                 outarray.add_item(os.path.join(self.environment.get_build_dir(), o))
+             custom_dict.add_item('runOnlyForDeploymentPostprocessing', 0)
+-            custom_dict.add_item('shellPath', '/bin/sh')
++            custom_dict.add_item('shellPath', '/overlayer/syshub/bin/sh')
+             workdir = self.environment.get_build_dir()
+             quoted_cmd = [c.replace('"', chr(92) + '"') for c in fixed_cmd]
+             cmdstr = ' '.join([f"\\'{x}\\'" for x in quoted_cmd])
+@@ -1469,7 +1469,7 @@
+                     full_command = exe_arr + args
+                 commands.append(full_command)
+         gen_dict.add_item('runOnlyForDeploymentPostprocessing', 0)
+-        gen_dict.add_item('shellPath', '/bin/sh')
++        gen_dict.add_item('shellPath', '/overlayer/syshub/bin/sh')
+         quoted_cmds = []
+         for cmnd in commands:
+             q = []
